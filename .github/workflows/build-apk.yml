@@ -111,6 +111,8 @@ jobs:
           LOGO_URL="https://i.postimg.cc/7YSfxF9S/Messenger-creation-8F923E1D-5794-4B7D-8629-CB39B37F9FEB.jpg"
           curl -fsSL "$LOGO_URL" -o /tmp/rr_logo_raw
 
+          python3 -m pip install --upgrade pip pillow
+
           python3 - <<'EOF'
           import os
           from PIL import Image, ImageOps
