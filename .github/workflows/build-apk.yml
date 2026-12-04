@@ -105,6 +105,41 @@ jobs:
           cp -f "index.html" "www/index.html"
           npx cap copy android
 
+      - name: Update Android app icon from URL
+        run: |
+          set -e
+          LOGO_URL="https://i.postimg.cc/7YSfxF9S/Messenger-creation-8F923E1D-5794-4B7D-8629-CB39B37F9FEB.jpg"
+          curl -fsSL "$LOGO_URL" -o /tmp/rr_logo_raw
+
+          python3 - <<'EOF'
+          import os
+          from PIL import Image, ImageOps
+
+          img = Image.open("/tmp/rr_logo_raw").convert("RGBA")
+          square_img = ImageOps.fit(img, (1024, 1024), method=Image.Resampling.LANCZOS)
+
+          res_root = "android/app/src/main/res"
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, px in sizes.items():
+              target_dir = os.path.join(res_root, folder)
+              if os.path.isdir(target_dir):
+                  resized = square_img.resize((px, px), Image.Resampling.LANCZOS)
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      resized.save(os.path.join(target_dir, name), format="PNG")
+
+          bg_xml = os.path.join(res_root, "values", "ic_launcher_background.xml")
+          if os.path.exists(bg_xml):
+              with open(bg_xml, "w", encoding="utf-8") as f:
+                  f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0B0C14</color>\n</resources>\n')
+          EOF
+
       - name: Build Debug APK
         run: |
           set -e
