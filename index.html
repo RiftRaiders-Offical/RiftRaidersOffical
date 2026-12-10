@@ -582,7 +582,7 @@
 
                     <div class="w-1 h-5 bg-red-600 rounded"></div>
 
-                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History • Score, Team KDA, Team Gold & Items</h2>
+                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History • Score, Team KDA & Team Gold</h2>
 
                 </div>
 
@@ -1136,7 +1136,7 @@
 
                     <div class="flex justify-between items-center">
 
-                        <h3 id="match-form-title" class="font-black text-xs uppercase text-red-500">3. Add / Edit Match (Score, Team KDA, Team Gold & Items)</h3>
+                        <h3 id="match-form-title" class="font-black text-xs uppercase text-red-500">3. Add / Edit Match (Score, Team KDA & Team Gold)</h3>
 
                         <button id="cancel-match-edit-btn" onclick="resetMatchForm()" type="button" class="hidden text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded hover:bg-slate-700">Cancel Edit</button>
 
@@ -1276,7 +1276,7 @@
 
                     <p class="text-[10px] text-slate-400">
 
-                        Line format: <code class="text-red-300">IGN | Champion | KDA | MVP (optional) | Item 1, Item 2, Item 3...</code>
+                        Line format: <code class="text-red-300">IGN | Champion | KDA | MVP (optional)</code>
 
                     </p>
 
@@ -1286,25 +1286,25 @@
 
                         <div class="flex justify-between items-center">
 
-                            <label class="text-[9px] text-blue-400 font-bold uppercase">Blue Team Players & Items:</label>
+                            <label class="text-[9px] text-blue-400 font-bold uppercase">Blue Team Players & KDA:</label>
 
                             <button onclick="autoFormatRawData('m-blue-data')" type="button" class="text-[9px] bg-blue-600/30 text-blue-300 hover:bg-blue-600/50 px-2 py-0.5 rounded">Auto-Format</button>
 
                         </div>
 
-                        <textarea id="m-blue-data" rows="4" placeholder="Tyad | Akali | 12/2/5 | MVP | Infinity Orb, Rabadon's Deathcap, Lich Bane, Void Staff, Boots of Mana" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
+                        <textarea id="m-blue-data" rows="4" placeholder="Tyad | Akali | 12/2/5 | MVP" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
 
 
 
                         <div class="flex justify-between items-center">
 
-                            <label class="text-[9px] text-red-400 font-bold uppercase">Red Team Players & Items:</label>
+                            <label class="text-[9px] text-red-400 font-bold uppercase">Red Team Players & KDA:</label>
 
                             <button onclick="autoFormatRawData('m-red-data')" type="button" class="text-[9px] bg-red-600/30 text-red-300 hover:bg-red-600/50 px-2 py-0.5 rounded">Auto-Format</button>
 
                         </div>
 
-                        <textarea id="m-red-data" rows="4" placeholder="RivalMid | Viktor | 4/6/3 | | Luden's Echo, Infinity Orb, Ionian Boots of Lucidity" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
+                        <textarea id="m-red-data" rows="4" placeholder="RivalMid | Viktor | 4/6/3" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
 
                     </div>
 
@@ -1842,6 +1842,36 @@
 
 
 
+        const ROLE_ICONS = {
+
+            baron: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/12y78e6riQ-u6fyH1KWL4SJpXL4fJKD9yHOsA6yH6.png",
+
+            jungle: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/EAD6kkKBBw-3HTApJAjqxUeeFeHztoSSNXYk8Q9Hq.png",
+
+            mid: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/rhnn8Ha8HE-Z3hMpZcjujT9OyuPz4q9er3fHelYp2.png",
+
+            adc: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/EhnEvIWMDY-gC6dnngBgxK4cEYQwxqME9eaVvN0xN.png",
+
+            support: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/sWeddCjjtu-yd4H6wweZsojOF7Rt8JhsjmdUwL43T.png"
+
+        };
+
+
+
+        const CUSTOM_CHAMP_ICONS = {
+
+            kaisa: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/pzHOEk3Ag1-yfdqEEgcz4rHSruAoKbkkqJaBNDGcP.jpg",
+
+            chogath: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/cld1YNTwnF-KrCbbSKBaElUPos0hM4Vno38pGIrUK.webp",
+
+            yunara: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/O3leZUD9VX-fw7TrZQJlrifuCzlWTesPVA3A7De7b.png",
+
+            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/SKcZFJyrME-7rQ1b0TSnRy9onYqPRBdKtHHD7oLzB.jpg"
+
+        };
+
+
+
         const FALLBACK_IMAGES = {
 
             player: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#161822"/><circle cx="150" cy="115" r="48" fill="#26293a"/><path d="M70 265c0-44 36-80 80-80s80 36 80 80" fill="#26293a"/><text x="150" y="285" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#ef4444" text-anchor="middle">RIFT RAIDERS</text></svg>`),
@@ -1866,6 +1896,48 @@
 
 
 
+        function normalizeLookupKey(str) {
+
+            return String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+
+        }
+
+
+
+        function getRoleIconUrl(roleName) {
+
+            const k = normalizeLookupKey(roleName);
+
+            if (!k) return '';
+
+            if (k.includes('baron') || k.includes('top')) return ROLE_ICONS.baron;
+
+            if (k.includes('jung')) return ROLE_ICONS.jungle;
+
+            if (k.includes('mid')) return ROLE_ICONS.mid;
+
+            if (k.includes('adc') || k.includes('bot') || k.includes('dragon')) return ROLE_ICONS.adc;
+
+            if (k.includes('supp')) return ROLE_ICONS.support;
+
+            return '';
+
+        }
+
+
+
+        function renderRoleSideIcon(roleName, sizeClass = 'w-6 h-6') {
+
+            const url = getRoleIconUrl(roleName);
+
+            if (!url) return '';
+
+            return `<img src="${url}" alt="${roleName || 'Role'}" title="${roleName || 'Role'}" onerror="this.style.display='none'" class="${sizeClass} object-contain opacity-90 shrink-0 select-none">`;
+
+        }
+
+
+
         function setAdminStatus(msg, isError = false) {
 
             const el = document.getElementById('admin-status-banner');
@@ -1882,7 +1954,7 @@
 
         function normalizeTeamKey(str) {
 
-            return (str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+            return normalizeLookupKey(str);
 
         }
 
@@ -1970,7 +2042,7 @@
 
         function getRoleRank(roleName) {
 
-            const k = (roleName || '').trim().toLowerCase();
+            const k = normalizeLookupKey(roleName);
 
             if (k.includes('owner')) return 1;
 
@@ -2038,7 +2110,7 @@
 
             if (!name) return '';
 
-            const clean = String(name).trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+            const clean = normalizeLookupKey(name);
 
             if (!clean) return '';
 
@@ -2052,119 +2124,21 @@
 
             if (!champName) return FALLBACK_IMAGES.champ;
 
+            const clean = normalizeLookupKey(champName);
+
+            if (!clean) return FALLBACK_IMAGES.champ;
+
+            if (CUSTOM_CHAMP_ICONS[clean]) {
+
+                return CUSTOM_CHAMP_ICONS[clean];
+
+            }
+
             const key = resolveChampKey(champName);
 
             if (!key) return FALLBACK_IMAGES.champ;
 
             return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/champion/${key}.png`;
-
-        }
-
-
-
-        let riotItemMap = {};
-
-        fetch(`https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/data/en_US/item.json`)
-
-            .then(res => res.json())
-
-            .then(data => {
-
-                if (data && data.data) {
-
-                    Object.keys(data.data).forEach(itemId => {
-
-                        const item = data.data[itemId];
-
-                        if (item && item.name) {
-
-                            const cleanName = item.name.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-                            riotItemMap[cleanName] = itemId;
-
-                        }
-
-                    });
-
-                }
-
-            })
-
-            .catch(() => {});
-
-
-
-        const ITEM_FALLBACK_MAP = {
-
-            'trinityforce': '3078', 'sunderedsky': '6610', 'divinesunderer': '6632',
-
-            'deathsdance': '3812', 'steraksgage': '3053', 'steraks': '3053',
-
-            'statikkshiv': '3087', 'infinityedge': '3031', 'collector': '6676',
-
-            'thecollector': '6676', 'essencereaver': '3508', 'navoriquickblades': '6675',
-
-            'phantomdancer': '3046', 'rapidfirecannon': '3094', 'stormrazor': '3095',
-
-            'heartsteel': '3084', 'thornmail': '3075', 'sunfireaegis': '3068',
-
-            'warmogsarmor': '3083', 'spiritvisage': '3065', 'iceborngauntlet': '3025',
-
-            'platedsteelcaps': '3047', 'steelcaps': '3047', 'mercurystreads': '3111',
-
-            'lucidityboots': '3158', 'ionianbootsoflucidity': '3158', 'berserkersgreaves': '3006',
-
-            'ludensecho': '3285', 'ludens': '3285', 'rabadonsdeathcap': '3089',
-
-            'deathcap': '3089', 'infinityorb': '3165', 'voidstaff': '3135',
-
-            'morellonomicon': '3030', 'riftmaker': '4646', 'ardentcenser': '3504',
-
-            'harmonicecho': '3107', 'staffofflowingwater': '6616', 'redemption': '3107',
-
-            'rodofages': '3027', 'liandrystorment': '6653', 'amaranthstwinguard': '6665',
-
-            'twinguard': '6665', 'bootsofmana': '3020', 'lichbane': '3100',
-
-            'bladeoftheruinedking': '3153', 'mortalreminder': '3033', 'blackcleaver': '3071',
-
-            'guardianangel': '3026', 'forceofnature': '4401'
-
-        };
-
-
-
-        function getItemIconUrl(itemName) {
-
-            if (!itemName) return '';
-
-            const cleanKey = itemName.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-
-            if (!cleanKey) return '';
-
-            if (riotItemMap[cleanKey]) {
-
-                return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/item/${riotItemMap[cleanKey]}.png`;
-
-            }
-
-            if (ITEM_FALLBACK_MAP[cleanKey]) {
-
-                return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/item/${ITEM_FALLBACK_MAP[cleanKey]}.png`;
-
-            }
-
-            for (const key in ITEM_FALLBACK_MAP) {
-
-                if (cleanKey.includes(key)) {
-
-                    return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/item/${ITEM_FALLBACK_MAP[key]}.png`;
-
-                }
-
-            }
-
-            return '';
 
         }
 
@@ -3376,27 +3350,9 @@
 
                 const kda = parts[2] || '0/0/0';
 
-                let isMvp = false;
+                const isMvp = Boolean(parts[3] && parts[3].toLowerCase() === 'mvp');
 
-                let itemsStr = '';
-
-                if (parts.length === 4) {
-
-                    if (parts[3].toLowerCase() === 'mvp') isMvp = true;
-
-                    else itemsStr = parts[3];
-
-                } else if (parts.length >= 5) {
-
-                    isMvp = parts[3].toLowerCase() === 'mvp';
-
-                    itemsStr = parts.slice(isMvp ? 4 : 3).join(', ');
-
-                }
-
-                const items = itemsStr ? itemsStr.split(',').map(i => i.trim()).filter(Boolean) : [];
-
-                return { ign, champ, kda, isMvp, items };
+                return { ign, champ, kda, isMvp };
 
             });
 
@@ -3530,7 +3486,7 @@
 
                     if (!parsed) return;
 
-                    const key = resolveChampKey(cName).toLowerCase() || cName.toLowerCase();
+                    const key = normalizeLookupKey(cName);
 
                     if (!champMap.has(key)) {
 
@@ -3618,25 +3574,27 @@
 
                 const cName = hit.champ || 'Unknown';
 
-                if (!champs[cName]) {
+                const cKey = normalizeLookupKey(cName) || 'unknown';
 
-                    champs[cName] = { champ: cName, picks: 0, wins: 0, losses: 0, k: 0, d: 0, a: 0, hasKda: false };
+                if (!champs[cKey]) {
+
+                    champs[cKey] = { champ: cName, picks: 0, wins: 0, losses: 0, k: 0, d: 0, a: 0, hasKda: false };
 
                 }
 
-                champs[cName].picks++;
+                champs[cKey].picks++;
 
-                if (won) champs[cName].wins++; else champs[cName].losses++;
+                if (won) champs[cKey].wins++; else champs[cKey].losses++;
 
                 if (parsed) {
 
-                    champs[cName].k += parsed.k;
+                    champs[cKey].k += parsed.k;
 
-                    champs[cName].d += parsed.d;
+                    champs[cKey].d += parsed.d;
 
-                    champs[cName].a += parsed.a;
+                    champs[cKey].a += parsed.a;
 
-                    champs[cName].hasKda = true;
+                    champs[cKey].hasKda = true;
 
                 }
 
@@ -3808,7 +3766,13 @@
 
                                     </p>
 
-                                    <p class="text-[10px] text-slate-400 truncate">${p.team || 'Registered Team'} • ${p.role || 'Player'}</p>
+                                    <div class="flex items-center gap-1 text-[10px] text-slate-400 truncate">
+
+                                        ${renderRoleSideIcon(p.role, 'w-3.5 h-3.5')}
+
+                                        <span class="truncate">${p.team || 'Registered Team'} • ${p.role || 'Player'}</span>
+
+                                    </div>
 
                                 </div>
 
@@ -4110,17 +4074,23 @@
 
                                     <p class="text-xs font-black text-white uppercase truncate">${p.ign} ${p.tag ? `<span class="text-slate-400 font-bold">[${p.tag}]</span>` : ''}</p>
 
-                                    <p class="text-[10px] text-slate-300 font-bold">${p.role || 'Player'} • ${teamObj.name}</p>
+                                    <p class="text-[10px] text-slate-300 font-bold uppercase">${p.role || 'Player'}</p>
 
                                 </div>
 
                             </div>
 
-                            <div class="text-right shrink-0">
+                            <div class="flex items-center gap-3 shrink-0">
 
-                                <p class="text-xs font-black text-emerald-400">${st.winrate}% WR</p>
+                                <div class="text-right">
 
-                                <p class="text-[10px] text-slate-300 font-bold">${st.avgKda} KDA</p>
+                                    <p class="text-xs font-black text-emerald-400">${st.winrate}% WR</p>
+
+                                    <p class="text-[10px] text-slate-300 font-bold">${st.avgKda} KDA</p>
+
+                                </div>
+
+                                ${renderRoleSideIcon(p.role, 'w-6 h-6')}
 
                             </div>
 
@@ -4262,7 +4232,17 @@
 
             document.getElementById('modal-mvp').textContent = st.mvpCount;
 
-            document.getElementById('modal-role').textContent = p.role || 'N/A';
+            document.getElementById('modal-role').innerHTML = `
+
+                <span class="inline-flex items-center justify-center gap-1.5">
+
+                    ${renderRoleSideIcon(p.role, 'w-4 h-4')}
+
+                    <span class="truncate">${p.role || 'N/A'}</span>
+
+                </span>
+
+            `;
 
 
 
@@ -4492,67 +4472,35 @@
 
                 if (!rows.length) return `<p class="text-xs text-slate-500 italic">No player lines recorded.</p>`;
 
-                return rows.map(r => {
+                return rows.map(r => `
 
-                    let itemsHtml = '';
+                    <div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} px-3 py-2.5 rounded-lg flex items-center justify-between gap-2">
 
-                    for (let i = 0; i < 6; i++) {
+                        <div class="flex items-center space-x-2.5 min-w-0">
 
-                        const itemName = r.items[i] || '';
+                            <img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt="${r.champ}">
 
-                        const itemUrl = getItemIconUrl(itemName);
+                            <div class="min-w-0">
 
-                        if (itemName && itemUrl) {
+                                <div class="flex items-center space-x-1.5">
 
-                            itemsHtml += `<img src="${itemUrl}" title="${itemName}" onerror="this.style.display='none'" class="w-5 h-5 rounded bg-slate-800 border border-white/10 object-cover">`;
+                                    <span class="text-xs font-black text-white truncate">${r.ign}</span>
 
-                        } else {
-
-                            itemsHtml += `<div class="w-5 h-5 rounded bg-black/40 border border-white/5"></div>`;
-
-                        }
-
-                    }
-
-
-
-                    return `
-
-                        <div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} p-2.5 rounded-lg space-y-1.5">
-
-                            <div class="flex items-center justify-between gap-2">
-
-                                <div class="flex items-center space-x-2 min-w-0">
-
-                                    <img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this, 'champ')" class="w-8 h-8 rounded-lg border border-white/10 object-cover shrink-0" alt="${r.champ}">
-
-                                    <div class="min-w-0">
-
-                                        <div class="flex items-center space-x-1.5">
-
-                                            <span class="text-xs font-black text-white truncate">${r.ign}</span>
-
-                                            ${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}
-
-                                        </div>
-
-                                        <p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ}</p>
-
-                                    </div>
+                                    ${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}
 
                                 </div>
 
-                                <span class="text-xs font-black text-slate-200 shrink-0">${r.kda}</span>
+                                <p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ}</p>
 
                             </div>
 
-                            <div class="flex items-center space-x-1 pt-1 border-t border-white/10">${itemsHtml}</div>
-
                         </div>
 
-                    `;
+                        <span class="text-xs sm:text-sm font-black text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded shrink-0">${r.kda}</span>
 
-                }).join('');
+                    </div>
+
+                `).join('');
 
             };
 
@@ -5124,7 +5072,7 @@
 
             document.getElementById('m-red-data').value = '';
 
-            document.getElementById('match-form-title').textContent = '3. Add / Edit Match (Score, Team KDA, Team Gold & Items)';
+            document.getElementById('match-form-title').textContent = '3. Add / Edit Match (Score, Team KDA & Team Gold)';
 
             document.getElementById('save-match-btn').textContent = 'Save Match';
 
