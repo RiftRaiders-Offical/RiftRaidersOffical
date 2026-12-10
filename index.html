@@ -120,6 +120,70 @@
 
         }
 
+
+
+        /* Seamless Loop Animation for Most Pick & Most Ban */
+
+        .meta-marquee-window {
+
+            position: relative;
+
+            overflow: hidden;
+
+            height: 350px;
+
+            mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+
+        }
+
+
+
+        .meta-marquee-track {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.65rem;
+
+            will-change: transform;
+
+            animation: metaScrollLoop var(--marquee-duration, 28s) linear infinite;
+
+        }
+
+
+
+        .meta-marquee-window:hover .meta-marquee-track {
+
+            animation-play-state: paused;
+
+        }
+
+
+
+        .meta-marquee-static {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 0.65rem;
+
+        }
+
+
+
+        @keyframes metaScrollLoop {
+
+            0% { transform: translate3d(0, 0, 0); }
+
+            100% { transform: translate3d(0, -50%, 0); }
+
+        }
+
     </style>
 
 </head>
@@ -163,6 +227,8 @@
                 <a href="#teams-section" class="hover:text-red-500 transition">Teams & Roster</a>
 
                 <a href="#leaderboard-section" class="hover:text-red-500 transition">Leaderboard</a>
+
+                <a href="#meta-stats-section" class="hover:text-red-500 transition">Pick & Ban</a>
 
                 <a href="#matches-section" class="hover:text-red-500 transition">Matches</a>
 
@@ -224,7 +290,7 @@
 
             <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
 
-                Explore our team groups, registered sub-rosters, tournament players leaderboard, KDA & team gold match scoreboards, creators, and announcements.
+                Explore our team groups, registered sub-rosters, tournament players leaderboard, most picked & banned meta stats, match scoreboards, creators, and announcements.
 
             </p>
 
@@ -247,6 +313,12 @@
                 <a href="#leaderboard-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
                     <i class="fa-solid fa-trophy mr-1 text-amber-400"></i> Leaderboard
+
+                </a>
+
+                <a href="#meta-stats-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+
+                    <i class="fa-solid fa-fire mr-1 text-rose-400"></i> Most Pick & Ban
 
                 </a>
 
@@ -492,7 +564,7 @@
 
 
 
-        <!-- PLAYERS LEADERBOARD (TOURNAMENT MATCHES ONLY) -->
+        <!-- PLAYERS LEADERBOARD (TOURNAMENT MATCHES ONLY, 10 PLAYERS PER PAGE) -->
 
         <section id="leaderboard-section" class="space-y-4 scroll-mt-20">
 
@@ -563,6 +635,142 @@
                         </tbody>
 
                     </table>
+
+                </div>
+
+
+
+                <!-- PAGINATION BAR (10 PLAYERS PER PAGE) -->
+
+                <div id="leaderboard-pagination-bar" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#0b0c10]/70 border-t border-white/10 text-xs">
+
+                    <span id="leaderboard-page-info" class="text-[11px] font-bold text-slate-400">Showing 1-10 of 10</span>
+
+                    <div id="leaderboard-page-buttons" class="flex flex-wrap items-center gap-1.5"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MOST PICK & MOST BAN (AUTO-RECORDED FROM SCRIM/TOURNAMENT MATCH HISTORY FOR REGISTERED TEAMS) -->
+
+        <section id="meta-stats-section" class="space-y-4 scroll-mt-20">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+
+                <div class="space-y-0.5">
+
+                    <div class="flex items-center space-x-2">
+
+                        <div class="w-1 h-5 bg-rose-500 rounded"></div>
+
+                        <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Most Pick & Most Ban • Match History</h2>
+
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Scrim & Tournament matches for teams in your Teams List (includes Wild Rift, LoL PC & Valorant).</p>
+
+                </div>
+
+
+
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+
+                    <!-- Match Type Filter -->
+
+                    <div class="flex gap-1 bg-[#0b0c10]/80 p-1 rounded-lg border border-white/10">
+
+                        <button onclick="filterMetaType('ALL')" id="metatype-ALL" type="button" class="meta-type-tab bg-red-600 text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">ALL</button>
+
+                        <button onclick="filterMetaType('Scrim')" id="metatype-Scrim" type="button" class="meta-type-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">SCRIM</button>
+
+                        <button onclick="filterMetaType('Tournament')" id="metatype-Tournament" type="button" class="meta-type-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">TOURNAMENT</button>
+
+                    </div>
+
+
+
+                    <!-- Game Filter -->
+
+                    <div class="flex gap-1 bg-[#0b0c10]/80 p-1 rounded-lg border border-white/10">
+
+                        <button onclick="filterMetaGame('ALL')" id="metagame-ALL" type="button" class="meta-game-tab bg-amber-500 text-slate-950 px-2.5 py-1 rounded text-[10px] font-black uppercase transition">ALL GAMES</button>
+
+                        <button onclick="filterMetaGame('Wild Rift')" id="metagame-Wild Rift" type="button" class="meta-game-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">WILD RIFT</button>
+
+                        <button onclick="filterMetaGame('League of Legends')" id="metagame-League of Legends" type="button" class="meta-game-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">LOL PC</button>
+
+                        <button onclick="filterMetaGame('Valorant')" id="metagame-Valorant" type="button" class="meta-game-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">VALORANT</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+                <!-- LEFT: MOST PICKED CHAMPIONS / AGENTS -->
+
+                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-emerald-500/20">
+
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+
+                        <div class="flex items-center gap-2">
+
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+
+                            <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Picked Champions / Agents</h3>
+
+                        </div>
+
+                        <span id="meta-picked-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Picks • 0 Matches</span>
+
+                    </div>
+
+
+
+                    <div id="meta-picked-container" class="meta-marquee-window">
+
+                        <p class="text-xs text-slate-400 italic py-6 text-center">Loading most picked stats...</p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RIGHT: MOST BANNED CHAMPIONS -->
+
+                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-rose-500/20">
+
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+
+                        <div class="flex items-center gap-2">
+
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+
+                            <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Banned Champions</h3>
+
+                        </div>
+
+                        <span id="meta-banned-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Bans • 0 Matches</span>
+
+                    </div>
+
+
+
+                    <div id="meta-banned-container" class="meta-marquee-window">
+
+                        <p class="text-xs text-slate-400 italic py-6 text-center">Loading most banned stats...</p>
+
+                    </div>
 
                 </div>
 
@@ -2376,6 +2584,14 @@
 
         let currentLeaderboardFilter = 'ALL';
 
+        let currentLeaderboardPage = 1;
+
+        const PLAYERS_PER_PAGE = 10;
+
+        let currentMetaTypeFilter = 'ALL';
+
+        let currentMetaGameFilter = 'ALL';
+
         let currentMatchFilter = 'ALL';
 
 
@@ -3006,6 +3222,8 @@
 
             renderPlayersLeaderboard();
 
+            renderMostPickAndBan();
+
             renderAdminDropdowns();
 
             renderAllAdminLists();
@@ -3233,6 +3451,28 @@
 
 
             return Array.from(map.values());
+
+        }
+
+
+
+        function findRegisteredTeamForMatchSide(sideTeamName, game) {
+
+            if (!normalizeTeamKey(sideTeamName)) return null;
+
+            const merged = getMergedRegisteredTeams();
+
+            const gLow = (game || 'Wild Rift').trim().toLowerCase();
+
+            return merged.find(t => {
+
+                const tGameLow = (t.game || 'Wild Rift').trim().toLowerCase();
+
+                if (tGameLow !== gLow) return false;
+
+                return teamNamesMatch(t.name, sideTeamName) || (t.tag && teamNamesMatch(t.tag, sideTeamName));
+
+            }) || null;
 
         }
 
@@ -3506,6 +3746,8 @@
 
             currentLeaderboardFilter = game;
 
+            currentLeaderboardPage = 1;
+
             document.querySelectorAll('.lb-tab').forEach(btn => {
 
                 btn.className = 'lb-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition';
@@ -3517,6 +3759,56 @@
             if (active) active.className = 'lb-tab bg-amber-500 text-slate-950 px-3 py-1.5 rounded-lg whitespace-nowrap transition font-black';
 
             renderPlayersLeaderboard();
+
+        }
+
+
+
+        function goToLeaderboardPage(page) {
+
+            currentLeaderboardPage = page;
+
+            renderPlayersLeaderboard();
+
+        }
+
+
+
+        function filterMetaType(type) {
+
+            currentMetaTypeFilter = type;
+
+            document.querySelectorAll('.meta-type-tab').forEach(btn => {
+
+                btn.className = 'meta-type-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition';
+
+            });
+
+            const active = document.getElementById(`metatype-${type}`);
+
+            if (active) active.className = 'meta-type-tab bg-red-600 text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition';
+
+            renderMostPickAndBan();
+
+        }
+
+
+
+        function filterMetaGame(game) {
+
+            currentMetaGameFilter = game;
+
+            document.querySelectorAll('.meta-game-tab').forEach(btn => {
+
+                btn.className = 'meta-game-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition';
+
+            });
+
+            const active = document.getElementById(`metagame-${game}`);
+
+            if (active) active.className = 'meta-game-tab bg-amber-500 text-slate-950 px-2.5 py-1 rounded text-[10px] font-black uppercase transition';
+
+            renderMostPickAndBan();
 
         }
 
@@ -3730,6 +4022,322 @@
 
 
 
+        /* MOST PICK & MOST BAN COMPUTATION & SEAMLESS LOOP RENDER */
+
+        function computeMetaPickAndBanStats() {
+
+            const pickMap = new Map();
+
+            const banMap = new Map();
+
+            let validMatchesCount = 0;
+
+
+
+            Object.values(allMatches).forEach(m => {
+
+                if (!m || typeof m !== 'object') return;
+
+                const mType = (m.type || 'Tournament').trim();
+
+                const mTypeLow = mType.toLowerCase();
+
+                if (mTypeLow !== 'scrim' && mTypeLow !== 'tournament') return;
+
+                if (currentMetaTypeFilter !== 'ALL' && mTypeLow !== currentMetaTypeFilter.toLowerCase()) return;
+
+
+
+                const mGame = (m.game || 'Wild Rift').trim();
+
+                if (currentMetaGameFilter !== 'ALL' && mGame.toLowerCase() !== currentMetaGameFilter.toLowerCase()) return;
+
+
+
+                const blueRegTeam = findRegisteredTeamForMatchSide(m.team, mGame);
+
+                const redRegTeam = findRegisteredTeamForMatchSide(m.opponent, mGame);
+
+
+
+                // Only record teams registered in the Teams List
+
+                if (!blueRegTeam && !redRegTeam) return;
+
+                validMatchesCount++;
+
+
+
+                const recordSidePicks = (regTeam, rawRows, didWin) => {
+
+                    if (!regTeam) return;
+
+                    const rows = parseMatchLines(rawRows);
+
+                    rows.forEach(r => {
+
+                        const cName = (r.champ || '').trim();
+
+                        if (!cName || cName.toLowerCase() === 'unknown') return;
+
+                        const key = normalizeLookupKey(cName);
+
+                        if (!key) return;
+
+                        if (!pickMap.has(key)) {
+
+                            pickMap.set(key, { name: cName, count: 0, wins: 0, teams: new Map() });
+
+                        }
+
+                        const item = pickMap.get(key);
+
+                        item.count++;
+
+                        if (didWin) item.wins++;
+
+                        const tLabel = regTeam.name;
+
+                        item.teams.set(tLabel, (item.teams.get(tLabel) || 0) + 1);
+
+                    });
+
+                };
+
+
+
+                const recordSideBans = (regTeam, rawBans) => {
+
+                    if (!regTeam) return;
+
+                    const bans = parseList(rawBans);
+
+                    bans.forEach(bName => {
+
+                        const cleanName = (bName || '').trim();
+
+                        const key = normalizeLookupKey(cleanName);
+
+                        if (!key) return;
+
+                        if (!banMap.has(key)) {
+
+                            banMap.set(key, { name: cleanName, count: 0, teams: new Map() });
+
+                        }
+
+                        const item = banMap.get(key);
+
+                        item.count++;
+
+                        const tLabel = regTeam.name;
+
+                        item.teams.set(tLabel, (item.teams.get(tLabel) || 0) + 1);
+
+                    });
+
+                };
+
+
+
+                recordSidePicks(blueRegTeam, m.blueData, m.result === 'Win');
+
+                recordSidePicks(redRegTeam, m.redData, m.result === 'Lose');
+
+                recordSideBans(blueRegTeam, m.blueBans);
+
+                recordSideBans(redRegTeam, m.redBans);
+
+            });
+
+
+
+            const picked = Array.from(pickMap.values()).map(item => ({
+
+                ...item,
+
+                winrate: item.count > 0 ? Math.round((item.wins / item.count) * 100) : 0,
+
+                pickRate: validMatchesCount > 0 ? Math.min(100, Math.round((item.count / validMatchesCount) * 100)) : 0,
+
+                teamBadges: Array.from(item.teams.entries()).sort((a, b) => b[1] - a[1])
+
+            })).sort((a, b) => b.count - a.count || b.winrate - a.winrate || a.name.localeCompare(b.name));
+
+
+
+            const banned = Array.from(banMap.values()).map(item => ({
+
+                ...item,
+
+                banRate: validMatchesCount > 0 ? Math.min(100, Math.round((item.count / validMatchesCount) * 100)) : 0,
+
+                teamBadges: Array.from(item.teams.entries()).sort((a, b) => b[1] - a[1])
+
+            })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+
+
+            return { picked, banned, validMatchesCount };
+
+        }
+
+
+
+        function buildMetaCardHtml(item, rank, mode) {
+
+            const isPick = mode === 'pick';
+
+            const rateVal = isPick ? item.pickRate : item.banRate;
+
+            const rateLabel = isPick ? 'Pick Rate' : 'Ban Rate';
+
+            const subLine = isPick
+
+                ? `${item.count} ${item.count === 1 ? 'Pick' : 'Picks'} • <span class="text-emerald-400 font-extrabold">${item.winrate}% WR</span>`
+
+                : `${item.count} ${item.count === 1 ? 'Ban' : 'Bans'}`;
+
+            const teamHeader = isPick ? 'Picked by:' : 'Banned by:';
+
+            const badgesHtml = item.teamBadges.map(([tName, cnt]) =>
+
+                `<span class="inline-flex items-center gap-1 bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold text-slate-200">${tName} <span class="text-amber-300">(${cnt}x)</span></span>`
+
+            ).join('');
+
+
+
+            return `
+
+                <div class="bg-[#0b0c10]/90 border ${isPick ? 'border-emerald-500/20' : 'border-rose-500/20'} rounded-xl p-3 space-y-2 shrink-0">
+
+                    <div class="flex items-center justify-between gap-2">
+
+                        <div class="flex items-center gap-2.5 min-w-0">
+
+                            <span class="w-6 h-6 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-[10px] font-black text-slate-300 shrink-0">${rank}</span>
+
+                            <div class="${isPick ? '' : 'ban-slash-box'} w-10 h-10 rounded-lg border border-white/15 overflow-hidden bg-slate-900 shrink-0">
+
+                                <img src="${getChampionIconUrl(item.name)}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover" alt="${item.name}">
+
+                            </div>
+
+                            <div class="min-w-0">
+
+                                <p class="text-xs sm:text-sm font-black text-white uppercase truncate">${item.name}</p>
+
+                                <p class="text-[11px] text-slate-300 font-semibold">${subLine}</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-right shrink-0">
+
+                            <p class="text-sm font-black ${isPick ? 'text-emerald-400' : 'text-rose-400'}">${rateVal}%</p>
+
+                            <p class="text-[9px] font-bold uppercase text-slate-400">${rateLabel}</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1 pt-1.5 border-t border-white/10">
+
+                        <span class="text-[10px] font-bold text-slate-400 mr-1">${teamHeader}</span>
+
+                        ${badgesHtml}
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        function renderMostPickAndBan() {
+
+            const pickBox = document.getElementById('meta-picked-container');
+
+            const banBox = document.getElementById('meta-banned-container');
+
+            const pickSum = document.getElementById('meta-picked-summary');
+
+            const banSum = document.getElementById('meta-banned-summary');
+
+            if (!pickBox || !banBox) return;
+
+
+
+            const { picked, banned, validMatchesCount } = computeMetaPickAndBanStats();
+
+            const totalPicksCount = picked.reduce((acc, x) => acc + x.count, 0);
+
+            const totalBansCount = banned.reduce((acc, x) => acc + x.count, 0);
+
+
+
+            if (pickSum) pickSum.textContent = `${picked.length} Unique (${totalPicksCount} Picks) • ${validMatchesCount} Matches`;
+
+            if (banSum) banSum.textContent = `${banned.length} Unique (${totalBansCount} Bans) • ${validMatchesCount} Matches`;
+
+
+
+            if (!picked.length) {
+
+                pickBox.innerHTML = `<p class="text-xs text-slate-400 italic py-10 text-center">No Scrim or Tournament picks recorded yet for teams in your Teams List.</p>`;
+
+            } else {
+
+                const baseHtml = picked.map((item, idx) => buildMetaCardHtml(item, idx + 1, 'pick')).join('');
+
+                if (picked.length >= 4) {
+
+                    const duration = Math.max(22, picked.length * 4.5);
+
+                    pickBox.innerHTML = `<div class="meta-marquee-track" style="--marquee-duration: ${duration}s;">${baseHtml}${baseHtml}</div>`;
+
+                } else {
+
+                    pickBox.innerHTML = `<div class="meta-marquee-static">${baseHtml}</div>`;
+
+                }
+
+            }
+
+
+
+            if (!banned.length) {
+
+                banBox.innerHTML = `<p class="text-xs text-slate-400 italic py-10 text-center">No Scrim or Tournament bans recorded yet for teams in your Teams List.</p>`;
+
+            } else {
+
+                const baseHtml = banned.map((item, idx) => buildMetaCardHtml(item, idx + 1, 'ban')).join('');
+
+                if (banned.length >= 4) {
+
+                    const duration = Math.max(22, banned.length * 4.5);
+
+                    banBox.innerHTML = `<div class="meta-marquee-track" style="--marquee-duration: ${duration}s;">${baseHtml}${baseHtml}</div>`;
+
+                } else {
+
+                    banBox.innerHTML = `<div class="meta-marquee-static">${baseHtml}</div>`;
+
+                }
+
+            }
+
+        }
+
+
+
         /* PLAYER STATS BASED STRICTLY ON TOURNAMENT MATCHES */
 
         function computePlayerStats(playerObj) {
@@ -3842,11 +4450,17 @@
 
 
 
-        /* PLAYERS LEADERBOARD RENDERING (ONLY REGISTERED TEAM PLAYERS WITH TOURNAMENT MATCHES) */
+        /* PLAYERS LEADERBOARD RENDERING (10 PLAYERS PER PAGE, AUTO-ADDS PAGES WHEN FULL) */
 
         function renderPlayersLeaderboard() {
 
             const tbody = document.getElementById('players-leaderboard-body');
+
+            const pageBar = document.getElementById('leaderboard-pagination-bar');
+
+            const pageInfo = document.getElementById('leaderboard-page-info');
+
+            const pageBtns = document.getElementById('leaderboard-page-buttons');
 
             if (!tbody) return;
 
@@ -3894,6 +4508,8 @@
 
             if (!ranked.length) {
 
+                if (pageBar) pageBar.classList.add('hidden');
+
                 tbody.innerHTML = `
 
                     <tr>
@@ -3914,11 +4530,29 @@
 
 
 
-            tbody.innerHTML = ranked.map((entry, idx) => {
+            const totalPlayers = ranked.length;
+
+            const totalPages = Math.max(1, Math.ceil(totalPlayers / PLAYERS_PER_PAGE));
+
+            if (currentLeaderboardPage > totalPages) currentLeaderboardPage = totalPages;
+
+            if (currentLeaderboardPage < 1) currentLeaderboardPage = 1;
+
+
+
+            const startIdx = (currentLeaderboardPage - 1) * PLAYERS_PER_PAGE;
+
+            const endIdx = Math.min(startIdx + PLAYERS_PER_PAGE, totalPlayers);
+
+            const pageSlice = ranked.slice(startIdx, endIdx);
+
+
+
+            tbody.innerHTML = pageSlice.map((entry, idx) => {
 
                 const { player: p, stats: st } = entry;
 
-                const rankNum = idx + 1;
+                const rankNum = startIdx + idx + 1;
 
                 const rankBadge = rankNum === 1
 
@@ -4005,6 +4639,62 @@
                 `;
 
             }).join('');
+
+
+
+            if (pageBar && pageInfo && pageBtns) {
+
+                pageBar.classList.remove('hidden');
+
+                pageInfo.textContent = `Showing ${startIdx + 1}-${endIdx} of ${totalPlayers} Players (Page ${currentLeaderboardPage} of ${totalPages})`;
+
+
+
+                let btnsHtml = `
+
+                    <button type="button" onclick="goToLeaderboardPage(${currentLeaderboardPage - 1})" ${currentLeaderboardPage <= 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-white/10 font-bold text-[11px] ${currentLeaderboardPage <= 1 ? 'opacity-40 cursor-not-allowed text-slate-500' : 'bg-[#161822] hover:bg-amber-500 hover:text-slate-950 text-slate-200 transition'}">
+
+                        <i class="fa-solid fa-chevron-left"></i>
+
+                    </button>
+
+                `;
+
+
+
+                for (let pNum = 1; pNum <= totalPages; pNum++) {
+
+                    const active = pNum === currentLeaderboardPage;
+
+                    btnsHtml += `
+
+                        <button type="button" onclick="goToLeaderboardPage(${pNum})" class="px-2.5 py-1 rounded-lg font-black text-[11px] transition ${active ? 'bg-amber-500 text-slate-950' : 'bg-[#161822] hover:bg-white/10 text-slate-300 border border-white/10'}">
+
+                            ${pNum}
+
+                        </button>
+
+                    `;
+
+                }
+
+
+
+                btnsHtml += `
+
+                    <button type="button" onclick="goToLeaderboardPage(${currentLeaderboardPage + 1})" ${currentLeaderboardPage >= totalPages ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-white/10 font-bold text-[11px] ${currentLeaderboardPage >= totalPages ? 'opacity-40 cursor-not-allowed text-slate-500' : 'bg-[#161822] hover:bg-amber-500 hover:text-slate-950 text-slate-200 transition'}">
+
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                `;
+
+
+
+                pageBtns.innerHTML = btnsHtml;
+
+            }
 
         }
 
