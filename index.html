@@ -538,7 +538,7 @@
 
                                 <th class="py-3 px-4">Player / Team</th>
 
-                                <th class="py-3 px-4">Top Champions</th>
+                                <th class="py-3 px-4">Top Champions / Agents</th>
 
                                 <th class="py-3 px-4 text-center">W - L</th>
 
@@ -582,7 +582,7 @@
 
                     <div class="w-1 h-5 bg-red-600 rounded"></div>
 
-                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History • Score, Team KDA & Team Gold</h2>
+                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History • Score, Team KDA & Map</h2>
 
                 </div>
 
@@ -1136,7 +1136,7 @@
 
                     <div class="flex justify-between items-center">
 
-                        <h3 id="match-form-title" class="font-black text-xs uppercase text-red-500">3. Add / Edit Match (Score, Team KDA & Team Gold)</h3>
+                        <h3 id="match-form-title" class="font-black text-xs uppercase text-red-500">3. Add / Edit Match (Score, Team KDA & Map)</h3>
 
                         <button id="cancel-match-edit-btn" onclick="resetMatchForm()" type="button" class="hidden text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded hover:bg-slate-700">Cancel Edit</button>
 
@@ -1148,7 +1148,7 @@
 
 
 
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="grid grid-cols-3 gap-2">
 
                         <div>
 
@@ -1179,6 +1179,42 @@
                                 <option value="Showmatch">Showmatch</option>
 
                             </select>
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-[10px] font-bold text-slate-400 uppercase">Map (Valorant):</label>
+
+                            <input type="text" id="m-map" list="valorant-maps-datalist" placeholder="e.g. Ascent, Haven" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
+
+                            <datalist id="valorant-maps-datalist">
+
+                                <option value="Ascent">
+
+                                <option value="Bind">
+
+                                <option value="Haven">
+
+                                <option value="Split">
+
+                                <option value="Icebox">
+
+                                <option value="Breeze">
+
+                                <option value="Fracture">
+
+                                <option value="Pearl">
+
+                                <option value="Lotus">
+
+                                <option value="Sunset">
+
+                                <option value="Abyss">
+
+                                <option value="Corrode">
+
+                            </datalist>
 
                         </div>
 
@@ -1214,7 +1250,7 @@
 
                             <label class="text-[10px] font-bold text-slate-400 uppercase">Score:</label>
 
-                            <input type="text" id="m-score" placeholder="2 - 0 or 24 - 11" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
+                            <input type="text" id="m-score" placeholder="13 - 9 or 2 - 0" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
 
                         </div>
 
@@ -1246,19 +1282,9 @@
 
                     <div class="grid grid-cols-2 gap-2">
 
-                        <input type="text" id="m-blue-gold" placeholder="Blue Team Total Gold (e.g. 68.4k)" class="w-full bg-[#0b0c10] border border-amber-500/30 px-3 py-2 rounded text-xs text-amber-200">
+                        <input type="text" id="m-blue-gold" placeholder="Blue Team Total Gold (optional)" class="w-full bg-[#0b0c10] border border-amber-500/30 px-3 py-2 rounded text-xs text-amber-200">
 
-                        <input type="text" id="m-red-gold" placeholder="Red Team Total Gold (e.g. 59.1k)" class="w-full bg-[#0b0c10] border border-amber-500/30 px-3 py-2 rounded text-xs text-amber-200">
-
-                    </div>
-
-
-
-                    <div class="grid grid-cols-2 gap-2">
-
-                        <input type="text" id="m-blue-kda" placeholder="Blue Team KDA (auto if blank, e.g. 6.8)" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-white">
-
-                        <input type="text" id="m-red-kda" placeholder="Red Team KDA (auto if blank, e.g. 3.1)" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-white">
+                        <input type="text" id="m-red-gold" placeholder="Red Team Total Gold (optional)" class="w-full bg-[#0b0c10] border border-amber-500/30 px-3 py-2 rounded text-xs text-amber-200">
 
                     </div>
 
@@ -1266,9 +1292,19 @@
 
                     <div class="grid grid-cols-2 gap-2">
 
-                        <input type="text" id="m-blue-bans" placeholder="Blue Bans (e.g. Akali, Lee Sin, Jinx)" class="w-full bg-[#0b0c10] border border-rose-500/30 px-3 py-2 rounded text-xs text-rose-200">
+                        <input type="text" id="m-blue-kda" placeholder="Blue Team KDA (auto if blank)" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-white">
 
-                        <input type="text" id="m-red-bans" placeholder="Red Bans (e.g. Yasuo, Vi, Lux)" class="w-full bg-[#0b0c10] border border-rose-500/30 px-3 py-2 rounded text-xs text-rose-200">
+                        <input type="text" id="m-red-kda" placeholder="Red Team KDA (auto if blank)" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-white">
+
+                    </div>
+
+
+
+                    <div class="grid grid-cols-2 gap-2">
+
+                        <input type="text" id="m-blue-bans" placeholder="Blue Bans (optional)" class="w-full bg-[#0b0c10] border border-rose-500/30 px-3 py-2 rounded text-xs text-rose-200">
+
+                        <input type="text" id="m-red-bans" placeholder="Red Bans (optional)" class="w-full bg-[#0b0c10] border border-rose-500/30 px-3 py-2 rounded text-xs text-rose-200">
 
                     </div>
 
@@ -1276,7 +1312,7 @@
 
                     <p class="text-[10px] text-slate-400">
 
-                        Line format: <code class="text-red-300">IGN | Champion | KDA | MVP (optional)</code>
+                        Line format: <code class="text-red-300">IGN | Champion / Agent | KDA | MVP (optional)</code>
 
                     </p>
 
@@ -1292,7 +1328,7 @@
 
                         </div>
 
-                        <textarea id="m-blue-data" rows="4" placeholder="Tyad | Akali | 12/2/5 | MVP" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
+                        <textarea id="m-blue-data" rows="4" placeholder="Tyad | Jett | 24/12/5 | MVP" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
 
 
 
@@ -1304,7 +1340,7 @@
 
                         </div>
 
-                        <textarea id="m-red-data" rows="4" placeholder="RivalMid | Viktor | 4/6/3" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
+                        <textarea id="m-red-data" rows="4" placeholder="RivalMid | Omen | 15/16/7" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-slate-200 font-mono"></textarea>
 
                     </div>
 
@@ -1542,7 +1578,7 @@
 
             <div class="space-y-2">
 
-                <p class="text-[10px] font-black uppercase tracking-wider text-red-400">Most Picked & KDA Champions</p>
+                <p class="text-[10px] font-black uppercase tracking-wider text-red-400">Most Picked & KDA Champions / Agents</p>
 
                 <div id="tmodal-team-champs" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
@@ -1594,7 +1630,7 @@
 
                 <button type="button" id="ptab-overview" onclick="switchPlayerTab('overview')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white">Overview</button>
 
-                <button type="button" id="ptab-champs" onclick="switchPlayerTab('champs')" class="px-3 py-1.5 rounded-lg bg-[#0b0c10] text-slate-300 border border-white/10">Champions</button>
+                <button type="button" id="ptab-champs" onclick="switchPlayerTab('champs')" class="px-3 py-1.5 rounded-lg bg-[#0b0c10] text-slate-300 border border-white/10">Champions / Agents</button>
 
             </div>
 
@@ -1676,13 +1712,13 @@
 
 
 
-            <!-- CHAMPIONS TAB -->
+            <!-- CHAMPIONS / AGENTS TAB -->
 
             <div id="pview-champs" class="hidden space-y-3">
 
                 <div class="space-y-2">
 
-                    <p class="text-[10px] font-black uppercase tracking-wider text-amber-300">Top 3 Best Champions</p>
+                    <p class="text-[10px] font-black uppercase tracking-wider text-amber-300">Top 3 Best Champions / Agents</p>
 
                     <div id="modal-top3-champs" class="space-y-2"></div>
 
@@ -1690,7 +1726,7 @@
 
                 <div class="space-y-2 pt-2 border-t border-white/10">
 
-                    <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">All Champions (Winrate & KDA)</p>
+                    <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">All Champions / Agents (Winrate & KDA)</p>
 
                     <div id="modal-champs-list" class="space-y-2"></div>
 
@@ -1710,7 +1746,27 @@
 
         <div class="glass-card border border-blue-500/30 rounded-2xl p-4 sm:p-6 w-full max-w-4xl shadow-2xl relative space-y-4 max-h-[95vh] overflow-y-auto">
 
-            <button onclick="closeMatchModal()" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white w-7 h-7 flex items-center justify-center bg-white/10 rounded-full">&times;</button>
+            <button onclick="closeMatchModal()" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white w-7 h-7 flex items-center justify-center bg-white/10 rounded-full z-10">&times;</button>
+
+
+
+            <div id="match-modal-map-banner" class="hidden relative h-28 sm:h-32 rounded-xl overflow-hidden border border-white/15">
+
+                <img id="match-modal-map-img" src="" onerror="this.parentElement.classList.add('hidden')" class="w-full h-full object-cover" alt="Map">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c14] via-[#0b0c14]/45 to-transparent flex items-end p-3">
+
+                    <div>
+
+                        <span class="text-[9px] font-black uppercase tracking-widest text-rose-400 block">Map Played</span>
+
+                        <h4 id="match-modal-map-title" class="gaming-font text-base sm:text-lg font-black text-white uppercase">ASCENT</h4>
+
+                    </div>
+
+                </div>
+
+            </div>
 
 
 
@@ -1754,7 +1810,7 @@
 
                     </div>
 
-                    <div class="space-y-1">
+                    <div id="blue-bans-wrap" class="space-y-1">
 
                         <p class="text-[10px] font-black uppercase tracking-wider text-rose-300">Ban Champs</p>
 
@@ -1784,7 +1840,7 @@
 
                     </div>
 
-                    <div class="space-y-1">
+                    <div id="red-bans-wrap" class="space-y-1">
 
                         <p class="text-[10px] font-black uppercase tracking-wider text-rose-300">Ban Champs</p>
 
@@ -1860,15 +1916,165 @@
 
         const CUSTOM_CHAMP_ICONS = {
 
+            /* Wild Rift / League custom icons */
+
             kaisa: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/pzHOEk3Ag1-yfdqEEgcz4rHSruAoKbkkqJaBNDGcP.jpg",
 
             chogath: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/cld1YNTwnF-KrCbbSKBaElUPos0hM4Vno38pGIrUK.webp",
 
             yunara: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/O3leZUD9VX-fw7TrZQJlrifuCzlWTesPVA3A7De7b.png",
 
-            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/SKcZFJyrME-7rQ1b0TSnRy9onYqPRBdKtHHD7oLzB.jpg"
+            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/SKcZFJyrME-7rQ1b0TSnRy9onYqPRBdKtHHD7oLzB.jpg",
+
+
+
+            /* Valorant Agents — Duelists */
+
+            hush: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/zGnQ4BIkUD-lLmLgShKpbX7h8mVQaAh45PzlQ5qQI.png",
+
+            iso: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/ZiabmQxs4b-AhUTImYU2w4NPlCH51zV7MV7D4gFoV.webp",
+
+            jett: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/8iv9HSDQsO-IF0Rb9gCiZEx4d3RjxD1T8JS6E9aQj.webp",
+
+            neon: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/EtbEA7009k-9HRQhVMgOsaMJQIsET8VetCg3q8loI.webp",
+
+            phoenix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/bVWv07yCem-bj6VhoMCDRiEut0UMx9UuzbEZ78jop.webp",
+
+            raze: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/7Dty1WNfNm-eaPwj7GF2zviFbrFz5G3R4kNUunOap.webp",
+
+            reyna: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CMV5mHmPVW-iNCxhWRmgZgXdBDOu6IMxIYLEPwBW2.webp",
+
+            waylay: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/b702JlGxjH-ruDdJa1g4JUVnLXgUJ60Ek23epPPOH.webp",
+
+            yoru: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/wtPQasv3D0-1Rp4R2lSwu1NKsNrH7l3PgSqQ6RRce.webp",
+
+
+
+            /* Valorant Agents — Initiators */
+
+            breach: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/A4X2QklgAR-QYyUnEUGS0i2MzPAoqfj3ZS3XPvF6p.webp",
+
+            fade: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/Hjvai0pEo2-mA56Eyow2AJ4lMOLp1jnynVfnnHZMi.webp",
+
+            gekko: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/R7oMBWyMpn-6g875kOJRvMR6z2pocmwj6kC8W8skf.webp",
+
+            kayo: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/U9kLdPYmjN-cd9CQIXKL0zY5AW5sUxaZm3DfIIwO0.webp",
+
+            skye: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fMG9Xp3IOA-d1iAKrK3U3Qsmx5A3Ojq21cFckzwKg.webp",
+
+            sova: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/R7Y2GirlIN-ZYnYnT8yqgZjVmpA4P8GH93MHa7IJy.webp",
+
+            tejo: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fO44htgyDR-VoOJNRTOsO1N6Oz0CGQuK5FUTXeccu.webp",
+
+
+
+            /* Valorant Agents — Controllers */
+
+            astra: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CAbsY0kwKu-u9niO3RNgySpbtXsm1ItjKNQJBMytf.webp",
+
+            brimstone: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/QCgK7aSGWc-38uFBrbHv4Xao1hvnZTvi4T6kxbM70.webp",
+
+            clove: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fUPX0HOrsh-LBVM5wdCYiMDTZefs8Pr3LricqcTrk.webp",
+
+            harbor: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/4767TJShK7-kHoHo8Fy9lQLXaUyyoWIRNDpg9nQT3.webp",
+
+            miks: "https://i.ibb.co/RpC9JHcY/Miks-icone-petite-thumb.webp",
+
+            omen: "https://i.ibb.co/Q7wt1F3q/Omen-square-icon.webp",
+
+            viper: "https://i.ibb.co/4ZGNqPbF/Viper-square-icon.webp",
+
+
+
+            /* Valorant Agents — Sentinels */
+
+            chamber: "https://i.ibb.co/9mF91dY7/Chamber-square-icon.webp",
+
+            cypher: "https://i.ibb.co/k2ymH6CT/Cypher-square-icon.webp",
+
+            deadlock: "https://i.ibb.co/nsC2L4rP/Deadlock-square-icon.webp",
+
+            killjoy: "https://i.ibb.co/VcT9T38b/Killjoy-hype-master-icon.png",
+
+            sage: "https://i.ibb.co/gb1JzpS4/Sage-hype-master-icon.png",
+
+            veto: "https://i.ibb.co/40yW1wQ/Veto-hype-master-icon.png",
+
+            vyse: "https://i.ibb.co/jS2Vh0g/Vyse-hype-master-icon.png"
 
         };
+
+
+
+        /* Valorant Maps Splash Art (populated dynamically via valorant-api.com + static fallback UUIDs) */
+
+        const VALORANT_MAP_SPLASH = {
+
+            ascent: "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
+
+            bind: "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png",
+
+            haven: "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
+
+            split: "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png",
+
+            icebox: "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/splash.png",
+
+            breeze: "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/splash.png",
+
+            fracture: "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/splash.png",
+
+            pearl: "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/splash.png",
+
+            lotus: "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png",
+
+            sunset: "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png",
+
+            abyss: "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/splash.png",
+
+            corrode: "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/splash.png"
+
+        };
+
+
+
+        fetch("https://valorant-api.com/v1/maps")
+
+            .then(res => res.json())
+
+            .then(data => {
+
+                if (data && Array.isArray(data.data)) {
+
+                    data.data.forEach(m => {
+
+                        if (m && m.displayName && (m.splash || m.listViewIcon)) {
+
+                            const key = normalizeLookupKey(m.displayName);
+
+                            if (key) VALORANT_MAP_SPLASH[key] = m.splash || m.listViewIcon;
+
+                        }
+
+                    });
+
+                }
+
+            })
+
+            .catch(() => {});
+
+
+
+        function getMapImageUrl(mapName) {
+
+            const key = normalizeLookupKey(mapName);
+
+            if (!key) return '';
+
+            return VALORANT_MAP_SPLASH[key] || '';
+
+        }
 
 
 
@@ -4258,9 +4464,9 @@
 
             if (!st.sortedChamps.length) {
 
-                document.getElementById('modal-top3-champs').innerHTML = `<p class="text-xs text-slate-400 italic">No tournament champion data yet.</p>`;
+                document.getElementById('modal-top3-champs').innerHTML = `<p class="text-xs text-slate-400 italic">No tournament champion/agent data yet.</p>`;
 
-                document.getElementById('modal-champs-list').innerHTML = `<p class="text-xs text-slate-400 italic">No champions recorded.</p>`;
+                document.getElementById('modal-champs-list').innerHTML = `<p class="text-xs text-slate-400 italic">No champions/agents recorded.</p>`;
 
             } else {
 
@@ -4288,7 +4494,7 @@
 
             const bans = parseList(rawBans);
 
-            if (!bans.length) return `<span class="text-[10px] text-slate-500 italic">None</span>`;
+            if (!bans.length) return '';
 
             return bans.map(ch => `
 
@@ -4362,53 +4568,83 @@
 
                 const redGold = (m.redGold || '').trim();
 
+                const mapName = (m.map || '').trim();
+
+                const mapImg = mapName ? getMapImageUrl(mapName) : '';
+
 
 
                 return `
 
-                    <div onclick="openMatchDetails('${key}')" class="glass-card hover:border-blue-500/40 rounded-xl p-4 space-y-2.5 cursor-pointer transition shadow-xl">
+                    <div onclick="openMatchDetails('${key}')" class="glass-card hover:border-blue-500/40 rounded-xl overflow-hidden cursor-pointer transition shadow-xl flex flex-col">
 
-                        <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
+                        ${mapName ? `
 
-                            <span>${m.game || 'Wild Rift'} • ${m.type || 'Tournament'} • ${m.date || 'Recent'}</span>
+                            <div class="relative h-20 bg-slate-900 overflow-hidden border-b border-white/10">
 
-                            <span class="px-2.5 py-0.5 rounded border font-black ${badgeCls}">${winnerLabel}</span>
+                                ${mapImg ? `<img src="${mapImg}" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-70" alt="${mapName}">` : ''}
 
-                        </div>
+                                <div class="absolute inset-0 bg-gradient-to-r from-[#0b0c14]/90 via-[#0b0c14]/50 to-[#0b0c14]/85 px-4 flex items-center justify-between">
 
-                        <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-rose-300 bg-black/50 border border-rose-500/30 px-2.5 py-0.5 rounded">
 
-                            <div class="min-w-0">
+                                        <i class="fa-solid fa-map-location-dot"></i> ${mapName}
 
-                                <p class="text-xs sm:text-sm font-black text-white uppercase truncate">${m.team || 'Blue Team'}</p>
+                                    </span>
 
-                                <p class="text-[10px] font-bold text-blue-300">KDA: ${blueKda}</p>
+                                    <span class="px-2.5 py-0.5 rounded border text-[10px] font-black uppercase ${badgeCls}">${winnerLabel}</span>
 
-                            </div>
-
-                            <span class="text-xs font-black text-slate-200 bg-white/5 px-2.5 py-1 rounded border border-white/10 shrink-0">${m.score || '0 - 0'}</span>
-
-                            <div class="min-w-0 text-right">
-
-                                <p class="text-xs sm:text-sm font-black text-white uppercase truncate">${m.opponent || 'Red Team'}</p>
-
-                                <p class="text-[10px] font-bold text-red-300">KDA: ${redKda}</p>
-
-                            </div>
-
-                        </div>
-
-                        ${(blueGold || redGold) ? `
-
-                            <div class="flex items-center justify-between text-[11px] font-extrabold pt-1.5 border-t border-white/10 text-amber-300">
-
-                                <span>${blueGold ? `Gold: ${blueGold}` : ''}</span>
-
-                                <span>${redGold ? `Gold: ${redGold}` : ''}</span>
+                                </div>
 
                             </div>
 
                         ` : ''}
+
+                        <div class="p-4 space-y-2.5">
+
+                            <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
+
+                                <span>${m.game || 'Wild Rift'} • ${m.type || 'Tournament'} • ${m.date || 'Recent'}</span>
+
+                                ${!mapName ? `<span class="px-2.5 py-0.5 rounded border font-black ${badgeCls}">${winnerLabel}</span>` : ''}
+
+                            </div>
+
+                            <div class="flex items-center justify-between gap-2">
+
+                                <div class="min-w-0">
+
+                                    <p class="text-xs sm:text-sm font-black text-white uppercase truncate">${m.team || 'Blue Team'}</p>
+
+                                    <p class="text-[10px] font-bold text-blue-300">KDA: ${blueKda}</p>
+
+                                </div>
+
+                                <span class="text-xs font-black text-slate-200 bg-white/5 px-2.5 py-1 rounded border border-white/10 shrink-0">${m.score || '0 - 0'}</span>
+
+                                <div class="min-w-0 text-right">
+
+                                    <p class="text-xs sm:text-sm font-black text-white uppercase truncate">${m.opponent || 'Red Team'}</p>
+
+                                    <p class="text-[10px] font-bold text-red-300">KDA: ${redKda}</p>
+
+                                </div>
+
+                            </div>
+
+                            ${(blueGold || redGold) ? `
+
+                                <div class="flex items-center justify-between text-[11px] font-extrabold pt-1.5 border-t border-white/10 text-amber-300">
+
+                                    <span>${blueGold ? `Gold: ${blueGold}` : ''}</span>
+
+                                    <span>${redGold ? `Gold: ${redGold}` : ''}</span>
+
+                                </div>
+
+                            ` : ''}
+
+                        </div>
 
                     </div>
 
@@ -4428,7 +4664,41 @@
 
 
 
-            document.getElementById('match-modal-type').textContent = `${m.game || 'Wild Rift'} • ${m.type || 'Tournament'}`;
+            const mapName = (m.map || '').trim();
+
+            const mapBanner = document.getElementById('match-modal-map-banner');
+
+            const mapImgEl = document.getElementById('match-modal-map-img');
+
+            const mapTitleEl = document.getElementById('match-modal-map-title');
+
+            if (mapName && mapBanner && mapImgEl && mapTitleEl) {
+
+                const url = getMapImageUrl(mapName);
+
+                mapTitleEl.textContent = mapName;
+
+                if (url) {
+
+                    mapImgEl.src = url;
+
+                    mapBanner.classList.remove('hidden');
+
+                } else {
+
+                    mapBanner.classList.add('hidden');
+
+                }
+
+            } else if (mapBanner) {
+
+                mapBanner.classList.add('hidden');
+
+            }
+
+
+
+            document.getElementById('match-modal-type').textContent = `${m.game || 'Wild Rift'} • ${m.type || 'Tournament'}${mapName ? ` • ${mapName}` : ''}`;
 
             document.getElementById('match-modal-teams').textContent = `${m.team || 'Blue Team'} vs ${m.opponent || 'Red Team'}`;
 
@@ -4456,13 +4726,23 @@
 
             document.getElementById('red-team-kda').textContent = `KDA: ${computeSideTeamKda(m, 'red')}`;
 
-            document.getElementById('blue-team-gold').textContent = m.blueGold ? `Gold: ${m.blueGold}` : 'Gold: -';
+            document.getElementById('blue-team-gold').textContent = m.blueGold ? `Gold: ${m.blueGold}` : '';
 
-            document.getElementById('red-team-gold').textContent = m.redGold ? `Gold: ${m.redGold}` : 'Gold: -';
+            document.getElementById('red-team-gold').textContent = m.redGold ? `Gold: ${m.redGold}` : '';
 
-            document.getElementById('blue-team-bans').innerHTML = renderBansHtml(m.blueBans);
 
-            document.getElementById('red-team-bans').innerHTML = renderBansHtml(m.redBans);
+
+            const blueBansHtml = renderBansHtml(m.blueBans);
+
+            const redBansHtml = renderBansHtml(m.redBans);
+
+            document.getElementById('blue-bans-wrap').classList.toggle('hidden', !blueBansHtml);
+
+            document.getElementById('red-bans-wrap').classList.toggle('hidden', !redBansHtml);
+
+            document.getElementById('blue-team-bans').innerHTML = blueBansHtml;
+
+            document.getElementById('red-team-bans').innerHTML = redBansHtml;
 
 
 
@@ -5048,6 +5328,8 @@
 
             document.getElementById('editing-match-id').value = '';
 
+            document.getElementById('m-map').value = '';
+
             document.getElementById('m-team').value = 'Rift Raiders First Team';
 
             document.getElementById('m-opp').value = '';
@@ -5072,7 +5354,7 @@
 
             document.getElementById('m-red-data').value = '';
 
-            document.getElementById('match-form-title').textContent = '3. Add / Edit Match (Score, Team KDA & Team Gold)';
+            document.getElementById('match-form-title').textContent = '3. Add / Edit Match (Score, Team KDA & Map)';
 
             document.getElementById('save-match-btn').textContent = 'Save Match';
 
@@ -5093,6 +5375,8 @@
             document.getElementById('m-game').value = m.game || 'Wild Rift';
 
             document.getElementById('m-type').value = m.type || 'Tournament';
+
+            document.getElementById('m-map').value = m.map || '';
 
             document.getElementById('m-team').value = m.team || '';
 
@@ -5139,6 +5423,8 @@
                 game: document.getElementById('m-game').value,
 
                 type: document.getElementById('m-type').value,
+
+                map: document.getElementById('m-map').value.trim(),
 
                 team: document.getElementById('m-team').value.trim(),
 
@@ -5514,7 +5800,9 @@
 
                     const m = allMatches[k];
 
-                    return adminRow(`[${m.game || 'Wild Rift'}] ${m.team} vs ${m.opponent} (${m.score || ''})`, `editMatch('${k}')`, `deleteItem('matches','${k}')`);
+                    const mapTag = m.map ? ` • ${m.map}` : '';
+
+                    return adminRow(`[${m.game || 'Wild Rift'}${mapTag}] ${m.team} vs ${m.opponent} (${m.score || ''})`, `editMatch('${k}')`, `deleteItem('matches','${k}')`);
 
                 }).join('');
 
