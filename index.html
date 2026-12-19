@@ -86,6 +86,66 @@
 
 
 
+        /* Splash / Loading Screen */
+
+        #rr-splash-screen {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 9999;
+
+            background: radial-gradient(circle at center, #181a28 0%, #07080c 75%);
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 1.5rem;
+
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+
+        }
+
+        #rr-splash-screen.splash-hide {
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            pointer-events: none;
+
+        }
+
+        @keyframes splashLogoPulse {
+
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+
+            50% { transform: scale(1.04); box-shadow: 0 0 28px 6px rgba(239, 68, 68, 0.25); }
+
+        }
+
+        .splash-logo-ring { animation: splashLogoPulse 1.8s ease-in-out infinite; }
+
+        @keyframes splashBarSweep {
+
+            0% { transform: translateX(-100%); }
+
+            50% { transform: translateX(60%); }
+
+            100% { transform: translateX(220%); }
+
+        }
+
+        .splash-bar-fill { animation: splashBarSweep 1.3s ease-in-out infinite; }
+
+
+
         .ban-slash-box {
 
             position: relative;
@@ -277,6 +337,40 @@
 </head>
 
 <body class="antialiased pb-20">
+
+
+
+    <!-- SPLASH / LOADING SCREEN -->
+
+    <div id="rr-splash-screen" aria-label="Loading Rift Raiders">
+
+        <div class="text-center space-y-4 max-w-xs w-full">
+
+            <div class="w-20 h-20 mx-auto rounded-2xl overflow-hidden border-2 border-red-500 splash-logo-ring bg-[#161822]">
+
+                <img id="splash-logo-img" src="https://i.postimg.cc/7YSfxF9S/Messenger-creation-8F923E1D-5794-4B7D-8629-CB39B37F9FEB.jpg" onerror="handleImgError(this, 'logo')" alt="Rift Raiders" class="w-full h-full object-cover">
+
+            </div>
+
+            <div class="space-y-1">
+
+                <h2 class="gaming-font font-black text-lg text-white uppercase tracking-widest">RIFT <span class="text-red-500">RAIDERS</span></h2>
+
+                <p id="splash-status-text" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Syncing Guild Data...</p>
+
+            </div>
+
+            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+
+                <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-red-600 via-amber-400 to-red-600 splash-bar-fill"></div>
+
+            </div>
+
+            <button type="button" onclick="dismissSplashScreen()" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:text-slate-300 transition pt-1">Skip</button>
+
+        </div>
+
+    </div>
 
 
 
@@ -1996,7 +2090,7 @@
 
 
 
-    <!-- NEWS DETAILS MODAL -->
+    <!-- NEWS DETAILS & STARTUP POP-OUT MODAL -->
 
     <div id="news-modal-backdrop" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 hidden">
 
@@ -2658,6 +2752,86 @@
 
 
 
+        /* SPLASH SCREEN & STARTUP NEWS POP-OUT */
+
+        let splashDismissed = false;
+
+        let startupNewsChecked = false;
+
+        let initialSyncCount = 0;
+
+        const REQUIRED_INITIAL_SYNCS = 5;
+
+
+
+        function dismissSplashScreen() {
+
+            if (splashDismissed) return;
+
+            splashDismissed = true;
+
+            const splash = document.getElementById('rr-splash-screen');
+
+            if (splash) {
+
+                splash.classList.add('splash-hide');
+
+                setTimeout(() => { splash.style.display = 'none'; }, 500);
+
+            }
+
+            maybeShowStartupNewsPopout();
+
+        }
+
+        function markInitialSyncDone() {
+
+            initialSyncCount++;
+
+            const statusEl = document.getElementById('splash-status-text');
+
+            if (statusEl) {
+
+                const pct = Math.min(100, Math.round((initialSyncCount / REQUIRED_INITIAL_SYNCS) * 100));
+
+                statusEl.textContent = `Loading Hub... ${pct}%`;
+
+            }
+
+            if (initialSyncCount >= REQUIRED_INITIAL_SYNCS) {
+
+                setTimeout(dismissSplashScreen, 350);
+
+            }
+
+        }
+
+        setTimeout(dismissSplashScreen, 2600);
+
+
+
+        function maybeShowStartupNewsPopout() {
+
+            if (startupNewsChecked || !splashDismissed || !allNews.length) return;
+
+            startupNewsChecked = true;
+
+            const latest = allNews[allNews.length - 1];
+
+            if (!latest || !latest.id) return;
+
+            const lastSeenId = localStorage.getItem('rr_last_seen_news_id') || '';
+
+            if (lastSeenId !== latest.id) {
+
+                openNewsModal(latest.id, true);
+
+            }
+
+        }
+
+
+
         /* STATE */
 
         let siteSettings = { logo: defaultLogoUrl, about: '' };
@@ -2910,6 +3084,8 @@
 
         /* FIREBASE */
 
+        let settingsSynced = false;
+
         db.ref('settings').on('value', snap => {
 
             const d = snap.val() || {};
@@ -2918,11 +3094,15 @@
 
             const l = document.getElementById('header-logo'); if (l) { delete l.dataset.fallbackApplied; l.src = siteSettings.logo; }
 
+            const sl = document.getElementById('splash-logo-img'); if (sl) { delete sl.dataset.fallbackApplied; sl.src = siteSettings.logo; }
+
             const a = document.getElementById('about-us-text'); if (a) a.textContent = siteSettings.about;
 
             if (document.getElementById('setting-logo-url')) document.getElementById('setting-logo-url').value = siteSettings.logo;
 
             if (document.getElementById('setting-about-text')) document.getElementById('setting-about-text').value = siteSettings.about;
+
+            if (!settingsSynced) { settingsSynced = true; markInitialSyncDone(); }
 
         });
 
@@ -2940,7 +3120,9 @@
 
         function refreshAllRosterAndAdminViews() { renderGroupsAndTeams(); renderPlayersLeaderboard(); renderMostPickAndBan(); renderAdminDropdowns(); renderAllAdminLists(); }
 
-        function bindCollection(path, setterFn, renderFn) {
+        function bindCollection(path, setterFn, renderFn, onFirstSync) {
+
+            let synced = false;
 
             db.ref(path).on('value', snap => {
 
@@ -2956,6 +3138,8 @@
 
                 renderAdminDropdowns(); renderAllAdminLists();
 
+                if (!synced) { synced = true; markInitialSyncDone(); if (typeof onFirstSync === 'function') onFirstSync(); }
+
             });
 
         }
@@ -2970,7 +3154,7 @@
 
         bindCollection('creators', arr => { allCreators = arr; }, renderCreators);
 
-        bindCollection('news', arr => { allNews = arr; }, renderNewsCarousel);
+        bindCollection('news', arr => { allNews = arr; }, renderNewsCarousel, maybeShowStartupNewsPopout);
 
         bindCollection('highlights', arr => { allHighlights = arr; }, renderHighlightsStage);
 
@@ -3090,7 +3274,7 @@
 
             const merged = getMergedRegisteredTeams();
 
-            return merged.some(t => (p.teamId && !t.isDerived && p.teamId === t.id) || ((teamNamesMatch(p.team, t.name) || (p.tag && t.tag && normalizeTeamKey(p.tag) === normalizeTeamKey(t.tag))) && (!p.game || !t.game || p.game.toLowerCase() === t.game.toLowerCase())));
+            return merged.some(t => (p.teamId && !t.isDerived && p.teamId === t.id) || ((teamNamesMatch(p.team, t.name) || (p.tag && p.tag && normalizeTeamKey(p.tag) === normalizeTeamKey(t.tag))) && (!p.game || !t.game || p.game.toLowerCase() === t.game.toLowerCase())));
 
         }
 
@@ -3206,13 +3390,17 @@
 
         function prevNewsSlide() { if (allNews.length > 1) { newsSlideDir = 'prev'; currentNewsIndex = (currentNewsIndex - 1 + allNews.length) % allNews.length; renderNewsCarousel(); } }
 
-        function openNewsModal(id) {
+        function openNewsModal(id, isStartup = false) {
 
             const n = allNews.find(item => item.id === id); if (!n) return;
 
+            localStorage.setItem('rr_last_seen_news_id', n.id);
+
             const linkBtn = n.link ? `<a href="${n.link}" target="_blank" class="inline-block bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg uppercase">Open Link</a>` : '';
 
-            document.getElementById('news-modal-content').innerHTML = `<div class="h-48 rounded-xl overflow-hidden bg-slate-900 border border-white/10"><img src="${n.img || FALLBACK_IMAGES.logo}" onerror="handleImgError(this, 'logo')" class="w-full h-full object-cover"></div><span class="bg-red-600/20 text-red-400 border border-red-500/30 text-[9px] font-black px-2.5 py-0.5 rounded uppercase">Announcement</span><h3 class="text-white font-black text-lg uppercase">${n.title || ''}</h3><p class="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap leading-relaxed">${n.desc || ''}</p><div>${linkBtn}</div>`;
+            const badgeText = isStartup ? 'New Announcement' : 'Announcement';
+
+            document.getElementById('news-modal-content').innerHTML = `<div class="h-48 rounded-xl overflow-hidden bg-slate-900 border border-white/10"><img src="${n.img || FALLBACK_IMAGES.logo}" onerror="handleImgError(this, 'logo')" class="w-full h-full object-cover"></div><span class="bg-red-600/20 text-red-400 border border-red-500/30 text-[9px] font-black px-2.5 py-0.5 rounded uppercase">${badgeText}</span><h3 class="text-white font-black text-lg uppercase">${n.title || ''}</h3><p class="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap leading-relaxed">${n.desc || ''}</p><div class="flex items-center justify-between gap-2">${linkBtn}<button type="button" onclick="closeNewsModal()" class="ml-auto bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2 rounded-lg uppercase">Got It</button></div>`;
 
             document.getElementById('news-modal-backdrop').classList.remove('hidden');
 
