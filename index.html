@@ -332,6 +332,20 @@
 
         }
 
+
+
+        /* Toast Notification Slide-In */
+
+        @keyframes toastSlideIn {
+
+            0% { opacity: 0; transform: translate3d(24px, -12px, 0) scale(0.95); }
+
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+        }
+
+        .toast-enter { animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
     </style>
 
 </head>
@@ -371,6 +385,12 @@
         </div>
 
     </div>
+
+
+
+    <!-- REAL-TIME TOAST NOTIFICATIONS -->
+
+    <div id="rr-toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 w-[300px] sm:w-[340px] pointer-events-none"></div>
 
 
 
@@ -424,13 +444,53 @@
 
 
 
-            <div class="flex items-center space-x-2 shrink-0">
+            <div class="flex items-center space-x-2 shrink-0 relative">
+
+                <!-- NOTIFICATION BELL -->
+
+                <button onclick="toggleNotifPanel()" id="notif-bell-btn" type="button" class="relative bg-[#161822] hover:bg-slate-800 text-slate-200 hover:text-white w-9 h-9 rounded-lg flex items-center justify-center transition border border-white/10" title="Notifications">
+
+                    <i class="fa-solid fa-bell text-sm"></i>
+
+                    <span id="notif-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[9px] font-black flex items-center justify-center border border-[#0b0c14]">0</span>
+
+                </button>
+
+
+
+                <!-- NOTIFICATION DROPDOWN PANEL -->
+
+                <div id="notif-panel" class="hidden fixed sm:absolute top-16 sm:top-11 right-3 sm:right-0 w-[300px] sm:w-[340px] glass-card border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-50">
+
+                    <div class="px-3.5 py-2.5 bg-[#0b0c10]/90 border-b border-white/10 flex items-center justify-between">
+
+                        <span class="gaming-font text-[10px] font-black uppercase text-white">Notifications</span>
+
+                        <div class="flex items-center gap-2">
+
+                            <button onclick="enableBrowserNotifications()" id="enable-browser-notif-btn" type="button" class="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/30 transition">Enable Alerts</button>
+
+                            <button onclick="clearAllNotifications()" type="button" class="text-[10px] text-slate-400 hover:text-white underline">Clear</button>
+
+                        </div>
+
+                    </div>
+
+                    <div id="notif-list" class="max-h-72 overflow-y-auto divide-y divide-white/10">
+
+                        <p class="text-[11px] text-slate-400 italic p-4 text-center">No notifications yet. You'll be notified for News, Roster, Live Streams, Matches & Leaderboard updates.</p>
+
+                    </div>
+
+                </div>
+
+
 
                 <a href="https://docs.google.com/forms/d/1qTTcHVfRsVXhsfKHv5-7qkZnoe6kMtoN2uLVEYY5XVg/viewform" target="_blank" class="bg-[#ff2a2d] hover:bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center space-x-1.5 transition shadow-[0_0_15px_rgba(255,42,45,0.3)]">
 
                     <i class="fa-solid fa-paper-plane"></i>
 
-                    <span>APPLY</span>
+                    <span class="hidden sm:inline">APPLY</span>
 
                 </a>
 
@@ -438,7 +498,7 @@
 
                     <i class="fa-solid fa-lock text-red-500"></i>
 
-                    <span>ADMIN</span>
+                    <span class="hidden sm:inline">ADMIN</span>
 
                 </button>
 
@@ -704,8 +764,6 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                <!-- LEFT: TEAM GROUPS -->
-
                 <div class="glass-card p-4 rounded-2xl space-y-2.5">
 
                     <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-400 px-1">Select Group</h3>
@@ -719,8 +777,6 @@
                 </div>
 
 
-
-                <!-- RIGHT: TEAMS & ROSTER INSIDE SELECTED GROUP -->
 
                 <div class="lg:col-span-2 glass-card p-5 rounded-2xl space-y-4">
 
@@ -756,8 +812,6 @@
 
 
 
-                    <!-- LOOPING TEAMS SHOWCASE -->
-
                     <div id="teams-loop-wrap" class="hidden pt-3 border-t border-white/10 space-y-2">
 
                         <div class="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-slate-400">
@@ -778,7 +832,7 @@
 
 
 
-        <!-- PLAYERS LEADERBOARD (TOURNAMENT MATCHES ONLY, 10 PLAYERS PER PAGE) -->
+        <!-- PLAYERS LEADERBOARD (TOP 3 PODIUM + TABLE) -->
 
         <section id="leaderboard-section" class="space-y-4 scroll-mt-20">
 
@@ -807,6 +861,12 @@
                 </div>
 
             </div>
+
+
+
+            <!-- TOP 3 PODIUM CARDS (BIG PLAYER PORTRAIT WITH NAME INSIDE + BIG CHAMPIONS + STATS BELOW) -->
+
+            <div id="leaderboard-top3-podium" class="hidden grid grid-cols-1 md:grid-cols-3 gap-4 items-end"></div>
 
 
 
@@ -2106,7 +2166,7 @@
 
 
 
-    <!-- POP-OUT TEAM ROSTER MODAL (WITH LOOPING CLICKABLE PLAYERS) -->
+    <!-- POP-OUT TEAM ROSTER MODAL -->
 
     <div id="team-modal-backdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
 
@@ -2752,6 +2812,244 @@
 
 
 
+        /* =========================================================
+
+           IN-APP + BROWSER NOTIFICATION SYSTEM
+
+        ========================================================= */
+
+        let notificationsLog = JSON.parse(localStorage.getItem('rr_notifications_log') || '[]');
+
+        let unreadNotifCount = parseInt(localStorage.getItem('rr_unread_notifs') || '0', 10) || 0;
+
+        let notifReadyFlags = { news: false, teams: false, creators: false, matches: false };
+
+        let knownLiveCreatorIds = new Set();
+
+        let knownNewsIds = new Set();
+
+        let knownTeamIds = new Set();
+
+        let knownMatchIds = new Set();
+
+
+
+        function updateNotifBadge() {
+
+            const badge = document.getElementById('notif-badge');
+
+            if (!badge) return;
+
+            if (unreadNotifCount > 0) {
+
+                badge.textContent = unreadNotifCount > 99 ? '99+' : String(unreadNotifCount);
+
+                badge.classList.remove('hidden');
+
+            } else {
+
+                badge.classList.add('hidden');
+
+            }
+
+            const permBtn = document.getElementById('enable-browser-notif-btn');
+
+            if (permBtn && typeof Notification !== 'undefined') {
+
+                if (Notification.permission === 'granted') {
+
+                    permBtn.textContent = 'Alerts ON';
+
+                    permBtn.className = 'text-[9px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/35';
+
+                }
+
+            }
+
+        }
+
+
+
+        function renderNotifList() {
+
+            const list = document.getElementById('notif-list');
+
+            if (!list) return;
+
+            if (!notificationsLog.length) {
+
+                list.innerHTML = `<p class="text-[11px] text-slate-400 italic p-4 text-center">No notifications yet. You'll be notified for News, Roster, Live Streams, Matches & Leaderboard updates.</p>`;
+
+                return;
+
+            }
+
+            list.innerHTML = notificationsLog.slice(0, 20).map(n => `
+
+                <a href="${n.href || '#'}" onclick="document.getElementById('notif-panel').classList.add('hidden')" class="block px-3.5 py-2.5 hover:bg-white/5 transition">
+
+                    <div class="flex items-start gap-2.5">
+
+                        <span class="w-7 h-7 rounded-lg ${n.color || 'bg-red-600/20 text-red-400'} flex items-center justify-center text-xs shrink-0 mt-0.5"><i class="${n.icon || 'fa-solid fa-bell'}"></i></span>
+
+                        <div class="min-w-0 flex-1">
+
+                            <p class="text-[11px] font-black text-white uppercase truncate">${n.title}</p>
+
+                            <p class="text-[11px] text-slate-300 leading-snug">${n.body}</p>
+
+                            <p class="text-[9px] text-slate-500 mt-0.5">${n.timeLabel || 'Just now'}</p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            `).join('');
+
+        }
+
+
+
+        function toggleNotifPanel() {
+
+            const p = document.getElementById('notif-panel');
+
+            if (!p) return;
+
+            p.classList.toggle('hidden');
+
+            if (!p.classList.contains('hidden')) {
+
+                unreadNotifCount = 0;
+
+                localStorage.setItem('rr_unread_notifs', '0');
+
+                updateNotifBadge();
+
+                renderNotifList();
+
+            }
+
+        }
+
+
+
+        function clearAllNotifications() {
+
+            notificationsLog = [];
+
+            unreadNotifCount = 0;
+
+            localStorage.setItem('rr_notifications_log', '[]');
+
+            localStorage.setItem('rr_unread_notifs', '0');
+
+            updateNotifBadge();
+
+            renderNotifList();
+
+        }
+
+
+
+        function enableBrowserNotifications() {
+
+            if (typeof Notification === 'undefined') {
+
+                showToast('Alerts', 'Browser notifications are not supported on this device.', 'fa-solid fa-circle-info', 'bg-amber-500/20 text-amber-300', '#');
+
+                return;
+
+            }
+
+            Notification.requestPermission().then(perm => {
+
+                updateNotifBadge();
+
+                if (perm === 'granted') {
+
+                    showToast('Notifications Enabled', 'You will now receive alerts for News, Live, Matches & Roster!', 'fa-solid fa-check', 'bg-emerald-500/20 text-emerald-300', '#');
+
+                }
+
+            });
+
+        }
+
+
+
+        function showToast(title, body, icon, colorClass, href) {
+
+            const box = document.getElementById('rr-toast-container');
+
+            if (!box) return;
+
+            const toast = document.createElement('a');
+
+            toast.href = href || '#';
+
+            toast.className = 'toast-enter pointer-events-auto glass-card border border-red-500/40 rounded-xl p-3 shadow-2xl flex items-start gap-2.5 hover:border-red-400 transition';
+
+            toast.innerHTML = `
+
+                <span class="w-8 h-8 rounded-lg ${colorClass || 'bg-red-600/20 text-red-400'} flex items-center justify-center text-xs shrink-0"><i class="${icon || 'fa-solid fa-bell'}"></i></span>
+
+                <div class="min-w-0 flex-1">
+
+                    <p class="text-[11px] font-black text-white uppercase truncate">${title}</p>
+
+                    <p class="text-[11px] text-slate-300 leading-snug">${body}</p>
+
+                </div>
+
+            `;
+
+            box.appendChild(toast);
+
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(20px)'; toast.style.transition = 'all 0.3s ease'; setTimeout(() => toast.remove(), 320); }, 5500);
+
+        }
+
+
+
+        function pushGuildNotification(title, body, icon = 'fa-solid fa-bell', color = 'bg-red-600/20 text-red-400', href = '#') {
+
+            const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            notificationsLog.unshift({ title, body, icon, color, href, timeLabel });
+
+            if (notificationsLog.length > 30) notificationsLog = notificationsLog.slice(0, 30);
+
+            unreadNotifCount++;
+
+            localStorage.setItem('rr_notifications_log', JSON.stringify(notificationsLog));
+
+            localStorage.setItem('rr_unread_notifs', String(unreadNotifCount));
+
+            updateNotifBadge();
+
+            renderNotifList();
+
+            showToast(title, body, icon, color, href);
+
+
+
+            if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+
+                try {
+
+                    new Notification(title, { body, icon: siteSettings.logo || defaultLogoUrl });
+
+                } catch (_) {}
+
+            }
+
+        }
+
+
+
         /* SPLASH SCREEN & STARTUP NEWS POP-OUT */
 
         let splashDismissed = false;
@@ -3120,7 +3418,7 @@
 
         function refreshAllRosterAndAdminViews() { renderGroupsAndTeams(); renderPlayersLeaderboard(); renderMostPickAndBan(); renderAdminDropdowns(); renderAllAdminLists(); }
 
-        function bindCollection(path, setterFn, renderFn, onFirstSync) {
+        function bindCollection(path, setterFn, renderFn, onSync) {
 
             let synced = false;
 
@@ -3138,7 +3436,9 @@
 
                 renderAdminDropdowns(); renderAllAdminLists();
 
-                if (!synced) { synced = true; markInitialSyncDone(); if (typeof onFirstSync === 'function') onFirstSync(); }
+                if (typeof onSync === 'function') onSync(items, !synced);
+
+                if (!synced) { synced = true; markInitialSyncDone(); }
 
             });
 
@@ -3148,13 +3448,63 @@
 
         bindCollection('teamGroups', arr => { allGroups = arr; }, refreshAllRosterAndAdminViews);
 
-        bindCollection('metaTeams', arr => { allTeams = arr; }, refreshAllRosterAndAdminViews);
+        bindCollection('metaTeams', arr => { allTeams = arr; }, refreshAllRosterAndAdminViews, (items, isFirst) => {
+
+            if (isFirst) { items.forEach(t => knownTeamIds.add(t.id)); notifReadyFlags.teams = true; return; }
+
+            items.forEach(t => {
+
+                if (!knownTeamIds.has(t.id)) {
+
+                    knownTeamIds.add(t.id);
+
+                    pushGuildNotification('New Team Added!', `${t.name} (${t.game || 'Wild Rift'}) has joined the roster.`, 'fa-solid fa-users', 'bg-red-600/20 text-red-400', '#teams-section');
+
+                }
+
+            });
+
+        });
 
         bindCollection('roster', arr => { allPlayers = arr; }, refreshAllRosterAndAdminViews);
 
-        bindCollection('creators', arr => { allCreators = arr; }, renderCreators);
+        bindCollection('creators', arr => { allCreators = arr; }, renderCreators, (items, isFirst) => {
 
-        bindCollection('news', arr => { allNews = arr; }, renderNewsCarousel, maybeShowStartupNewsPopout);
+            const currentLive = new Set(items.filter(c => c.isLive).map(c => c.id));
+
+            if (isFirst) { knownLiveCreatorIds = currentLive; notifReadyFlags.creators = true; return; }
+
+            items.forEach(c => {
+
+                if (c.isLive && !knownLiveCreatorIds.has(c.id)) {
+
+                    pushGuildNotification('Creator is LIVE!', `${c.name} is now live${c.liveTitle ? `: ${c.liveTitle}` : '!'}`, 'fa-solid fa-tower-broadcast', 'bg-red-600 text-white', '#creators-section');
+
+                }
+
+            });
+
+            knownLiveCreatorIds = currentLive;
+
+        });
+
+        bindCollection('news', arr => { allNews = arr; }, renderNewsCarousel, (items, isFirst) => {
+
+            if (isFirst) { items.forEach(n => knownNewsIds.add(n.id)); notifReadyFlags.news = true; maybeShowStartupNewsPopout(); return; }
+
+            items.forEach(n => {
+
+                if (!knownNewsIds.has(n.id)) {
+
+                    knownNewsIds.add(n.id);
+
+                    pushGuildNotification('New Announcement!', n.title || 'Check the latest Rift Raiders update.', 'fa-solid fa-bullhorn', 'bg-amber-500/20 text-amber-300', '#news-section');
+
+                }
+
+            });
+
+        });
 
         bindCollection('highlights', arr => { allHighlights = arr; }, renderHighlightsStage);
 
@@ -3172,7 +3522,41 @@
 
         db.ref('matches').on('value', snap => {
 
-            allMatches = (snap && snap.exists() && typeof snap.val() === 'object') ? snap.val() : {};
+            const val = (snap && snap.exists() && typeof snap.val() === 'object') ? snap.val() : {};
+
+            const keys = Object.keys(val);
+
+            if (!notifReadyFlags.matches) {
+
+                keys.forEach(k => knownMatchIds.add(k));
+
+                notifReadyFlags.matches = true;
+
+            } else {
+
+                keys.forEach(k => {
+
+                    if (!knownMatchIds.has(k) && val[k]) {
+
+                        knownMatchIds.add(k);
+
+                        const m = val[k];
+
+                        pushGuildNotification('New Match Uploaded!', `${m.team} vs ${m.opponent} (${m.score || 'Final'})`, 'fa-solid fa-gamepad', 'bg-blue-500/20 text-blue-300', '#matches-section');
+
+                        if ((m.type || '').trim().toLowerCase() === 'tournament') {
+
+                            pushGuildNotification('Leaderboard Updated!', `New tournament stats recorded for ${m.team} vs ${m.opponent}.`, 'fa-solid fa-trophy', 'bg-amber-500/20 text-amber-300', '#leaderboard-section');
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+            allMatches = val;
 
             renderMatches(); refreshAllRosterAndAdminViews();
 
@@ -3588,7 +3972,7 @@
 
 
 
-        /* PLAYER STATS & LEADERBOARD */
+        /* PLAYER STATS & LEADERBOARD (WITH TOP 3 PODIUM) */
 
         function computePlayerStats(playerObj) {
 
@@ -3630,15 +4014,155 @@
 
         }
 
+
+
+        function buildTop3CardHtml(entry, rankNum) {
+
+            const { player: p, stats: st } = entry;
+
+            const isFirst = rankNum === 1;
+
+            const borderCls = rankNum === 1 ? 'border-amber-400/70 md:-translate-y-2 shadow-[0_0_25px_rgba(251,191,36,0.2)]' : rankNum === 2 ? 'border-slate-300/50' : 'border-orange-500/50';
+
+            const badgeCls = rankNum === 1 ? 'bg-amber-400 text-slate-950' : rankNum === 2 ? 'bg-slate-200 text-slate-950' : 'bg-orange-500 text-white';
+
+            const orderCls = rankNum === 1 ? 'md:order-2' : rankNum === 2 ? 'md:order-1' : 'md:order-3';
+
+
+
+            const bigChamps = st.sortedChamps.slice(0, 3).map(c => `
+
+                <div class="flex flex-col items-center gap-1 min-w-0 flex-1">
+
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border border-white/20 bg-slate-900 shadow-lg">
+
+                        <img src="${getChampionIconUrl(c.champ)}" onerror="handleImgError(this, 'champ')" alt="${c.champ}" class="w-full h-full object-cover">
+
+                    </div>
+
+                    <span class="text-[9px] font-black text-slate-200 uppercase truncate w-full text-center">${c.champ}</span>
+
+                </div>
+
+            `).join('');
+
+
+
+            return `
+
+                <div onclick="openPlayerStatsById('${p.id}')" class="glass-card border-2 ${borderCls} ${orderCls} rounded-2xl overflow-hidden cursor-pointer hover:scale-[1.02] transition flex flex-col">
+
+                    <!-- BIG PLAYER PORTRAIT WITH NAME INSIDE -->
+
+                    <div class="relative ${isFirst ? 'h-60 sm:h-64' : 'h-52 sm:h-56'} bg-slate-900 overflow-hidden">
+
+                        <img src="${p.pfp || FALLBACK_IMAGES.player}" onerror="handleImgError(this, 'player')" alt="${p.ign}" class="w-full h-full object-cover object-top">
+
+                        <span class="absolute top-3 left-3 ${badgeCls} gaming-font text-[10px] font-black px-2.5 py-1 rounded-lg uppercase shadow">#${rankNum}</span>
+
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0c14] via-[#0b0c14]/75 to-transparent pt-12 pb-3 px-4">
+
+                            <h3 class="gaming-font font-black text-white ${isFirst ? 'text-lg sm:text-xl' : 'text-base sm:text-lg'} uppercase truncate drop-shadow">${p.ign}${p.tag ? ` <span class="text-xs text-red-400">[${p.tag}]</span>` : ''}</h3>
+
+                            <p class="text-[10px] font-bold text-slate-300 uppercase truncate">${p.team || 'Rift Raiders'} • ${p.role || 'Player'}</p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- BIG TOP CHAMPIONS / AGENTS BELOW PLAYER -->
+
+                    <div class="p-3.5 space-y-3 bg-[#0b0c10]/80 flex-1 flex flex-col justify-between">
+
+                        <div class="space-y-2">
+
+                            <p class="text-[9px] font-black uppercase tracking-wider text-center text-slate-400">Top Champions / Agents</p>
+
+                            <div class="flex items-start justify-center gap-2.5">${bigChamps || '<span class="text-[10px] text-slate-500 italic">No data</span>'}</div>
+
+                        </div>
+
+
+
+                        <!-- AVG KDA, MVP, WINRATE BELOW CHAMPIONS -->
+
+                        <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-white/10 text-center">
+
+                            <div class="bg-white/5 rounded-lg py-1.5 px-1">
+
+                                <p class="text-[9px] font-bold text-slate-400 uppercase">AVG KDA</p>
+
+                                <p class="text-xs sm:text-sm font-black text-emerald-300">${st.avgKda}</p>
+
+                            </div>
+
+                            <div class="bg-white/5 rounded-lg py-1.5 px-1">
+
+                                <p class="text-[9px] font-bold text-slate-400 uppercase">MVP</p>
+
+                                <p class="text-xs sm:text-sm font-black text-amber-300">${st.mvpCount}</p>
+
+                            </div>
+
+                            <div class="bg-white/5 rounded-lg py-1.5 px-1">
+
+                                <p class="text-[9px] font-bold text-slate-400 uppercase">Winrate</p>
+
+                                <p class="text-xs sm:text-sm font-black text-emerald-400">${st.winrate}%</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+
         function renderPlayersLeaderboard() {
 
-            const tbody = document.getElementById('players-leaderboard-body'), pageBar = document.getElementById('leaderboard-pagination-bar');
+            const tbody = document.getElementById('players-leaderboard-body'), pageBar = document.getElementById('leaderboard-pagination-bar'), podium = document.getElementById('leaderboard-top3-podium');
 
             if (!tbody) return;
 
             const ranked = allPlayers.filter(p => p && (p.ign || '').trim() && isPlayerInRegisteredTeam(p) && (currentLeaderboardFilter === 'ALL' || (p.game || 'Wild Rift').toLowerCase() === currentLeaderboardFilter.toLowerCase())).map(p => ({ player: p, stats: computePlayerStats(p) })).filter(x => x.stats.total > 0).sort((a, b) => b.stats.winrate - a.stats.winrate || parseFloat(b.stats.avgKda) - parseFloat(a.stats.avgKda) || b.stats.total - a.stats.total);
 
-            if (!ranked.length) { pageBar?.classList.add('hidden'); tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-4 text-center text-slate-400 italic">No tournament match records yet.</td></tr>`; return; }
+
+
+            if (!ranked.length) {
+
+                podium?.classList.add('hidden');
+
+                pageBar?.classList.add('hidden');
+
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 px-4 text-center text-slate-400 italic">No tournament match records yet.</td></tr>`;
+
+                return;
+
+            }
+
+
+
+            // Render Top 3 Podium Cards
+
+            if (podium) {
+
+                const top3 = ranked.slice(0, 3);
+
+                podium.innerHTML = top3.map((entry, idx) => buildTop3CardHtml(entry, idx + 1)).join('');
+
+                podium.classList.remove('hidden');
+
+            }
+
+
 
             const totalPages = Math.max(1, Math.ceil(ranked.length / PLAYERS_PER_PAGE));
 
@@ -4340,33 +4864,63 @@
 
         async function addOrUpdateHighlight() {
 
-            const editId = document.getElementById('editing-highlight-id').value, title = document.getElementById('h-title').value.trim(), desc = document.getElementById('h-desc').value.trim();
+            const editId = document.getElementById('editing-highlight-id').value;
+
+            const title = document.getElementById('h-title').value.trim();
+
+            const tag = document.getElementById('h-tag').value.trim();
+
+            const date = document.getElementById('h-date').value.trim();
+
+            const desc = document.getElementById('h-desc').value.trim();
+
+            const link = document.getElementById('h-link').value.trim();
 
             let videoUrl = document.getElementById('h-video-url').value.trim();
 
-            const uploadedVideo = await fileToDataUrl(document.getElementById('h-video-file').files[0]);
+            const vFile = document.getElementById('h-video-file').files[0];
 
-            if (uploadedVideo) videoUrl = uploadedVideo;
+            if (vFile) videoUrl = await fileToDataUrl(vFile);
+
+            if (!videoUrl && editId) videoUrl = allHighlights.find(x => x.id === editId)?.videoUrl || '';
 
             let img = await fileToDataUrl(document.getElementById('h-img').files[0], 800, 0.8);
 
-            const existing = editId ? allHighlights.find(x => x.id === editId) : null;
+            if (!img && editId) img = allHighlights.find(x => x.id === editId)?.img || '';
 
-            if (!videoUrl && existing) videoUrl = existing.videoUrl || '';
+            if (!title) return alert('Enter Highlight Title.');
 
-            if (!img && existing) img = existing.img || '';
-
-            if (!title || !desc) return alert('Enter Highlight Title and Description.');
-
-            upsertDoc('highlights', editId, { title, tag: document.getElementById('h-tag').value.trim(), date: document.getElementById('h-date').value.trim(), videoUrl, desc, link: document.getElementById('h-link').value.trim(), img }, 'highlight', 'Highlight');
+            upsertDoc('highlights', editId, { title, tag, date, desc, link, videoUrl, img }, 'highlight', 'Highlight');
 
         }
 
-        function editHighlight(id) { const h = allHighlights.find(x => x.id === id); if (!h) return; document.getElementById('editing-highlight-id').value = h.id; document.getElementById('h-title').value = h.title || ''; document.getElementById('h-tag').value = h.tag || ''; document.getElementById('h-date').value = h.date || ''; document.getElementById('h-video-url').value = (h.videoUrl && !h.videoUrl.startsWith('data:')) ? h.videoUrl : ''; document.getElementById('h-desc').value = h.desc || ''; document.getElementById('h-link').value = h.link || ''; document.getElementById('save-highlight-btn').textContent = 'Update Highlight'; document.getElementById('cancel-highlight-btn').classList.remove('hidden'); }
+        function editHighlight(id) {
+
+            const h = allHighlights.find(x => x.id === id); if (!h) return;
+
+            document.getElementById('editing-highlight-id').value = h.id;
+
+            document.getElementById('h-title').value = h.title || '';
+
+            document.getElementById('h-tag').value = h.tag || '';
+
+            document.getElementById('h-date').value = h.date || '';
+
+            document.getElementById('h-video-url').value = (h.videoUrl && !h.videoUrl.startsWith('data:')) ? h.videoUrl : '';
+
+            document.getElementById('h-desc').value = h.desc || '';
+
+            document.getElementById('h-link').value = h.link || '';
+
+            document.getElementById('save-highlight-btn').textContent = 'Update Highlight';
+
+            document.getElementById('cancel-highlight-btn').classList.remove('hidden');
+
+        }
 
 
 
-        function deleteItem(path, id) { if (!id || String(id).startsWith('derived__')) return; if (!confirm('Delete this item?')) return; db.ref(`${path}/${id}`).remove().then(() => setAdminStatus('Deleted.')).catch(err => setAdminStatus(err.message, true)); }
+        function deleteDoc(path, id, label) { if (id && confirm(`Delete this ${label}?`)) db.ref(`${path}/${id}`).remove().then(() => setAdminStatus(`${label} deleted.`)).catch(err => setAdminStatus(err.message, true)); }
 
 
 
@@ -4374,7 +4928,17 @@
 
             const gSel = document.getElementById('st-group');
 
-            if (gSel) { const prev = gSel.value, groups = getEffectiveGroups(); gSel.innerHTML = groups.map(g => `<option value="${g.id}">${g.name}${g.tag ? ` [${g.tag}]` : ''}</option>`).join(''); if (prev && groups.some(g => g.id === prev)) gSel.value = prev; }
+            if (gSel) {
+
+                const groups = getEffectiveGroups(), prev = gSel.value;
+
+                gSel.innerHTML = groups.map(g => `<option value="${g.id}">${g.name}${g.tag ? ` [${g.tag}]` : ''}</option>`).join('');
+
+                if (prev && groups.some(g => g.id === prev)) gSel.value = prev;
+
+                renderAdminSubTeams();
+
+            }
 
             renderAdminTeamDropdown();
 
@@ -4382,51 +4946,57 @@
 
         function renderAdminTeamDropdown() {
 
-            const pGame = document.getElementById('p-game')?.value || 'Wild Rift', tSel = document.getElementById('p-team-select'); if (!tSel) return;
+            const tSel = document.getElementById('p-team-select'); if (!tSel) return;
 
-            const prev = tSel.value, merged = getMergedRegisteredTeams(), matching = merged.filter(t => (t.game || 'Wild Rift').toLowerCase() === pGame.toLowerCase()), opts = matching.length ? matching : merged;
+            const game = document.getElementById('p-game')?.value || 'Wild Rift', prev = tSel.value;
 
-            tSel.innerHTML = `<option value="">-- Select Registered Team (${opts.length}) --</option>` + opts.map(t => `<option value="${t.id}">${t.name}${t.tag ? ` [${t.tag}]` : ''} (${t.game || 'Wild Rift'})</option>`).join('');
+            const teams = getMergedRegisteredTeams().filter(t => (t.game || 'Wild Rift').toLowerCase() === game.toLowerCase());
 
-            if (prev && opts.some(t => t.id === prev)) tSel.value = prev;
+            tSel.innerHTML = !teams.length ? `<option value="">No registered team for ${game}</option>` : teams.map(t => `<option value="${t.id}">${t.name}${t.tag ? ` [${t.tag}]` : ''}</option>`).join('');
 
-        }
-
-        function adminRow(label, editFn, delFn, thumbUrl = '', thumbLabel = '') {
-
-            return `<div class="bg-[#0b0c10] border border-white/10 px-2.5 py-1.5 rounded flex items-center justify-between gap-2 text-[11px]"><div class="flex items-center space-x-2 min-w-0">${thumbLabel ? renderAvatarHtml(thumbUrl, thumbLabel, 'w-6 h-6 rounded', 'logo') : ''}<span class="text-slate-200 truncate">${label}</span></div><div class="flex items-center space-x-2 shrink-0"><button onclick="${editFn}" type="button" class="text-amber-400 hover:text-amber-300 font-bold">Edit</button>${delFn ? `<button onclick="${delFn}" type="button" class="text-red-400 hover:text-red-300 font-bold">Del</button>` : ''}</div></div>`;
+            if (prev && teams.some(t => t.id === prev)) tSel.value = prev;
 
         }
 
         function renderAdminSubTeams() {
 
-            const grpId = document.getElementById('st-group')?.value || getEffectiveGroups()[0].id, box = document.getElementById('admin-subteams-list'); if (!box) return;
+            const box = document.getElementById('admin-subteams-list'); if (!box) return;
 
-            const items = getEffectiveTeamsForGroup(grpId, 'ALL'), esc = s => String(s || '').replace(/'/g, "\\'");
+            const gid = document.getElementById('st-group')?.value || getEffectiveGroups()[0].id;
 
-            box.innerHTML = items.length ? items.map(t => adminRow(`${t.name}${t.tag ? ` [${t.tag}]` : ''} (${t.game || 'Wild Rift'})`, `editSubTeam('${t.id}')`, `deleteTeamEntry('${t.id}', '${esc(t.name)}', '${esc(t.game || 'Wild Rift')}')`, t.logo, t.tag || t.name)).join('') : `<p class="text-[10px] text-slate-500 italic">No teams under this group yet.</p>`;
+            const teams = getEffectiveTeamsForGroup(gid, 'ALL');
+
+            box.innerHTML = !teams.length ? `<p class="text-[11px] text-slate-400 italic">No teams in this group yet.</p>` : teams.map(t => `<div class="bg-[#0b0c10] px-3 py-2 rounded-lg flex items-center justify-between text-xs border border-white/10"><div class="flex items-center space-x-2 min-w-0">${renderAvatarHtml(t.logo, t.tag || t.name, 'w-6 h-6 rounded', 'logo')}<span class="text-white font-bold truncate">${t.name} ${t.tag ? `[${t.tag}]` : ''} <span class="text-slate-400 font-normal">(${t.game})</span></span></div><div class="flex space-x-2 shrink-0"><button onclick="editSubTeam('${t.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteTeamEntry('${t.id}', '${(t.name || '').replace(/'/g, "\\'")}', '${(t.game || 'Wild Rift').replace(/'/g, "\\'")}')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`).join('');
 
         }
 
         function renderAllAdminLists() {
 
-            const nBox = document.getElementById('admin-news-list'); if (nBox) nBox.innerHTML = allNews.map(n => adminRow(n.title, `editNews('${n.id}')`, `deleteItem('news','${n.id}')`)).join('');
+            const gL = document.getElementById('admin-groups-list');
 
-            const gBox = document.getElementById('admin-groups-list'); if (gBox) gBox.innerHTML = getEffectiveGroups().map(g => adminRow(`${g.name}${g.tag ? ` [${g.tag}]` : ''}`, `editTeamGroup('${g.id}')`, g.id === 'default-group' ? '' : `deleteItem('teamGroups','${g.id}')`, g.logo, g.tag || g.name)).join('');
+            if (gL) gL.innerHTML = getEffectiveGroups().map(g => `<div class="bg-[#0b0c10] px-3 py-1.5 rounded flex justify-between items-center text-xs border border-white/10"><span class="truncate text-white font-bold">${g.name}${g.tag ? ` [${g.tag}]` : ''}</span><div class="space-x-2 shrink-0"><button onclick="editTeamGroup('${g.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button>${g.id !== 'default-group' ? `<button onclick="deleteDoc('teamGroups','${g.id}','team group')" type="button" class="text-red-400 text-[10px] font-bold">Del</button>` : ''}</div></div>`).join('');
 
-            renderAdminSubTeams();
+            const nL = document.getElementById('admin-news-list'); if (nL) nL.innerHTML = allNews.map(n => `<div class="bg-[#0b0c10] px-3 py-1.5 rounded flex justify-between items-center text-xs border border-white/10"><span class="truncate text-white">${n.title}</span><div class="space-x-2 shrink-0"><button onclick="editNews('${n.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteDoc('news','${n.id}','news')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`).join('');
 
-            const pBox = document.getElementById('admin-players-list'); if (pBox) pBox.innerHTML = allPlayers.map(p => adminRow(`${p.ign}${p.tag ? ` [${p.tag}]` : ''} • ${p.team || ''} (${p.role || 'Player'})`, `editPlayer('${p.id}')`, `deleteItem('roster','${p.id}')`, p.pfp, p.ign)).join('');
+            const pL = document.getElementById('admin-players-list'); if (pL) pL.innerHTML = allPlayers.map(p => `<div class="bg-[#0b0c10] px-3 py-2 rounded-lg flex items-center justify-between text-xs border border-white/10"><div class="flex items-center space-x-2 min-w-0">${renderAvatarHtml(p.pfp, p.ign, 'w-7 h-7 rounded', 'player')}<span class="text-white font-bold truncate">${p.ign} <span class="text-slate-400 font-normal">(${p.team || ''} • ${p.game || 'Wild Rift'})</span></span></div><div class="flex space-x-2 shrink-0"><button onclick="editPlayer('${p.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteDoc('roster','${p.id}','player')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`).join('');
 
-            const mBox = document.getElementById('admin-matches-list'); if (mBox) mBox.innerHTML = Object.keys(allMatches).map(k => { const m = allMatches[k]; return adminRow(`[${m.game || 'Wild Rift'}${m.map ? ` • ${m.map}` : ''}] ${m.team} vs ${m.opponent} (${m.score || ''})`, `editMatch('${k}')`, `deleteItem('matches','${k}')`); }).join('');
+            const mL = document.getElementById('admin-matches-list'); if (mL) mL.innerHTML = Object.keys(allMatches).map(k => { const m = allMatches[k]; return `<div class="bg-[#0b0c10] px-3 py-2 rounded-lg flex items-center justify-between text-xs border border-white/10"><span class="text-white font-bold truncate">${m.team} vs ${m.opponent}${m.map ? ` • ${m.map}` : ''} (${m.score || ''})</span><div class="flex space-x-2 shrink-0"><button onclick="editMatch('${k}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteDoc('matches','${k}','match')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`; }).join('');
 
-            const cBox = document.getElementById('admin-creators-list'); if (cBox) cBox.innerHTML = allCreators.map(c => adminRow(`${c.isLive ? '● LIVE ' : ''}${c.name} (${c.game || 'Streamer'})`, `editCreator('${c.id}')`, `deleteItem('creators','${c.id}')`, c.pfp, c.name)).join('');
+            const cL = document.getElementById('admin-creators-list'); if (cL) cL.innerHTML = allCreators.map(c => `<div class="bg-[#0b0c10] px-3 py-2 rounded-lg flex items-center justify-between text-xs border border-white/10"><span class="text-white font-bold truncate">${c.isLive ? '<span class="text-red-500 mr-1">● LIVE</span>' : ''}${c.name}</span><div class="flex space-x-2 shrink-0"><button onclick="editCreator('${c.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteDoc('creators','${c.id}','creator')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`).join('');
 
-            const partBox = document.getElementById('admin-partners-list'); if (partBox) partBox.innerHTML = allPartners.map(p => adminRow(p.name, `editPartner('${p.id}')`, `deleteItem('partners','${p.id}')`, p.logo, p.name)).join('');
+            const ptL = document.getElementById('admin-partners-list'); if (ptL) ptL.innerHTML = allPartners.map(p => `<div class="bg-[#0b0c10] px-3 py-2 rounded-lg flex items-center justify-between text-xs border border-white/10"><span class="text-white font-bold truncate">${p.name}</span><div class="flex space-x-2 shrink-0"><button onclick="editPartner('${p.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteDoc('partners','${p.id}','partner')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`).join('');
 
-            const hBox = document.getElementById('admin-highlights-list'); if (hBox) hBox.innerHTML = allHighlights.map(h => adminRow(`${h.videoUrl ? '🎬 ' : ''}${h.title}${h.tag ? ` [${h.tag}]` : ''}`, `editHighlight('${h.id}')`, `deleteItem('highlights','${h.id}')`, h.img, h.title)).join('');
+            const hL = document.getElementById('admin-highlights-list'); if (hL) hL.innerHTML = allHighlights.map(h => `<div class="bg-[#0b0c10] px-3 py-2 rounded-lg flex items-center justify-between text-xs border border-white/10"><span class="text-white font-bold truncate">${h.title}</span><div class="flex space-x-2 shrink-0"><button onclick="editHighlight('${h.id}')" type="button" class="text-amber-400 text-[10px] font-bold">Edit</button><button onclick="deleteDoc('highlights','${h.id}','highlight')" type="button" class="text-red-400 text-[10px] font-bold">Del</button></div></div>`).join('');
 
         }
+
+
+
+        // Init Notification Bell UI
+
+        updateNotifBadge();
+
+        renderNotifList();
 
     </script>
 
