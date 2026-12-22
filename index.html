@@ -276,8 +276,6 @@
 
     </header>
 
-
-
     <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
 
         <!-- HERO BANNER & QUICK JUMP -->
@@ -358,8 +356,6 @@
 
         </section>
 
-
-
         <!-- NEWS & ANNOUNCEMENTS -->
 
         <section id="news-section" class="space-y-3 hidden">
@@ -387,8 +383,6 @@
             <div id="news-carousel-container" class="glass-card rounded-2xl overflow-hidden shadow-xl"></div>
 
         </section>
-
-
 
         <!-- ABOUT US & MILESTONES -->
 
@@ -478,8 +472,6 @@
 
         </section>
 
-
-
         <!-- TEAMS & ROSTER DIRECTORY -->
 
         <section id="teams-section" class="space-y-4 scroll-mt-20">
@@ -557,8 +549,6 @@
             </div>
 
         </section>
-
-
 
         <!-- PLAYERS LEADERBOARD -->
 
@@ -647,8 +637,6 @@
             </div>
 
         </section>
-
-
 
         <!-- MOST PICK & MOST BAN -->
 
@@ -754,8 +742,6 @@
 
         </section>
 
-
-
         <!-- MATCH HISTORY -->
 
         <section id="matches-section" class="space-y-4 scroll-mt-20">
@@ -792,8 +778,6 @@
 
         </section>
 
-
-
         <!-- CREATORS & PARTNERS -->
 
         <section id="creators-section" class="space-y-4 scroll-mt-20">
@@ -814,8 +798,6 @@
 
         </section>
 
-
-
         <section class="space-y-4">
 
             <div class="flex items-center space-x-2">
@@ -833,8 +815,6 @@
             </div>
 
         </section>
-
-
 
         <!-- CONTACT -->
 
@@ -907,8 +887,6 @@
             </div>
 
         </section>
-
-
 
         <!-- ADMIN DASHBOARD (Password: rr2024) -->
 
@@ -995,8 +973,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- 1A & 1B. TEAM GROUPS & REGISTERED TEAMS -->
 
@@ -1152,8 +1128,6 @@
 
                 </div>
 
-
-
                 <!-- 2. PLAYERS INSIDE REGISTERED TEAMS -->
 
                 <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl">
@@ -1284,8 +1258,6 @@
 
                 </div>
 
-
-
                 <!-- 4 & 5. CREATORS & PARTNERS -->
 
                 <div class="space-y-6">
@@ -1353,8 +1325,6 @@
                 </div>
 
             </div>
-
-
 
             <!-- 3. FULL-WIDTH DRAFT / SCOREBOARD MATCH BUILDER (BLUE VS RED) -->
 
@@ -1734,13 +1704,9 @@
 
     </main>
 
-
-
     <!-- SHARED HIDDEN CROP INPUT -->
 
     <input type="file" id="shared-crop-file-input" accept="image/*" class="hidden" onchange="handleCropFileSelected(this)">
-
-
 
     <!-- ADMIN PASSWORD POP-UP MODAL -->
 
@@ -1777,8 +1743,6 @@
         </div>
 
     </div>
-
-
 
     <!-- CROPPER MODAL -->
 
@@ -1822,8 +1786,6 @@
 
     </div>
 
-
-
     <!-- NEWS DETAILS MODAL -->
 
     <div id="news-modal-backdrop" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 hidden">
@@ -1837,8 +1799,6 @@
         </div>
 
     </div>
-
-
 
     <!-- POP-OUT TEAM ROSTER MODAL -->
 
@@ -1889,8 +1849,6 @@
         </div>
 
     </div>
-
-
 
     <!-- POP-OUT PLAYER STATS MODAL -->
 
@@ -2016,8 +1974,6 @@
 
     </div>
 
-
-
     <!-- MATCH SCOREBOARD MODAL -->
 
     <div id="match-modal-backdrop" class="fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 hidden">
@@ -2128,8 +2084,6 @@
 
     </div>
 
-
-
     <script>
 
         const firebaseConfig = {
@@ -2182,8 +2136,6 @@
 
         const MOBA_ROLES = ['Baron', 'Jungle', 'Mid', 'ADC', 'Support', 'Flex', 'Coach', 'Owner'];
 
-
-
         const DUELIST_ICONS = {
 
             jett: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/62LpaA7eEF-9i34aE8bhXFS57nNgdtOpyhjo31na4.webp",
@@ -2205,8 +2157,6 @@
             hush: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/TVGzaKxpuv-ss2b0ci8pDYFPbt7EWEvyxsPsaCcpU.png"
 
         };
-
-
 
         const CUSTOM_CHAMP_ICONS = {
 
@@ -2274,8 +2224,6 @@
 
         };
 
-
-
         const VALORANT_MAP_SPLASH = {
 
             ascent: "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
@@ -2304,8 +2252,6 @@
 
         };
 
-
-
         fetch("https://valorant-api.com/v1/maps")
 
             .then(res => res.json())
@@ -2332,8 +2278,6 @@
 
             .catch(() => {});
 
-
-
         function normalizeLookupKey(str) {
 
             return String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -2350,8 +2294,6 @@
 
         }
 
-
-
         const FALLBACK_IMAGES = {
 
             player: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#161822"/><circle cx="150" cy="115" r="48" fill="#26293a"/><path d="M70 265c0-44 36-80 80-80s80 36 80 80" fill="#26293a"/><text x="150" y="285" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#ef4444" text-anchor="middle">RIFT RAIDERS</text></svg>`),
@@ -2361,8 +2303,6 @@
             logo: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="14" fill="#161822" stroke="#ef4444" stroke-width="3"/><text x="40" y="50" font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">RR</text></svg>`)
 
         };
-
-
 
         function handleChampImgError(imgEl, champName) {
 
@@ -2590,8 +2530,6 @@
 
         }
 
-
-
         /* STATE */
 
         let siteSettings = { logo: defaultLogoUrl, about: '', heroVideo: '' };
@@ -2627,8 +2565,6 @@
         let currentMetaGameFilter = 'ALL';
 
         let currentMatchFilter = 'ALL';
-
-
 
         /* CROPPER */
 
@@ -2922,8 +2858,6 @@
 
         }
 
-
-
         /* ADMIN MODAL */
 
         function openAdminModal() {
@@ -2980,8 +2914,6 @@
 
         function lockAdmin() { document.getElementById('admin-dashboard-section').classList.add('hidden'); }
 
-
-
         /* HERO VIDEO */
 
         function setHeroVideoSource(url) {
@@ -3011,8 +2943,6 @@
                 .catch(err => setAdminStatus('Error saving video URL: ' + err.message, true));
 
         }
-
-
 
         /* FIREBASE */
 
@@ -3136,8 +3066,6 @@
 
         });
 
-
-
         function getEffectiveGroups() {
 
             return allGroups.length > 0 ? allGroups : [{ id: 'default-group', name: 'Rift Raiders Main', tag: 'RFR', achievements: 'Official Guild Roster', logo: '' }];
@@ -3244,8 +3172,6 @@
 
         }
 
-
-
         /* PLAYER ROLE SELECT */
 
         function populatePlayerRoleSelect(selectedRole = '') {
@@ -3327,8 +3253,6 @@
             renderAdminTeamDropdown();
 
         }
-
-
 
         /* DRAFT / MATCH BUILDER HELPERS */
 
@@ -3780,8 +3704,6 @@
 
         }
 
-
-
         /* NEWS */
 
         function renderNewsCarousel() {
@@ -3872,8 +3794,6 @@
 
         function closeNewsModal() { document.getElementById('news-modal-backdrop').classList.add('hidden'); }
 
-
-
         /* FILTERS */
 
         function filterGame(game) { currentGameFilter = game; document.querySelectorAll('.game-tab').forEach(b => b.className = 'game-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition'); document.getElementById(`gtab-${game}`).className = 'game-tab bg-red-600 text-white px-3 py-1.5 rounded-lg whitespace-nowrap transition'; renderGroupsAndTeams(); }
@@ -3887,8 +3807,6 @@
         function filterMetaGame(game) { currentMetaGameFilter = game; document.querySelectorAll('.meta-game-tab').forEach(b => b.className = 'meta-game-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition'); document.getElementById(`metagame-${game}`).className = 'meta-game-tab bg-amber-500 text-slate-950 px-2.5 py-1 rounded text-[10px] font-black uppercase transition'; renderMostPickAndBan(); }
 
         function filterMatchGame(game) { currentMatchFilter = game; document.querySelectorAll('.match-tab').forEach(b => b.className = 'match-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition'); document.getElementById(`mtab-${game}`).className = 'match-tab bg-blue-600 text-white px-3 py-1.5 rounded-lg whitespace-nowrap transition'; renderMatches(); }
-
-
 
         /* STATS */
 
@@ -4056,7 +3974,7 @@
 
                         const key = normalizeLookupKey(cName);
 
-                        if (!pickMap.has(key)) pickMap.set(key, { name: cName, count: 0, wins: 0, teams: new Map(), isMap: false });
+                        if (!pickMap.has(key)) pickMap.set(key, { name: cName, count: 0, wins: 0, teams: new Map(), isMap: false, isVal: isValMatch });
 
                         const item = pickMap.get(key);
 
@@ -4116,6 +4034,8 @@
 
             const imgSrc = item.isMap ? (getMapImageUrl(item.name) || FALLBACK_IMAGES.logo) : getChampionIconUrl(item.name);
 
+            const hideName = isPick && currentMetaGameFilter === 'Valorant' && !item.isMap;
+
             const badgesHtml = item.teamBadges.map(([tName, cnt]) => `<span class="inline-flex items-center gap-1 bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold text-slate-200">${tName} <span class="text-amber-300">(${cnt}x)</span></span>`).join('');
 
             return `
@@ -4136,7 +4056,7 @@
 
                             <div class="min-w-0">
 
-                                <p class="text-xs sm:text-sm font-black text-white uppercase truncate">${item.name}</p>
+                                ${hideName ? '' : `<p class="text-xs sm:text-sm font-black text-white uppercase truncate">${item.name}</p>`}
 
                                 <p class="text-[11px] text-slate-300 font-semibold">${isPick ? `${item.count} Picks | <span class="text-emerald-400 font-extrabold">${item.winrate}% WR</span>` : `${item.count} Bans`}</p>
 
@@ -4615,8 +4535,6 @@
             grid.innerHTML = allPartners.length ? allPartners.map(p => `<a href="${p.link || '#'}" target="_blank" class="glass-card hover:border-red-500/40 px-4 py-2.5 rounded-xl flex items-center space-x-2.5 transition shadow-lg">${p.logo ? `<img src="${p.logo}" onerror="handleImgError(this, 'logo')" class="h-6 w-6 rounded object-contain" alt="">` : `<i class="fa-solid fa-handshake text-red-400 text-sm"></i>`}<span class="text-xs font-bold text-slate-200">${p.name || ''}</span></a>`).join('') : `<p class="text-xs text-slate-400 italic">Open for partnerships & sponsors.</p>`;
 
         }
-
-
 
         /* ADMIN CRUD */
 
