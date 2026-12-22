@@ -10,16 +10,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
     <style>
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #07080c; }
         ::-webkit-scrollbar-thumb { background: #262938; border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
-
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #0b0c14;
@@ -30,46 +27,24 @@
             background-position: center;
             color: #f1f5f9;
         }
-
         .gaming-font { font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px; }
-
-        .glass-card {
-            background: rgba(22, 24, 34, 0.86);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-        }
-
+        .glass-card { background: rgba(22, 24, 34, 0.86); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.09); }
         .ban-slash-box { position: relative; overflow: hidden; }
         .ban-slash-box::after {
-            content: "";
-            position: absolute;
-            left: -25%;
-            top: 50%;
-            width: 150%;
-            height: 2px;
-            background: #ef4444;
-            transform: rotate(-45deg);
-            box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
-            pointer-events: none;
+            content: ""; position: absolute; left: -25%; top: 50%; width: 150%; height: 2px;
+            background: #ef4444; transform: rotate(-45deg); box-shadow: 0 0 6px rgba(239, 68, 68, 0.85); pointer-events: none;
         }
-
         .meta-marquee-window {
-            position: relative;
-            overflow: hidden;
-            height: 350px;
+            position: relative; overflow: hidden; height: 350px;
             mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
             -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
         }
         .meta-marquee-track {
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            will-change: transform;
+            display: flex; flex-direction: column; gap: 0.65rem; will-change: transform;
             animation: metaScrollLoop var(--marquee-duration, 28s) linear infinite;
         }
         .meta-marquee-window:hover .meta-marquee-track { animation-play-state: paused; }
         .meta-marquee-static { display: flex; flex-direction: column; gap: 0.65rem; }
-
         @keyframes metaScrollLoop {
             0% { transform: translate3d(0, 0, 0); }
             100% { transform: translate3d(0, -50%, 0); }
@@ -77,6 +52,8 @@
     </style>
 </head>
 <body class="antialiased pb-20">
+    <!-- In-App Toast Notification (Mobile & PC) -->
+    <div id="rr-toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
 
     <!-- STICKY NAVBAR -->
     <header class="bg-[#0b0c14]/92 backdrop-blur-md sticky top-0 z-40 border-b border-white/10 shadow-lg">
@@ -90,64 +67,55 @@
                     <span class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Official Guild & Esports Hub</span>
                 </div>
             </a>
-
             <nav class="hidden md:flex items-center space-x-4 text-xs font-bold uppercase tracking-wider text-slate-300">
                 <a href="#news-section" class="hover:text-red-500 transition">News</a>
                 <a href="#about-us-section" class="hover:text-red-500 transition">About</a>
-                <a href="#teams-section" class="hover:text-red-500 transition">Teams</a>
+                <a href="#teams-section" class="hover:text-red-500 transition">Teams & Roster</a>
                 <a href="#leaderboard-section" class="hover:text-red-500 transition">Leaderboard</a>
                 <a href="#meta-stats-section" class="hover:text-red-500 transition">Pick & Ban</a>
                 <a href="#matches-section" class="hover:text-red-500 transition">Matches</a>
                 <a href="#creators-section" class="hover:text-red-500 transition">Creators</a>
                 <a href="#contact-section" class="hover:text-red-500 transition">Contact</a>
             </nav>
-
             <div class="flex items-center space-x-2 shrink-0">
-                <button onclick="requestNotificationPermission()" id="notif-btn" type="button" class="bg-[#161822] hover:bg-amber-500/20 text-amber-400 px-2.5 py-1.5 rounded-lg font-bold text-xs flex items-center space-x-1 transition border border-amber-500/30" title="Enable Notifications (Phone/PC)">
+                <button onclick="requestNotifyPermission()" type="button" class="bg-[#161822] hover:bg-slate-800 text-amber-300 px-2.5 py-1.5 rounded-lg font-bold text-xs border border-white/10" title="Enable Notifications">
                     <i class="fa-solid fa-bell"></i>
-                    <span class="hidden sm:inline" id="notif-btn-text">NOTIFY</span>
                 </button>
-                <a href="https://docs.google.com/forms/d/1qTTcHVfRsVXhsfKHv5-7qkZnoe6kMtoN2uLVEYY5XVg/viewform" target="_blank" class="bg-[#ff2a2d] hover:bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center space-x-1.5 transition shadow-[0_0_15px_rgba(255,42,45,0.3)]">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>APPLY</span>
+                <a href="https://docs.google.com/forms/d/1qTTcHVfRsVXhsfKHv5-7qkZnoe6kMtoN2uLVEYY5XVg/viewform" target="_blank" class="bg-[#ff2a2d] hover:bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center space-x-1.5 transition">
+                    <i class="fa-solid fa-paper-plane"></i><span>APPLY</span>
                 </a>
-                <button onclick="openAdminModal()" type="button" class="bg-[#161822] hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center space-x-1.5 transition border border-white/10" title="Admin Portal">
-                    <i class="fa-solid fa-lock text-red-500"></i>
-                    <span>ADMIN</span>
+                <button onclick="openAdminModal()" type="button" class="bg-[#161822] hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg font-bold text-xs flex items-center space-x-1.5 transition border border-white/10">
+                    <i class="fa-solid fa-lock text-red-500"></i><span>ADMIN</span>
                 </button>
             </div>
         </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
-
-        <!-- HERO BANNER WITH AUTO-LOOP VIDEO BACKGROUND -->
-        <section class="relative overflow-hidden rounded-3xl border border-white/10 text-center space-y-4 py-12 px-4 shadow-2xl">
-            <video id="hero-bg-video" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none">
+        <!-- HERO BANNER WITH AUTO-LOOP VIDEO SLOT -->
+        <section class="relative overflow-hidden rounded-2xl border border-white/10 text-center space-y-4 py-10 px-4 shadow-2xl">
+            <video id="hero-bg-video" autoplay loop muted playsinline class="hidden absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none">
                 <source src="" type="video/mp4">
             </video>
-            <div class="absolute inset-0 bg-gradient-to-b from-[#0b0c14]/70 via-[#0b0c14]/60 to-[#0b0c14]/90 pointer-events-none"></div>
-
             <div class="relative z-10 space-y-4">
-                <div class="inline-flex items-center space-x-2 bg-red-600/20 border border-red-500/40 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest text-red-400">
+                <div class="inline-flex items-center space-x-2 bg-red-600/15 border border-red-500/35 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest text-red-400">
                     <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                     <span>Competitive Guild & Roster Hub</span>
                 </div>
-                <h1 class="gaming-font text-2xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-wider drop-shadow-lg">
+                <h1 class="gaming-font text-2xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-wider">
                     WELCOME TO <span class="text-red-600">RIFT RAIDERS</span> OFFICIAL
                 </h1>
-                <p class="text-xs sm:text-sm text-slate-200 max-w-2xl mx-auto leading-relaxed">
-                    Explore our team groups, registered sub-rosters, tournament players leaderboard, most picked & banned champions/agents/maps, match scoreboards, creators, and announcements.
+                <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Explore our team groups, registered sub-rosters, tournament players leaderboard, most picked & banned meta stats, match scoreboards, creators, and announcements.
                 </p>
-
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                    <a href="#about-us-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-shield-halved mr-1 text-red-500"></i> About Us</a>
-                    <a href="#teams-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-users mr-1 text-red-500"></i> Teams & Roster</a>
-                    <a href="#leaderboard-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-trophy mr-1 text-amber-400"></i> Leaderboard</a>
-                    <a href="#meta-stats-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-fire mr-1 text-rose-400"></i> Most Pick & Ban</a>
-                    <a href="#matches-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-gamepad mr-1 text-blue-400"></i> Match History</a>
-                    <a href="#creators-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-video mr-1 text-purple-400"></i> Creators</a>
-                    <a href="#contact-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition"><i class="fa-solid fa-envelope mr-1 text-emerald-400"></i> Contact</a>
+                    <a href="#about-us-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">About Us</a>
+                    <a href="#teams-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">Teams & Roster</a>
+                    <a href="#leaderboard-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">Leaderboard</a>
+                    <a href="#meta-stats-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">Most Pick & Ban</a>
+                    <a href="#matches-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">Match History</a>
+                    <a href="#creators-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">Creators</a>
+                    <a href="#contact-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">Contact</a>
                 </div>
             </div>
         </section>
@@ -180,7 +148,7 @@
             </div>
         </section>
 
-        <!-- TEAMS & ROSTER DIRECTORY -->
+        <!-- TEAMS & ROSTER -->
         <section id="teams-section" class="space-y-4 scroll-mt-20">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center space-x-2">
@@ -194,13 +162,10 @@
                     <button onclick="filterGame('Valorant')" id="gtab-Valorant" type="button" class="game-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition">VALORANT</button>
                 </div>
             </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="glass-card p-4 rounded-2xl space-y-2.5">
                     <h3 class="text-[11px] font-black uppercase tracking-wider text-slate-400 px-1">Select Group</h3>
-                    <div id="team-groups-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1">
-                        <p class="text-xs text-slate-400 italic px-1">Loading groups...</p>
-                    </div>
+                    <div id="team-groups-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
                 </div>
                 <div class="lg:col-span-2 glass-card p-5 rounded-2xl space-y-4">
                     <div class="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-3">
@@ -214,9 +179,7 @@
                         </div>
                         <span id="selected-group-count" class="text-xs font-bold text-slate-400">0 Teams</span>
                     </div>
-                    <div id="sub-teams-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <p class="text-xs text-slate-400 italic">Loading teams...</p>
-                    </div>
+                    <div id="sub-teams-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
             </div>
         </section>
@@ -235,7 +198,6 @@
                     <button onclick="filterLeaderboardGame('Valorant')" id="ltab-Valorant" type="button" class="lb-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition">VALORANT</button>
                 </div>
             </div>
-
             <div class="glass-card rounded-2xl overflow-hidden shadow-xl">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -250,19 +212,17 @@
                                 <th class="py-3 px-4 text-right">Winrate</th>
                             </tr>
                         </thead>
-                        <tbody id="players-leaderboard-body" class="divide-y divide-white/10 text-xs">
-                            <tr><td colspan="7" class="py-6 px-4 text-center text-slate-400 italic">Loading players leaderboard...</td></tr>
-                        </tbody>
+                        <tbody id="players-leaderboard-body" class="divide-y divide-white/10 text-xs"></tbody>
                     </table>
                 </div>
                 <div id="leaderboard-pagination-bar" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#0b0c10]/70 border-t border-white/10 text-xs">
-                    <span id="leaderboard-page-info" class="text-[11px] font-bold text-slate-400">Showing 1-10 of 10</span>
+                    <span id="leaderboard-page-info" class="text-[11px] font-bold text-slate-400"></span>
                     <div id="leaderboard-page-buttons" class="flex flex-wrap items-center gap-1.5"></div>
                 </div>
             </div>
         </section>
 
-        <!-- MOST PICK & MOST BAN (CHAMPIONS, AGENTS, MAPS) -->
+        <!-- MOST PICK & MOST BAN (CHAMPS/AGENTS + VALORANT MAPS) -->
         <section id="meta-stats-section" class="space-y-4 scroll-mt-20">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-0.5">
@@ -270,9 +230,8 @@
                         <div class="w-1 h-5 bg-rose-500 rounded"></div>
                         <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Most Pick & Most Ban • Match History</h2>
                     </div>
-                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Scrim & Tournament matches (Champions, Agents & Valorant Maps).</p>
+                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Scrim & Tournament matches (includes Champions, Agents & Valorant Maps).</p>
                 </div>
-
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                     <div class="flex gap-1 bg-[#0b0c10]/80 p-1 rounded-lg border border-white/10">
                         <button onclick="filterMetaType('ALL')" id="metatype-ALL" type="button" class="meta-type-tab bg-red-600 text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">ALL</button>
@@ -287,37 +246,34 @@
                     </div>
                 </div>
             </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-emerald-500/20">
                     <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Picked Champs / Agents</h3></div>
+                        <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Picked Champions / Agents</h3>
                         <span id="meta-picked-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Picks</span>
                     </div>
-                    <div id="meta-picked-container" class="meta-marquee-window"><p class="text-xs text-slate-400 italic py-6 text-center">Loading...</p></div>
+                    <div id="meta-picked-container" class="meta-marquee-window"></div>
                 </div>
                 <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-rose-500/20">
                     <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Banned Champs / Maps</h3></div>
+                        <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Banned Champions</h3>
                         <span id="meta-banned-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Bans</span>
                     </div>
-                    <div id="meta-banned-container" class="meta-marquee-window"><p class="text-xs text-slate-400 italic py-6 text-center">Loading...</p></div>
+                    <div id="meta-banned-container" class="meta-marquee-window"></div>
                 </div>
-            </div>
-
-            <!-- VALORANT MOST PICKED & BANNED MAPS -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-blue-500/20">
+                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-cyan-500/20">
                     <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span><h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Valorant • Most Picked Maps</h3></div>
+                        <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Picked Maps (Valorant)</h3>
+                        <span id="meta-map-picked-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Picks</span>
                     </div>
-                    <div id="meta-maps-picked" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><p class="text-xs text-slate-400 italic col-span-full py-4 text-center">No map picks yet.</p></div>
+                    <div id="meta-map-picked-container" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
                 </div>
-                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-orange-500/20">
+                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-amber-500/20">
                     <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-orange-400"></span><h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Valorant • Most Banned Maps</h3></div>
+                        <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Banned Maps (Valorant)</h3>
+                        <span id="meta-map-banned-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Bans</span>
                     </div>
-                    <div id="meta-maps-banned" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><p class="text-xs text-slate-400 italic col-span-full py-4 text-center">No map bans yet.</p></div>
+                    <div id="meta-map-banned-container" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
                 </div>
             </div>
         </section>
@@ -336,352 +292,201 @@
                     <button onclick="filterMatchGame('Valorant')" id="mtab-Valorant" type="button" class="match-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition">VALORANT</button>
                 </div>
             </div>
-            <div id="match-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <p class="text-xs text-slate-400 italic col-span-full">Loading matches...</p>
-            </div>
+            <div id="match-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
         <!-- CREATORS & PARTNERS -->
         <section id="creators-section" class="space-y-4 scroll-mt-20">
-            <div class="flex items-center space-x-2"><div class="w-1 h-5 bg-red-600 rounded"></div><h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Meet The Creators</h2></div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" id="creators-grid"><p class="text-xs text-slate-400 italic col-span-full">Loading creators...</p></div>
+            <div class="flex items-center space-x-2">
+                <div class="w-1 h-5 bg-red-600 rounded"></div>
+                <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Meet The Creators</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" id="creators-grid"></div>
         </section>
+
         <section class="space-y-4">
-            <div class="flex items-center space-x-2"><div class="w-1 h-5 bg-red-600 rounded"></div><h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Partnerships & Sponsors</h2></div>
-            <div class="flex flex-wrap items-center justify-start gap-3 py-1" id="partners-grid"><p class="text-xs text-slate-400 italic">Open for partnerships & sponsors.</p></div>
+            <div class="flex items-center space-x-2">
+                <div class="w-1 h-5 bg-red-600 rounded"></div>
+                <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Partnerships & Sponsors</h2>
+            </div>
+            <div class="flex flex-wrap items-center justify-start gap-3 py-1" id="partners-grid"></div>
         </section>
 
         <!-- CONTACT -->
         <section id="contact-section" class="space-y-4 pt-4 border-t border-white/10 scroll-mt-20">
-            <div class="flex items-center space-x-2"><div class="w-1 h-5 bg-red-600 rounded"></div><h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Contact Us</h2></div>
+            <div class="flex items-center space-x-2">
+                <div class="w-1 h-5 bg-red-600 rounded"></div>
+                <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Contact Us</h2>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <a href="https://www.facebook.com/share/19VTbrcjga/" target="_blank" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition group shadow-lg">
-                    <div class="w-10 h-10 rounded-lg bg-blue-500/15 border border-blue-500/25 flex items-center justify-center text-blue-400 text-lg"><i class="fa-brands fa-facebook-f"></i></div>
-                    <div><p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Facebook Page</p><p class="text-xs font-bold text-slate-200">Rift Raiders FB</p></div>
-                </a>
-                <a href="https://discord.gg/x3M8dZ7fmR" target="_blank" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition group shadow-lg">
-                    <div class="w-10 h-10 rounded-lg bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 text-lg"><i class="fa-brands fa-discord"></i></div>
-                    <div><p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Discord Server</p><p class="text-xs font-bold text-slate-200">Join Community</p></div>
-                </a>
-                <a href="mailto:riftraiders.wr@gmail.com" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition group shadow-lg">
-                    <div class="w-10 h-10 rounded-lg bg-red-500/15 border border-red-500/25 flex items-center justify-center text-red-500 text-lg"><i class="fa-solid fa-envelope"></i></div>
-                    <div><p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Email Support</p><p class="text-xs font-bold text-slate-200">riftraiders.wr@gmail.com</p></div>
-                </a>
+                <a href="https://www.facebook.com/share/19VTbrcjga/" target="_blank" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition">FB Page</a>
+                <a href="https://discord.gg/x3M8dZ7fmR" target="_blank" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition">Discord</a>
+                <a href="mailto:riftraiders.wr@gmail.com" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition">Email</a>
             </div>
         </section>
 
-        <!-- ADMIN DASHBOARD (Password: rr2024) -->
+        <!-- ADMIN DASHBOARD -->
         <section id="admin-dashboard-section" class="hidden space-y-6 pt-8 border-t border-red-500/40">
             <div class="flex flex-wrap justify-between items-center gap-3 glass-card p-4 rounded-xl border border-red-500/40 shadow-xl">
                 <div>
                     <h3 class="gaming-font text-white font-black text-xs sm:text-sm uppercase">Rift Raiders Admin Dashboard</h3>
-                    <p id="admin-status-banner" class="text-[11px] text-emerald-400 mt-0.5">Ready to manage matches, teams, players, news, video & notifications.</p>
+                    <p id="admin-status-banner" class="text-[11px] text-emerald-400 mt-0.5">Ready.</p>
                 </div>
-                <button onclick="lockAdmin()" type="button" class="bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">Lock Admin</button>
+                <button onclick="lockAdmin()" type="button" class="bg-red-600/20 text-red-400 border border-red-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">Lock Admin</button>
             </div>
 
-            <!-- 3. INTERACTIVE MATCH ENTRY (GUILDWARS STYLE + AUTO-RESET BO2/BO3/BO5) -->
-            <div class="glass-card p-5 rounded-2xl space-y-4 shadow-xl border border-blue-500/30">
-                <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-3">
+            <!-- SERIES MATCH BUILDER (BO2 / BO3 / BO5 + AUTO RESET KEEPING IGNs) -->
+            <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl border border-emerald-500/30">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                     <div>
-                        <h3 id="match-form-title" class="gaming-font font-black text-sm uppercase text-white">3. Interactive Match Entry (Auto-Reset for BO2 / BO3 / BO5)</h3>
-                        <p class="text-[10px] text-slate-400">Type Champion/Agent to preview photo automatically. Click Winner circle to show MVP circles.</p>
+                        <h3 class="font-black text-xs sm:text-sm uppercase text-emerald-400">Series Match Builder (BO2 / BO3 / BO5 • Auto Reset Keeps IGNs)</h3>
+                        <p class="text-[10px] text-slate-400">Pick Winner radio circle to switch MVP/SVP. Valorant hides Gold and adds Plants/Defuses + up to 5 Map Bans.</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="swapMatchSides()" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase border border-white/10"><i class="fa-solid fa-right-left mr-1"></i> Swap Sides</button>
-                        <button id="cancel-match-edit-btn" onclick="resetMatchForm(true)" type="button" class="hidden text-[10px] bg-red-600/20 text-red-300 px-2.5 py-1 rounded">Cancel Edit</button>
-                    </div>
-                </div>
-
-                <input type="hidden" id="editing-match-id" value="">
-
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Game:</label>
-                        <select id="m-game" onchange="onMatchGameChange()" class="w-full bg-[#0b0c10] border border-white/10 px-2.5 py-2 rounded text-xs mt-1 text-white font-bold">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <select id="sb-game" onchange="sbRenderRows()" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-white font-bold">
                             <option value="Wild Rift">Wild Rift</option>
                             <option value="League of Legends">League of Legends</option>
                             <option value="Valorant">Valorant</option>
                         </select>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Match Type:</label>
-                        <select id="m-type" class="w-full bg-[#0b0c10] border border-white/10 px-2.5 py-2 rounded text-xs mt-1 text-white font-bold">
+                        <select id="sb-type" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-white font-bold">
                             <option value="Tournament">Tournament</option>
                             <option value="Scrim">Scrim</option>
-                            <option value="Showmatch">Showmatch</option>
                         </select>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Game # (BO):</label>
-                        <input type="text" id="m-game-num" value="1" placeholder="1, 2, 3..." class="w-full bg-[#0b0c10] border border-white/10 px-2.5 py-2 rounded text-xs mt-1 text-white">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Score (Blue - Red):</label>
-                        <input type="text" id="m-score" placeholder="e.g. 13 - 9 or 1 - 0" class="w-full bg-[#0b0c10] border border-white/10 px-2.5 py-2 rounded text-xs mt-1 text-white">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Date:</label>
-                        <input type="text" id="m-date" placeholder="Dec 22, 2026" class="w-full bg-[#0b0c10] border border-white/10 px-2.5 py-2 rounded text-xs mt-1 text-white">
-                    </div>
-                </div>
-
-                <!-- VALORANT MAP PLAYED & 5 BANNED MAPS -->
-                <div id="valorant-map-controls" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#0b0c10]/70 p-3 rounded-xl border border-rose-500/25">
-                    <div>
-                        <label class="text-[10px] font-bold text-rose-300 uppercase">Valorant Map Played:</label>
-                        <input type="text" id="m-map" list="valorant-maps-datalist" placeholder="e.g. Ascent, Haven, Bind..." class="w-full bg-[#12141e] border border-white/10 px-3 py-1.5 rounded text-xs mt-1 text-white">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-rose-300 uppercase">Banned Maps (up to 5, comma separated):</label>
-                        <input type="text" id="m-map-bans" placeholder="e.g. Icebox, Breeze, Abyss" class="w-full bg-[#12141e] border border-white/10 px-3 py-1.5 rounded text-xs mt-1 text-white">
-                    </div>
-                    <datalist id="valorant-maps-datalist">
-                        <option value="Ascent"><option value="Bind"><option value="Haven"><option value="Split">
-                        <option value="Icebox"><option value="Breeze"><option value="Fracture"><option value="Pearl">
-                        <option value="Lotus"><option value="Sunset"><option value="Abyss"><option value="Corrode">
-                    </datalist>
-                </div>
-
-                <!-- BLUE SIDE & RED SIDE GRIDS -->
-                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                    <!-- BLUE SIDE -->
-                    <div class="bg-[#0b0c10]/90 border border-blue-500/35 rounded-xl p-3.5 space-y-3">
-                        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-                            <div class="flex items-center gap-2 flex-1 min-w-0">
-                                <span class="text-[10px] font-black text-blue-400 uppercase shrink-0">BLUE SIDE</span>
-                                <input type="text" id="m-team" value="Rift Raiders" placeholder="Blue Team Name" class="bg-[#141722] border border-white/10 px-2.5 py-1 rounded text-xs font-bold text-white flex-1 min-w-0">
-                            </div>
-                            <button type="button" onclick="selectMatchWinner('blue')" id="winner-btn-blue" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-black uppercase text-slate-300 hover:border-blue-400 transition shrink-0">
-                                <span id="winner-circle-blue" class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block"></span>
-                                <span id="winner-text-blue">Won?</span>
-                            </button>
-                        </div>
-
-                        <div id="blue-bans-row" class="grid grid-cols-5 gap-1.5">
-                            <!-- 5 ban inputs generated by JS -->
-                        </div>
-
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-[10px]">
-                                <thead id="blue-table-head" class="text-slate-400 uppercase border-b border-white/10"></thead>
-                                <tbody id="blue-player-rows" class="divide-y divide-white/5"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- RED SIDE -->
-                    <div class="bg-[#0b0c10]/90 border border-red-500/35 rounded-xl p-3.5 space-y-3">
-                        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-                            <div class="flex items-center gap-2 flex-1 min-w-0">
-                                <span class="text-[10px] font-black text-red-400 uppercase shrink-0">RED SIDE</span>
-                                <input type="text" id="m-opp" placeholder="Opponent Team Name" class="bg-[#141722] border border-white/10 px-2.5 py-1 rounded text-xs font-bold text-white flex-1 min-w-0">
-                            </div>
-                            <button type="button" onclick="selectMatchWinner('red')" id="winner-btn-red" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-black uppercase text-slate-300 hover:border-red-400 transition shrink-0">
-                                <span id="winner-circle-red" class="w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block"></span>
-                                <span id="winner-text-red">Won?</span>
-                            </button>
-                        </div>
-
-                        <div id="red-bans-row" class="grid grid-cols-5 gap-1.5">
-                            <!-- 5 ban inputs generated by JS -->
-                        </div>
-
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-[10px]">
-                                <thead id="red-table-head" class="text-slate-400 uppercase border-b border-white/10"></thead>
-                                <tbody id="red-player-rows" class="divide-y divide-white/5"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                    <span class="text-[10px] text-amber-300"><i class="fa-solid fa-bolt mr-1"></i> Saving resets KDA/Champ/Bans/MVP/Score automatically while keeping Team Names & Player IGNs for the next game!</span>
-                    <button id="save-match-btn" onclick="saveInteractiveMatch()" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl text-xs font-black uppercase transition shadow-lg">
-                        <i class="fa-solid fa-floppy-disk mr-1"></i> Save Game
-                    </button>
-                </div>
-
-                <div class="pt-3 border-t border-white/10">
-                    <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Existing Matches:</p>
-                    <div id="admin-matches-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
-                </div>
-            </div>
-
-            <!-- OTHER ADMIN PANELS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- 0. SITE SETTINGS & NEWS -->
-                <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl">
-                    <h3 class="font-black text-xs uppercase text-red-500">0. Website Logo, Hero Video & About</h3>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Logo Image URL:</label>
-                        <input type="text" id="setting-logo-url" placeholder="https://..." class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">Hero Auto-Loop Video URL (.mp4):</label>
-                        <input type="text" id="setting-video-url" placeholder="https://.../background.mp4" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase">About Guild Description:</label>
-                        <textarea id="setting-about-text" rows="2" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white"></textarea>
-                    </div>
-                    <button onclick="saveSiteSettings()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2 rounded text-xs font-bold uppercase transition">Save Site Settings</button>
-
-                    <div class="pt-3 border-t border-white/10 space-y-3">
-                        <div class="flex justify-between items-center">
-                            <h3 class="font-black text-xs uppercase text-red-500">News & Announcements</h3>
-                            <button id="cancel-news-btn" onclick="resetForm('news')" type="button" class="hidden text-[10px] text-slate-400 underline">Cancel Edit</button>
-                        </div>
-                        <input type="hidden" id="editing-news-id">
-                        <input type="text" id="n-title" placeholder="Announcement Title" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <input type="text" id="n-link" placeholder="Optional Link (https://...)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <textarea id="n-desc" rows="2" placeholder="Announcement details..." class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white"></textarea>
-                        <input type="file" id="n-img" accept="image/*" class="w-full text-xs text-slate-400">
-                        <button id="save-news-btn" onclick="addOrUpdateNews()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2 rounded text-xs font-bold uppercase transition">Publish Announcement</button>
-                        <div id="admin-news-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-                    </div>
-                </div>
-
-                <!-- 1. TEAM GROUPS & TEAMS -->
-                <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl">
-                    <div class="space-y-2.5">
-                        <div class="flex justify-between items-center">
-                            <h3 class="font-black text-xs uppercase text-red-500">1A. Team Group</h3>
-                            <button id="cancel-group-btn" onclick="resetForm('group')" type="button" class="hidden text-[10px] text-slate-400 underline">Cancel Edit</button>
-                        </div>
-                        <input type="hidden" id="editing-group-id">
-                        <div class="grid grid-cols-3 gap-2">
-                            <input type="text" id="g-name" placeholder="Group Name" class="col-span-2 w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                            <input type="text" id="g-tag" placeholder="Tag (RFR)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white uppercase">
-                        </div>
-                        <input type="text" id="g-ach" placeholder="Achievements (optional)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <input type="text" id="g-logo" placeholder="Logo URL (optional)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <button id="save-group-btn" onclick="saveTeamGroup()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2 rounded text-xs font-bold uppercase transition">Save Team Group</button>
-                        <div id="admin-groups-list" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
-                    </div>
-
-                    <div class="pt-3 border-t border-white/10 space-y-2.5">
-                        <h3 class="font-black text-xs uppercase text-red-400">1B. Manage Registered Team</h3>
-                        <input type="hidden" id="editing-subteam-id">
-                        <select id="st-group" onchange="renderAdminSubTeams()" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white font-bold"></select>
-                        <div class="grid grid-cols-3 gap-2">
-                            <input type="text" id="st-name" placeholder="Team Name" class="col-span-2 w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                            <input type="text" id="st-tag" placeholder="Tag" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white uppercase">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <select id="st-game" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white font-bold">
-                                <option value="Wild Rift">Wild Rift</option>
-                                <option value="League of Legends">League of Legends</option>
-                                <option value="Valorant">Valorant</option>
-                            </select>
-                            <input type="text" id="st-ach" placeholder="Achievements" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        </div>
-                        <input type="text" id="st-logo" placeholder="Team Logo URL" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <button id="save-subteam-btn" onclick="saveSubTeam()" type="button" class="bg-slate-700 hover:bg-slate-600 w-full py-2 rounded text-xs font-bold uppercase transition">Save Registered Team</button>
-                        <div id="admin-subteams-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-                    </div>
-                </div>
-
-                <!-- 2. PLAYERS -->
-                <div class="glass-card p-5 rounded-xl space-y-3 shadow-xl">
-                    <div class="flex justify-between items-center">
-                        <h3 id="player-form-title" class="font-black text-xs uppercase text-red-500">2. Add & Manage Player</h3>
-                        <button id="cancel-edit-btn" onclick="resetPlayerForm()" type="button" class="hidden text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Cancel Edit</button>
-                    </div>
-                    <input type="hidden" id="editing-player-id" value="">
-                    <div class="grid grid-cols-2 gap-2">
-                        <select id="p-game" onchange="renderAdminTeamDropdown()" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white font-bold">
-                            <option value="Wild Rift">Wild Rift</option>
-                            <option value="League of Legends">League of Legends</option>
-                            <option value="Valorant">Valorant</option>
+                        <select id="sb-format" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-white font-bold">
+                            <option value="BO2">BO2</option>
+                            <option value="BO3" selected>BO3</option>
+                            <option value="BO5">BO5</option>
                         </select>
-                        <select id="p-team-select" onchange="onAdminPlayerTeamSelect()" class="w-full bg-[#0b0c10] border border-red-500/35 px-3 py-2 rounded text-xs text-white font-bold"></select>
+                        <input type="number" id="sb-game-num" min="1" max="5" value="1" class="w-16 bg-[#0b0c10] border border-white/15 px-2 py-1.5 rounded text-white text-center font-bold" title="Game #">
+                        <input type="text" id="sb-map" list="valorant-maps-datalist" placeholder="Map (Valorant)" class="w-32 bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-white">
+                        <input type="text" id="sb-date" placeholder="Date" class="w-32 bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-white">
                     </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="text" id="p-ign" placeholder="IGN" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <input type="text" id="p-tag" placeholder="Tag" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white uppercase">
-                        <input type="number" id="p-mvp" placeholder="MVP" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
+                </div>
+                <datalist id="valorant-maps-datalist">
+                    <option value="Ascent"><option value="Bind"><option value="Haven"><option value="Split">
+                    <option value="Icebox"><option value="Breeze"><option value="Fracture"><option value="Pearl">
+                    <option value="Lotus"><option value="Sunset"><option value="Abyss"><option value="Corrode">
+                </datalist>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="bg-[#0b0c10]/85 border border-blue-500/35 rounded-xl p-3 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+                                <span class="text-[10px] font-black text-blue-400 uppercase">Blue</span>
+                                <input type="text" id="sb-blue-name" value="Rift Raiders First Team" class="flex-1 bg-[#161822] border border-white/15 px-2.5 py-1 rounded text-xs text-white font-bold">
+                                <input type="number" id="sb-blue-score" min="0" value="0" class="w-14 bg-[#161822] border border-white/15 px-2 py-1 rounded text-xs text-white text-center font-black">
+                            </div>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-black">
+                                <input type="radio" name="sbWinner" value="blue" onchange="sbOnWinnerChange()" class="w-4 h-4 accent-blue-500">
+                                <span id="sb-blue-win-label" class="text-slate-400">Won?</span>
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <input type="text" class="sb-ban-blue bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 1">
+                            <input type="text" class="sb-ban-blue bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 2">
+                            <input type="text" class="sb-ban-blue bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 3">
+                            <input type="text" class="sb-ban-blue bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 4">
+                            <input type="text" class="sb-ban-blue bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 5">
+                        </div>
+                        <div id="sb-blue-rows" class="space-y-1.5"></div>
+                        <div class="flex items-center justify-between pt-1 text-[11px]">
+                            <span id="sb-blue-role-hdr" class="text-blue-300 font-bold">MVP</span>
+                            <input type="text" id="sb-blue-gold" placeholder="Blue Total Gold" class="w-40 bg-[#161822] border border-amber-500/30 px-2 py-1 rounded text-amber-200">
+                        </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="p-team" placeholder="Team Name" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <input type="text" id="p-role" placeholder="BRL / JGL / MID / ADC / SUP" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
+
+                    <div class="bg-[#0b0c10]/85 border border-red-500/35 rounded-xl p-3 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+                                <span class="text-[10px] font-black text-red-400 uppercase">Red</span>
+                                <input type="text" id="sb-red-name" placeholder="Red Team Name" class="flex-1 bg-[#161822] border border-white/15 px-2.5 py-1 rounded text-xs text-white font-bold">
+                                <input type="number" id="sb-red-score" min="0" value="0" class="w-14 bg-[#161822] border border-white/15 px-2 py-1 rounded text-xs text-white text-center font-black">
+                            </div>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-black">
+                                <input type="radio" name="sbWinner" value="red" onchange="sbOnWinnerChange()" class="w-4 h-4 accent-red-500">
+                                <span id="sb-red-win-label" class="text-slate-400">Won?</span>
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <input type="text" class="sb-ban-red bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 1">
+                            <input type="text" class="sb-ban-red bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 2">
+                            <input type="text" class="sb-ban-red bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 3">
+                            <input type="text" class="sb-ban-red bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 4">
+                            <input type="text" class="sb-ban-red bg-[#161822] border border-rose-500/30 px-2 py-1 rounded text-[11px] text-white" placeholder="Ban 5">
+                        </div>
+                        <div id="sb-red-rows" class="space-y-1.5"></div>
+                        <div class="flex items-center justify-between pt-1 text-[11px]">
+                            <span id="sb-red-role-hdr" class="text-red-300 font-bold">SVP</span>
+                            <input type="text" id="sb-red-gold" placeholder="Red Total Gold" class="w-40 bg-[#161822] border border-amber-500/30 px-2 py-1 rounded text-amber-200">
+                        </div>
                     </div>
-                    <input type="text" id="p-ach" placeholder="Achievements" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                    <button id="save-player-btn" onclick="addPlayer()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2.5 rounded text-xs font-bold uppercase transition">Save Player</button>
-                    <div id="admin-players-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
                 </div>
 
-                <!-- 4. CREATORS & PARTNERS -->
-                <div class="glass-card p-5 rounded-xl space-y-3 shadow-xl">
-                    <h3 class="font-black text-xs uppercase text-red-500">4. Creators & Partners</h3>
-                    <input type="hidden" id="editing-creator-id">
-                    <input type="text" id="c-name" placeholder="Creator Name" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                    <input type="text" id="c-game" placeholder="Game Streamed" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" id="c-fb" placeholder="Facebook URL" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <input type="text" id="c-yt" placeholder="YouTube URL" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                    </div>
-                    <button onclick="addOrUpdateCreator()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2 rounded text-xs font-bold uppercase">Save Creator</button>
-                    <div id="admin-creators-list" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
-
-                    <div class="pt-3 border-t border-white/10 space-y-2">
-                        <input type="hidden" id="editing-partner-id">
-                        <input type="text" id="part-name" placeholder="Partner Name" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <input type="text" id="part-link" placeholder="Partner URL" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
-                        <button onclick="addOrUpdatePartner()" type="button" class="bg-slate-700 hover:bg-slate-600 w-full py-2 rounded text-xs font-bold uppercase">Save Partner</button>
-                        <div id="admin-partners-list" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
-                    </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="sbClearAllIncludingIgns()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded text-xs font-bold uppercase">Clear All (Incl. IGNs)</button>
+                    <button type="button" onclick="sbSaveGameAndReset()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded text-xs font-black uppercase">Save Game & Next (Keep IGNs)</button>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- MODALS -->
+    <!-- ADMIN PASSWORD MODAL -->
     <div id="admin-modal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="glass-card border border-red-500/35 rounded-2xl p-6 w-full max-w-sm text-center relative space-y-4">
-            <button onclick="closeAdminModal()" type="button" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white">&times;</button>
+        <div class="glass-card border border-red-500/35 rounded-2xl p-6 w-full max-w-sm text-center relative shadow-2xl space-y-4">
+            <button onclick="closeAdminModal()" type="button" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-white w-7 h-7 flex items-center justify-center bg-white/5 rounded-full">&times;</button>
             <h3 class="gaming-font font-black text-base text-white uppercase">Admin Access</h3>
             <input type="password" id="admin-pass-input" onkeydown="if(event.key==='Enter') verifyAdminPass()" placeholder="Enter password" class="w-full bg-[#0b0c10] border border-white/15 rounded-lg px-3.5 py-2.5 text-xs text-white text-center outline-none">
-            <button onclick="verifyAdminPass()" type="button" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg text-xs font-bold uppercase">Unlock</button>
+            <div class="flex space-x-2">
+                <button onclick="closeAdminModal()" type="button" class="w-1/2 bg-slate-800 text-slate-300 py-2 rounded-lg text-xs font-bold uppercase">Cancel</button>
+                <button onclick="verifyAdminPass()" type="button" class="w-1/2 bg-red-600 text-white py-2 rounded-lg text-xs font-bold uppercase">Unlock</button>
+            </div>
         </div>
     </div>
 
+    <!-- MATCH SCOREBOARD MODAL -->
     <div id="match-modal-backdrop" class="fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 hidden">
         <div class="glass-card border border-blue-500/30 rounded-2xl p-4 sm:p-6 w-full max-w-4xl shadow-2xl relative space-y-4 max-h-[95vh] overflow-y-auto">
             <button onclick="closeMatchModal()" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white w-7 h-7 flex items-center justify-center bg-white/10 rounded-full z-10">&times;</button>
             <div id="match-modal-map-banner" class="hidden relative h-28 sm:h-32 rounded-xl overflow-hidden border border-white/15">
                 <img id="match-modal-map-img" src="" class="w-full h-full object-cover" alt="Map">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c14] via-[#0b0c14]/45 to-transparent flex items-end p-3">
-                    <div><span class="text-[9px] font-black uppercase text-rose-400 block">Map Played</span><h4 id="match-modal-map-title" class="gaming-font text-base font-black text-white uppercase">ASCENT</h4></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c14] to-transparent flex items-end p-3">
+                    <h4 id="match-modal-map-title" class="gaming-font text-base sm:text-lg font-black text-white uppercase"></h4>
                 </div>
             </div>
             <div class="flex flex-wrap items-center justify-between border-b border-white/10 pb-3 gap-2">
-                <div><span id="match-modal-type" class="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-[9px] font-black px-2.5 py-0.5 rounded uppercase">Tournament</span><h3 id="match-modal-teams" class="gaming-font text-white font-black text-base uppercase mt-1">BLUE vs RED</h3></div>
-                <div class="text-right"><span id="match-modal-result-badge" class="px-3 py-1 rounded text-xs font-black uppercase">VICTORY</span><p id="match-modal-score" class="text-xl font-black text-white mt-0.5">0 - 0</p></div>
-            </div>
-            <div id="match-modal-map-bans-wrap" class="hidden text-xs text-orange-300 bg-orange-500/10 border border-orange-500/25 px-3 py-2 rounded-lg">
-                <span class="font-black uppercase mr-2">Banned Maps:</span><span id="match-modal-map-bans"></span>
+                <div>
+                    <span id="match-modal-type" class="bg-blue-600/20 text-blue-400 text-[9px] font-black px-2.5 py-0.5 rounded uppercase"></span>
+                    <h3 id="match-modal-teams" class="gaming-font text-white font-black text-base sm:text-lg uppercase mt-1"></h3>
+                </div>
+                <div class="text-right">
+                    <span id="match-modal-result-badge" class="px-3 py-1 rounded text-xs font-black uppercase"></span>
+                    <p id="match-modal-score" class="text-xl font-black text-white mt-0.5"></p>
+                </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="bg-[#0b0c10]/85 border border-blue-500/30 rounded-xl p-3 space-y-2.5">
-                    <div class="flex items-center justify-between text-xs font-black text-blue-400 border-b border-white/10 pb-2 uppercase"><span id="blue-team-title">BLUE TEAM</span><span id="blue-team-kda" class="text-[11px] text-blue-300">KDA: -</span></div>
-                    <div id="blue-bans-wrap" class="space-y-1"><p class="text-[10px] font-black uppercase text-rose-300">Ban Champs</p><div id="blue-team-bans" class="flex flex-wrap gap-1.5"></div></div>
+                    <div class="flex items-center justify-between text-xs font-black text-blue-400 border-b border-white/10 pb-2 uppercase">
+                        <span id="blue-team-title"></span>
+                        <span id="blue-team-gold" class="text-amber-300"></span>
+                    </div>
+                    <div id="blue-bans-wrap" class="hidden space-y-1">
+                        <p class="text-[10px] font-black uppercase text-rose-300">Bans</p>
+                        <div id="blue-team-bans" class="flex flex-wrap items-center gap-1.5"></div>
+                    </div>
                     <div id="blue-team-rows" class="space-y-2"></div>
                 </div>
                 <div class="bg-[#0b0c10]/85 border border-red-500/30 rounded-xl p-3 space-y-2.5">
-                    <div class="flex items-center justify-between text-xs font-black text-red-400 border-b border-white/10 pb-2 uppercase"><span id="red-team-title">RED TEAM</span><span id="red-team-kda" class="text-[11px] text-red-300">KDA: -</span></div>
-                    <div id="red-bans-wrap" class="space-y-1"><p class="text-[10px] font-black uppercase text-rose-300">Ban Champs</p><div id="red-team-bans" class="flex flex-wrap gap-1.5"></div></div>
+                    <div class="flex items-center justify-between text-xs font-black text-red-400 border-b border-white/10 pb-2 uppercase">
+                        <span id="red-team-title"></span>
+                        <span id="red-team-gold" class="text-amber-300"></span>
+                    </div>
+                    <div id="red-bans-wrap" class="hidden space-y-1">
+                        <p class="text-[10px] font-black uppercase text-rose-300">Bans</p>
+                        <div id="red-team-bans" class="flex flex-wrap items-center gap-1.5"></div>
+                    </div>
                     <div id="red-team-rows" class="space-y-2"></div>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <div id="news-modal-backdrop" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 hidden">
-        <div class="glass-card border border-red-600/30 rounded-2xl p-6 w-full max-w-lg relative">
-            <button onclick="closeNewsModal()" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white">&times;</button>
-            <div id="news-modal-content" class="space-y-4"></div>
         </div>
     </div>
 
@@ -700,72 +505,32 @@
 
         const defaultLogoUrl = "https://i.postimg.cc/7YSfxF9S/Messenger-creation-8F923E1D-5794-4B7D-8629-CB39B37F9FEB.jpg";
         const ddragonVer = "14.24.1";
-        const ROLE_TEXTS = ['BRL', 'JGL', 'MID', 'ADC', 'SUP'];
 
         const CUSTOM_CHAMP_ICONS = {
-            // Wild Rift / LoL Custom Links (with or without apostrophe)
-            kaisa: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/pzHOEk3Ag1-yfdqEEgcz4rHSruAoKbkkqJaBNDGcP.jpg",
-            chogath: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/cld1YNTwnF-KrCbbSKBaElUPos0hM4Vno38pGIrUK.webp",
-            yunara: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/O3leZUD9VX-fw7TrZQJlrifuCzlWTesPVA3A7De7b.png",
-            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/SKcZFJyrME-7rQ1b0TSnRy9onYqPRBdKtHHD7oLzB.jpg",
-            // Additional uploaded images
-            extra1: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/usOdGxItDF-73dfwK0IsjSajuwU0XCMurjMevFmRb.jpg",
-            extra2: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fhuCPZkXZZ-f7lOSmM9IQDlv579FeDBG3h4V2y0eD.jpg",
-            extra3: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6wE6E7jFUD-oZoumBFd0bsw8GDVp11yoLHq5BV4aW.jpg",
-            extra4: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/1LusArFEJg-8Cl8ptSjbvnytwKrlpccHBDSA9x0GR.jpg",
-            extra5: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/ynlaJFuKlL-B9hLfIkRPNw5MeRa1ewL0xkB0RBrax.jpg",
-            // Valorant Agents
-            hush: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/zGnQ4BIkUD-lLmLgShKpbX7h8mVQaAh45PzlQ5qQI.png",
-            iso: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/ZiabmQxs4b-AhUTImYU2w4NPlCH51zV7MV7D4gFoV.webp",
+            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/usOdGxItDF-73dfwK0IsjSajuwU0XCMurjMevFmRb.jpg",
+            yunara: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fhuCPZkXZZ-f7lOSmM9IQDlv579FeDBG3h4V2y0eD.jpg",
+            chogath: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6wE6E7jFUD-oZoumBFd0bsw8GDVp11yoLHq5BV4aW.jpg",
+            kaisa: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/1LusArFEJg-8Cl8ptSjbvnytwKrlpccHBDSA9x0GR.jpg",
+            extraicon5: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/ynlaJFuKlL-B9hLfIkRPNw5MeRa1ewL0xkB0RBrax.jpg",
             jett: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/8iv9HSDQsO-IF0Rb9gCiZEx4d3RjxD1T8JS6E9aQj.webp",
-            neon: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/EtbEA7009k-9HRQhVMgOsaMJQIsET8VetCg3q8loI.webp",
-            phoenix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/bVWv07yCem-bj6VhoMCDRiEut0UMx9UuzbEZ78jop.webp",
-            raze: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/7Dty1WNfNm-eaPwj7GF2zviFbrFz5G3R4kNUunOap.webp",
             reyna: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CMV5mHmPVW-iNCxhWRmgZgXdBDOu6IMxIYLEPwBW2.webp",
-            waylay: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/b702JlGxjH-ruDdJa1g4JUVnLXgUJ60Ek23epPPOH.webp",
-            yoru: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/wtPQasv3D0-1Rp4R2lSwu1NKsNrH7l3PgSqQ6RRce.webp",
-            breach: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/A4X2QklgAR-QYyUnEUGS0i2MzPAoqfj3ZS3XPvF6p.webp",
-            fade: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/Hjvai0pEo2-mA56Eyow2AJ4lMOLp1jnynVfnnHZMi.webp",
-            gekko: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/R7oMBWyMpn-6g875kOJRvMR6z2pocmwj6kC8W8skf.webp",
-            kayo: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/U9kLdPYmjN-cd9CQIXKL0zY5AW5sUxaZm3DfIIwO0.webp",
-            skye: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fMG9Xp3IOA-d1iAKrK3U3Qsmx5A3Ojq21cFckzwKg.webp",
-            sova: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/R7Y2GirlIN-ZYnYnT8yqgZjVmpA4P8GH93MHa7IJy.webp",
-            tejo: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fO44htgyDR-VoOJNRTOsO1N6Oz0CGQuK5FUTXeccu.webp",
-            astra: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CAbsY0kwKu-u9niO3RNgySpbtXsm1ItjKNQJBMytf.webp",
-            brimstone: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/QCgK7aSGWc-38uFBrbHv4Xao1hvnZTvi4T6kxbM70.webp",
-            clove: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fUPX0HOrsh-LBVM5wdCYiMDTZefs8Pr3LricqcTrk.webp",
-            harbor: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/4767TJShK7-kHoHo8Fy9lQLXaUyyoWIRNDpg9nQT3.webp",
-            miks: "https://i.ibb.co/RpC9JHcY/Miks-icone-petite-thumb.webp",
             omen: "https://i.ibb.co/Q7wt1F3q/Omen-square-icon.webp",
-            viper: "https://i.ibb.co/4ZGNqPbF/Viper-square-icon.webp",
-            chamber: "https://i.ibb.co/9mF91dY7/Chamber-square-icon.webp",
-            cypher: "https://i.ibb.co/k2ymH6CT/Cypher-square-icon.webp",
-            deadlock: "https://i.ibb.co/nsC2L4rP/Deadlock-square-icon.webp",
-            killjoy: "https://i.ibb.co/VcT9T38b/Killjoy-hype-master-icon.png",
-            sage: "https://i.ibb.co/gb1JzpS4/Sage-hype-master-icon.png",
-            veto: "https://i.ibb.co/40yW1wQ/Veto-hype-master-icon.png",
-            vyse: "https://i.ibb.co/jS2Vh0g/Vyse-hype-master-icon.png"
+            sage: "https://i.ibb.co/gb1JzpS4/Sage-hype-master-icon.png"
         };
 
         const VALORANT_MAP_SPLASH = {
-            ascent: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/7MhOi11RPt-M5eD2TsP0y6veClsrRvMQbQyUziC0s.jpg",
-            bind: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/lbZjw4GJBH-cw9EksS9qkyq6veRvjAtxfXlB6e30X.jpg",
-            haven: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/aOGKolvQTk-M3F0L9vmwbDrnGFjwPhRA5X2XVLShE.jpg",
-            split: "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png",
-            icebox: "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/splash.png",
-            breeze: "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/splash.png",
-            fracture: "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/splash.png",
-            pearl: "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/splash.png",
-            lotus: "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/splash.png",
-            sunset: "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/splash.png",
-            abyss: "https://media.valorant-api.com/maps/224b0a95-48b9-f703-1bd8-67aca101a61f/splash.png",
-            corrode: "https://media.valorant-api.com/maps/1c18ab1f-420d-0d8b-71d0-77ad3c439115/splash.png"
+            valmap1: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/7MhOi11RPt-M5eD2TsP0y6veClsrRvMQbQyUziC0s.jpg",
+            valmap2: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/lbZjw4GJBH-cw9EksS9qkyq6veRvjAtxfXlB6e30X.jpg",
+            valmap3: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/aOGKolvQTk-M3F0L9vmwbDrnGFjwPhRA5X2XVLShE.jpg",
+            ascent: "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
+            bind: "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png",
+            haven: "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
+            split: "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/splash.png"
         };
 
         const FALLBACK_IMAGES = {
-            player: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#161822"/><text x="150" y="160" font-family="Arial" font-size="40" font-weight="bold" fill="#ef4444" text-anchor="middle">RR</text></svg>`),
-            champ: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="8" fill="#1f2937"/><text x="30" y="36" font-family="Arial" font-size="16" font-weight="bold" fill="#ef4444" text-anchor="middle">?</text></svg>`),
-            logo: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="14" fill="#161822" stroke="#ef4444" stroke-width="3"/><text x="40" y="50" font-family="Arial" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">RR</text></svg>`)
+            champ: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" rx="8" fill="#1f2937"/><text x="30" y="36" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#ef4444" text-anchor="middle">RR</text></svg>`),
+            logo: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="14" fill="#161822" stroke="#ef4444" stroke-width="3"/><text x="40" y="50" font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">RR</text></svg>`)
         };
 
         function handleImgError(imgEl, type) {
@@ -773,590 +538,309 @@
             imgEl.dataset.fallbackApplied = "true";
             imgEl.src = FALLBACK_IMAGES[type] || FALLBACK_IMAGES.logo;
         }
-        function normalizeLookupKey(str) { return String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); }
-        function normalizeTeamKey(str) { return normalizeLookupKey(str); }
-        function parseList(raw) { return raw ? String(raw).split(/[\n,]+/).map(s => s.trim()).filter(Boolean) : []; }
+        function normalizeKey(s) { return String(s || '').trim().toLowerCase().replace(/[^a-z0-9]/g, ''); }
         function getChampionIconUrl(name) {
-            const clean = normalizeLookupKey(name);
-            if (!clean) return FALLBACK_IMAGES.champ;
-            if (CUSTOM_CHAMP_ICONS[clean]) return CUSTOM_CHAMP_ICONS[clean];
-            const aliases = { kaisa: 'KaiSa', khazix: 'KhaZix', chogath: 'ChoGath', leesin: 'LeeSin', missfortune: 'MissFortune', masteryi: 'MasterYi', xinzhao: 'XinZhao', wukong: 'MonkeyKing' };
-            const key = aliases[clean] || (clean.charAt(0).toUpperCase() + clean.slice(1));
-            return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/champion/${key}.png`;
+            const k = normalizeKey(name);
+            if (!k) return FALLBACK_IMAGES.champ;
+            if (CUSTOM_CHAMP_ICONS[k]) return CUSTOM_CHAMP_ICONS[k];
+            const cap = k.charAt(0).toUpperCase() + k.slice(1);
+            return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/champion/${cap}.png`;
         }
-        function getMapImageUrl(mapName) { return VALORANT_MAP_SPLASH[normalizeLookupKey(mapName)] || ''; }
-        function setAdminStatus(msg, isError = false) {
-            const el = document.getElementById('admin-status-banner');
-            if (!el) return;
-            el.textContent = msg;
-            el.className = isError ? 'text-[11px] text-red-400 mt-0.5' : 'text-[11px] text-emerald-400 mt-0.5';
+        function getMapImageUrl(name) { return VALORANT_MAP_SPLASH[normalizeKey(name)] || ''; }
+        function parseList(raw) { return !raw ? [] : String(raw).split(/[\n,]+/).map(s => s.trim()).filter(Boolean); }
+        function parseMatchLines(raw) {
+            if (!raw) return [];
+            return String(raw).split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+                const p = line.split('|').map(x => x.trim());
+                return { ign: p[0] || 'Player', champ: p[1] || 'Unknown', kda: p[2] || '0/0/0', extra: p[3] || '', isMvp: /mvp|svp/i.test(line) };
+            });
         }
 
-        // ====== BROWSER NOTIFICATIONS (PHONE & PC, EVEN WHEN TAB IS IN BACKGROUND) ======
-        let notificationsReady = false;
-        let initialMatchesLoaded = false;
-        let initialNewsLoaded = false;
-
-        function requestNotificationPermission() {
-            if (!("Notification" in window)) return alert("Your browser does not support notifications.");
+        /* NOTIFICATIONS (MOBILE & PC) */
+        function requestNotifyPermission() {
+            if (!('Notification' in window)) return showToast('Notifications', 'In-app alerts active.');
             Notification.requestPermission().then(perm => {
-                if (perm === "granted") {
-                    document.getElementById('notif-btn-text').textContent = "ON";
-                    new Notification("Rift Raiders Notifications Enabled!", {
-                        body: "You will be notified for new matches and announcements even when away from this tab.",
-                        icon: defaultLogoUrl
-                    });
-                } else {
-                    alert("Please allow notifications in your browser settings.");
-                }
+                showToast('Notifications', perm === 'granted' ? 'Push notifications enabled!' : 'Using in-app notifications.');
             });
         }
-        function sendPushNotification(title, body) {
-            if ("Notification" in window && Notification.permission === "granted") {
-                try { new Notification(title, { body, icon: defaultLogoUrl }); } catch (e) {}
-            }
-        }
-        if ("Notification" in window && Notification.permission === "granted") {
-            const txt = document.getElementById('notif-btn-text');
-            if (txt) txt.textContent = "ON";
-        }
-
-        // ====== INTERACTIVE MATCH ENTRY STATE ======
-        let matchWinner = ''; // 'blue' | 'red'
-        let selectedMvpSide = '';
-        let selectedMvpIdx = -1;
-
-        function buildBanInputs() {
-            ['blue', 'red'].forEach(side => {
-                const row = document.getElementById(`${side}-bans-row`);
-                if (!row) return;
-                row.innerHTML = [0,1,2,3,4].map(i => `
-                    <div class="flex items-center gap-1 bg-[#141722] border border-white/10 rounded p-1">
-                        <img id="${side}-ban-img-${i}" src="${FALLBACK_IMAGES.champ}" onerror="handleImgError(this,'champ')" class="w-5 h-5 rounded object-cover shrink-0">
-                        <input type="text" id="${side}-ban-${i}" oninput="updateIconPreview('${side}-ban-img-${i}', this.value)" placeholder="Ban ${i+1}" class="w-full bg-transparent text-[9px] text-white outline-none">
-                    </div>
-                `).join('');
-            });
-        }
-
-        function buildInteractivePlayerRows() {
-            const isVal = document.getElementById('m-game').value === 'Valorant';
-            document.getElementById('valorant-map-controls').classList.toggle('hidden', !isVal);
-            document.getElementById('blue-bans-row').classList.toggle('hidden', isVal);
-            document.getElementById('red-bans-row').classList.toggle('hidden', isVal);
-
-            const headHtml = isVal
-                ? `<tr><th class="py-1.5 px-1">Agent</th><th class="py-1.5 px-1">Player IGN</th><th class="py-1.5 px-1 text-center">K</th><th class="py-1.5 px-1 text-center">D</th><th class="py-1.5 px-1 text-center">A</th><th class="py-1.5 px-1 text-center">Plt</th><th class="py-1.5 px-1 text-center">Def</th><th class="py-1.5 px-1 text-center">MVP</th></tr>`
-                : `<tr><th class="py-1.5 px-1">Role</th><th class="py-1.5 px-1">Champion</th><th class="py-1.5 px-1">Player IGN</th><th class="py-1.5 px-1 text-center">K</th><th class="py-1.5 px-1 text-center">D</th><th class="py-1.5 px-1 text-center">A</th><th class="py-1.5 px-1 text-center">Gold</th><th class="py-1.5 px-1 text-center">MVP</th></tr>`;
-
-            ['blue', 'red'].forEach(side => {
-                document.getElementById(`${side}-table-head`).innerHTML = headHtml;
-                const tbody = document.getElementById(`${side}-player-rows`);
-                tbody.innerHTML = [0,1,2,3,4].map(i => `
-                    <tr>
-                        ${!isVal ? `<td class="py-1.5 px-1 font-black text-slate-400 text-[9px]">${ROLE_TEXTS[i]}</td>` : ''}
-                        <td class="py-1.5 px-1">
-                            <div class="flex items-center gap-1 min-w-[85px]">
-                                <img id="${side}-champ-img-${i}" src="${FALLBACK_IMAGES.champ}" onerror="handleImgError(this,'champ')" class="w-6 h-6 rounded object-cover border border-white/15 shrink-0">
-                                <input type="text" id="${side}-champ-${i}" oninput="updateIconPreview('${side}-champ-img-${i}', this.value)" placeholder="${isVal ? 'Agent' : 'Champ'}" class="w-full bg-[#141722] border border-white/10 px-1.5 py-1 rounded text-[10px] text-white outline-none">
-                            </div>
-                        </td>
-                        <td class="py-1.5 px-1"><input type="text" id="${side}-ign-${i}" placeholder="Player IGN" class="w-full min-w-[75px] bg-[#141722] border border-white/10 px-1.5 py-1 rounded text-[10px] text-white outline-none"></td>
-                        <td class="py-1.5 px-0.5"><input type="number" id="${side}-k-${i}" placeholder="0" class="w-9 bg-[#141722] border border-white/10 py-1 rounded text-[10px] text-white text-center"></td>
-                        <td class="py-1.5 px-0.5"><input type="number" id="${side}-d-${i}" placeholder="0" class="w-9 bg-[#141722] border border-white/10 py-1 rounded text-[10px] text-white text-center"></td>
-                        <td class="py-1.5 px-0.5"><input type="number" id="${side}-a-${i}" placeholder="0" class="w-9 bg-[#141722] border border-white/10 py-1 rounded text-[10px] text-white text-center"></td>
-                        ${isVal
-                            ? `<td class="py-1.5 px-0.5"><input type="number" id="${side}-plt-${i}" placeholder="0" class="w-9 bg-[#141722] border border-white/10 py-1 rounded text-[10px] text-amber-300 text-center"></td>
-                               <td class="py-1.5 px-0.5"><input type="number" id="${side}-def-${i}" placeholder="0" class="w-9 bg-[#141722] border border-white/10 py-1 rounded text-[10px] text-emerald-300 text-center"></td>`
-                            : `<td class="py-1.5 px-0.5"><input type="text" id="${side}-gold-${i}" placeholder="0k" class="w-11 bg-[#141722] border border-white/10 py-1 rounded text-[10px] text-amber-300 text-center"></td>`
-                        }
-                        <td class="py-1.5 px-1 text-center">
-                            <button type="button" onclick="selectMvpCircle('${side}', ${i})" id="${side}-mvp-btn-${i}" class="w-4 h-4 rounded-full border-2 border-slate-500 inline-flex items-center justify-center transition ${matchWinner === side ? '' : 'opacity-25 pointer-events-none'}" title="Select MVP">
-                                <span id="${side}-mvp-dot-${i}" class="w-2 h-2 rounded-full bg-amber-400 hidden"></span>
-                            </button>
-                        </td>
-                    </tr>
-                `).join('');
-            });
-        }
-
-        function updateIconPreview(imgId, val) {
-            const img = document.getElementById(imgId);
-            if (!img) return;
-            delete img.dataset.fallbackApplied;
-            img.src = val.trim() ? getChampionIconUrl(val) : FALLBACK_IMAGES.champ;
-        }
-
-        function onMatchGameChange() { buildInteractivePlayerRows(); }
-
-        function selectMatchWinner(side) {
-            matchWinner = side;
-            selectedMvpSide = side;
-            selectedMvpIdx = -1;
-            ['blue', 'red'].forEach(s => {
-                const isWin = s === side;
-                const btn = document.getElementById(`winner-btn-${s}`);
-                const circle = document.getElementById(`winner-circle-${s}`);
-                const txt = document.getElementById(`winner-text-${s}`);
-                if (isWin) {
-                    btn.className = `flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-black uppercase transition shrink-0 ${s === 'blue' ? 'border-blue-400 text-blue-300 bg-blue-500/20' : 'border-red-400 text-red-300 bg-red-500/20'}`;
-                    circle.className = `w-3.5 h-3.5 rounded-full inline-block ${s === 'blue' ? 'bg-blue-400' : 'bg-red-400'}`;
-                    txt.textContent = "WINNER";
-                } else {
-                    btn.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-black uppercase text-slate-400 transition shrink-0";
-                    circle.className = "w-3.5 h-3.5 rounded-full border-2 border-slate-500 inline-block";
-                    txt.textContent = "Won?";
-                }
-                for (let i = 0; i < 5; i++) {
-                    const mBtn = document.getElementById(`${s}-mvp-btn-${i}`);
-                    const mDot = document.getElementById(`${s}-mvp-dot-${i}`);
-                    if (mBtn) {
-                        mBtn.classList.toggle('opacity-25', !isWin);
-                        mBtn.classList.toggle('pointer-events-none', !isWin);
-                    }
-                    if (mDot) mDot.classList.add('hidden');
-                }
-            });
-        }
-
-        function selectMvpCircle(side, idx) {
-            if (matchWinner !== side) return;
-            selectedMvpSide = side;
-            selectedMvpIdx = idx;
-            for (let i = 0; i < 5; i++) {
-                const dot = document.getElementById(`${side}-mvp-dot-${i}`);
-                if (dot) dot.classList.toggle('hidden', i !== idx);
+        function showToast(title, body) {
+            const box = document.getElementById('rr-toast-container');
+            if (!box) return;
+            const el = document.createElement('div');
+            el.className = 'glass-card border border-red-500/40 rounded-xl p-3 shadow-2xl text-xs';
+            el.innerHTML = `<p class="font-black text-red-400 uppercase">${title}</p><p class="text-slate-200 mt-0.5">${body}</p>`;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 4500);
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try { new Notification(title, { body }); } catch (_) {}
             }
         }
 
-        function swapMatchSides() {
-            const bTeam = document.getElementById('m-team').value;
-            document.getElementById('m-team').value = document.getElementById('m-opp').value;
-            document.getElementById('m-opp').value = bTeam;
-            setAdminStatus('Sides swapped.');
+        /* HERO VIDEO HELPER */
+        function setHeroVideoUrl(url) {
+            const vid = document.getElementById('hero-bg-video');
+            if (!vid) return;
+            const src = vid.querySelector('source');
+            if (!url) { vid.classList.add('hidden'); return; }
+            src.src = url;
+            vid.load();
+            vid.classList.remove('hidden');
+            vid.play().catch(() => {});
         }
 
-        function resetMatchForm(clearTeamsAndPlayers = false) {
-            document.getElementById('editing-match-id').value = '';
-            document.getElementById('m-score').value = '';
-            document.getElementById('m-map').value = '';
-            document.getElementById('m-map-bans').value = '';
-            matchWinner = '';
-            selectedMvpSide = '';
-            selectedMvpIdx = -1;
-
-            ['blue', 'red'].forEach(s => {
-                document.getElementById(`winner-btn-${s}`).className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/20 text-[10px] font-black uppercase text-slate-300 transition shrink-0";
-                document.getElementById(`winner-circle-${s}`).className = "w-3.5 h-3.5 rounded-full border-2 border-slate-400 inline-block";
-                document.getElementById(`winner-text-${s}`).textContent = "Won?";
-
-                for (let i = 0; i < 5; i++) {
-                    const banInp = document.getElementById(`${s}-ban-${i}`);
-                    if (banInp) { banInp.value = ''; updateIconPreview(`${s}-ban-img-${i}`, ''); }
-                    const champInp = document.getElementById(`${s}-champ-${i}`);
-                    if (champInp) { champInp.value = ''; updateIconPreview(`${s}-champ-img-${i}`, ''); }
-                    if (clearTeamsAndPlayers) {
-                        const ign = document.getElementById(`${s}-ign-${i}`);
-                        if (ign) ign.value = '';
-                    }
-                    ['k', 'd', 'a', 'gold', 'plt', 'def'].forEach(f => {
-                        const el = document.getElementById(`${s}-${f}-${i}`);
-                        if (el) el.value = '';
-                    });
-                    const mBtn = document.getElementById(`${s}-mvp-btn-${i}`);
-                    const mDot = document.getElementById(`${s}-mvp-dot-${i}`);
-                    if (mBtn) mBtn.classList.add('opacity-25', 'pointer-events-none');
-                    if (mDot) mDot.classList.add('hidden');
-                }
-            });
-
-            if (clearTeamsAndPlayers) {
-                document.getElementById('m-team').value = '';
-                document.getElementById('m-opp').value = '';
-            } else {
-                const gn = document.getElementById('m-game-num');
-                gn.value = (parseInt(gn.value, 10) || 1) + 1;
-            }
-            document.getElementById('save-match-btn').innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> Save Game';
-            document.getElementById('cancel-match-edit-btn').classList.add('hidden');
-        }
-
-        function saveInteractiveMatch() {
-            const game = document.getElementById('m-game').value;
-            const isVal = game === 'Valorant';
-            const team = document.getElementById('m-team').value.trim();
-            const opp = document.getElementById('m-opp').value.trim();
-            if (!team || !opp) return alert('Enter both Blue Side and Red Side team names.');
-            if (!matchWinner) return alert('Please click the Winner circle (Blue or Red) first.');
-
-            const collectSide = (side) => {
-                const lines = [];
-                for (let i = 0; i < 5; i++) {
-                    const ign = (document.getElementById(`${side}-ign-${i}`)?.value || '').trim();
-                    const champ = (document.getElementById(`${side}-champ-${i}`)?.value || '').trim();
-                    if (!ign && !champ) continue;
-                    const k = document.getElementById(`${side}-k-${i}`)?.value || '0';
-                    const d = document.getElementById(`${side}-d-${i}`)?.value || '0';
-                    const a = document.getElementById(`${side}-a-${i}`)?.value || '0';
-                    const isMvp = (selectedMvpSide === side && selectedMvpIdx === i) ? 'MVP' : '';
-                    const extra = isVal
-                        ? `P:${document.getElementById(`${side}-plt-${i}`)?.value || 0} D:${document.getElementById(`${side}-def-${i}`)?.value || 0}`
-                        : (document.getElementById(`${side}-gold-${i}`)?.value || '');
-                    lines.push(`${ign || 'Player'} | ${champ || 'Unknown'} | ${k}/${d}/${a} | ${isMvp}${extra ? ' | ' + extra : ''}`);
-                }
-                return lines.join('\n');
-            };
-
-            const collectBans = (side) => {
-                const bans = [];
-                for (let i = 0; i < 5; i++) {
-                    const val = (document.getElementById(`${side}-ban-${i}`)?.value || '').trim();
-                    if (val) bans.push(val);
-                }
-                return bans.join(', ');
-            };
-
-            const payload = {
-                game,
-                type: document.getElementById('m-type').value,
-                gameNum: document.getElementById('m-game-num').value.trim(),
-                map: document.getElementById('m-map').value.trim(),
-                mapBans: document.getElementById('m-map-bans').value.trim(),
-                team,
-                opponent: opp,
-                score: document.getElementById('m-score').value.trim() || '0 - 0',
-                result: matchWinner === 'blue' ? 'Win' : 'Lose',
-                date: document.getElementById('m-date').value.trim() || new Date().toLocaleDateString(),
-                blueBans: collectBans('blue'),
-                redBans: collectBans('red'),
-                blueData: collectSide('blue'),
-                redData: collectSide('red')
-            };
-
-            const editKey = document.getElementById('editing-match-id').value;
-            const req = editKey
-                ? db.ref(`matches/${editKey}`).update(payload)
-                : db.ref('matches').push({ ...payload, createdAt: firebase.database.ServerValue.TIMESTAMP });
-
-            req.then(() => {
-                resetMatchForm(false); // Auto-reset inputs but KEEP teams & player IGNs!
-                setAdminStatus('Game saved! Inputs reset — Team names & Player IGNs kept for the next game.');
-            }).catch(err => setAdminStatus('Error saving match: ' + err.message, true));
-        }
-
-        // ====== STATE & FIREBASE LISTENERS ======
-        let allGroups = [], allTeams = [], allPlayers = [], allMatches = {}, allCreators = [], allPartners = [], allNews = [];
-        let selectedGroupId = null, currentNewsIndex = 0, currentGameFilter = 'ALL', currentLeaderboardFilter = 'ALL', currentLeaderboardPage = 1;
+        /* STATE & LISTENERS (PRESERVED DB PATHS) */
+        let allMatches = {}, allNews = [], currentNewsIndex = 0, initialMatchesLoaded = false;
         let currentMetaTypeFilter = 'ALL', currentMetaGameFilter = 'ALL', currentMatchFilter = 'ALL';
 
-        db.ref('settings').on('value', snap => {
-            const d = snap.val() || {};
-            if (d.logo) { document.getElementById('header-logo').src = d.logo; document.getElementById('setting-logo-url').value = d.logo; }
-            if (d.about) { document.getElementById('about-us-text').textContent = d.about; document.getElementById('setting-about-text').value = d.about; }
-            if (d.videoUrl) {
-                const v = document.getElementById('hero-bg-video');
-                document.getElementById('setting-video-url').value = d.videoUrl;
-                if (v && v.src !== d.videoUrl) { v.src = d.videoUrl; v.play().catch(()=>{}); }
-            }
-        });
-
-        function saveSiteSettings() {
-            const logo = document.getElementById('setting-logo-url').value.trim() || defaultLogoUrl;
-            const videoUrl = document.getElementById('setting-video-url').value.trim();
-            const about = document.getElementById('setting-about-text').value.trim();
-            db.ref('settings').update({ logo, videoUrl, about }).then(() => setAdminStatus('Settings saved!'));
-        }
-
-        db.ref('teamGroups').on('value', s => { allGroups = []; s.forEach(c => allGroups.push({ id: c.key, ...c.val() })); renderAll(); });
-        db.ref('metaTeams').on('value', s => { allTeams = []; s.forEach(c => allTeams.push({ id: c.key, ...c.val() })); renderAll(); });
-        db.ref('roster').on('value', s => { allPlayers = []; s.forEach(c => allPlayers.push({ id: c.key, ...c.val() })); renderAll(); });
-        db.ref('creators').on('value', s => { allCreators = []; s.forEach(c => allCreators.push({ id: c.key, ...c.val() })); renderCreators(); });
-        db.ref('partners').on('value', s => { allPartners = []; s.forEach(c => allPartners.push({ id: c.key, ...c.val() })); renderPartners(); });
-
-        db.ref('news').on('value', s => {
-            allNews = []; s.forEach(c => allNews.push({ id: c.key, ...c.val() }));
+        db.ref('news').on('value', snap => {
+            allNews = [];
+            if (snap.exists()) snap.forEach(c => allNews.push({ id: c.key, ...c.val() }));
             renderNewsCarousel();
-            if (initialNewsLoaded && allNews.length) {
-                const latest = allNews[allNews.length - 1];
-                sendPushNotification("Rift Raiders Announcement", latest.title || "New announcement posted!");
-            }
-            initialNewsLoaded = true;
         });
 
-        db.ref('matches').on('value', s => {
-            const prevCount = Object.keys(allMatches).length;
-            allMatches = s.exists() ? s.val() : {};
-            const keys = Object.keys(allMatches);
-            renderAll();
-            if (initialMatchesLoaded && keys.length > prevCount) {
+        db.ref('matches').on('value', snap => {
+            allMatches = snap.exists() ? snap.val() : {};
+            renderMatches();
+            renderMostPickAndBan();
+            if (initialMatchesLoaded) {
+                const keys = Object.keys(allMatches);
                 const latest = allMatches[keys[keys.length - 1]];
-                if (latest) sendPushNotification("New Match Recorded!", `${latest.team} vs ${latest.opponent} (${latest.score || ''})`);
+                if (latest) showToast('Match Updated', `${latest.team} vs ${latest.opponent} (${latest.score || ''})`);
             }
             initialMatchesLoaded = true;
         });
 
-        function renderAll() {
-            renderGroupsAndTeams();
-            renderPlayersLeaderboard();
-            renderMostPickAndBan();
-            renderMatches();
-            renderAdminDropdowns();
-            renderAllAdminLists();
+        /* NEWS AUTO-LOOP */
+        function renderNewsCarousel() {
+            const sec = document.getElementById('news-section');
+            const box = document.getElementById('news-carousel-container');
+            if (!allNews.length) return sec.classList.add('hidden');
+            sec.classList.remove('hidden');
+            const n = allNews[currentNewsIndex % allNews.length];
+            box.innerHTML = `<div class="p-5 space-y-2"><h3 class="font-black text-white text-base uppercase">${n.title || ''}</h3><p class="text-xs text-slate-300">${n.desc || ''}</p></div>`;
         }
+        function nextNewsSlide() { if (allNews.length > 1) { currentNewsIndex = (currentNewsIndex + 1) % allNews.length; renderNewsCarousel(); } }
+        function prevNewsSlide() { if (allNews.length > 1) { currentNewsIndex = (currentNewsIndex - 1 + allNews.length) % allNews.length; renderNewsCarousel(); } }
+        setInterval(() => { if (allNews.length > 1) nextNewsSlide(); }, 6000);
 
-        // ====== ADMIN AUTH ======
+        /* ADMIN AUTH */
         function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); }
         function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
         function verifyAdminPass() {
             if ((document.getElementById('admin-pass-input').value || '').trim().toLowerCase() === 'rr2024') {
                 closeAdminModal();
                 document.getElementById('admin-dashboard-section').classList.remove('hidden');
-                buildBanInputs();
-                buildInteractivePlayerRows();
-                document.getElementById('admin-dashboard-section').scrollIntoView({ behavior: 'smooth' });
-            } else { alert('Incorrect password.'); }
+            } else alert('Incorrect password.');
         }
         function lockAdmin() { document.getElementById('admin-dashboard-section').classList.add('hidden'); }
 
-        // ====== HELPERS & RENDERERS ======
-        function parseMatchLines(raw) {
-            if (!raw) return [];
-            return String(raw).split('\n').map(l => l.trim()).filter(Boolean).map(line => {
-                const parts = line.split('|').map(p => p.trim());
-                return { ign: parts[0] || 'Player', champ: parts[1] || 'Unknown', kda: parts[2] || '0/0/0', isMvp: (parts[3] || '').toLowerCase() === 'mvp', extra: parts[4] || '' };
+        /* SERIES MATCH BUILDER (BO2/BO3/BO5) */
+        const SB_ROLES = ['BRL', 'JGL', 'MID', 'ADC', 'SUP'];
+        function sbGetIgns(side) { return [...document.querySelectorAll(`#sb-${side}-rows .sb-ign`)].map(el => el.value.trim()); }
+        function sbRenderSide(side, isVal, igns = []) {
+            const box = document.getElementById(`sb-${side}-rows`);
+            document.getElementById(`sb-${side}-gold`).classList.toggle('hidden', isVal);
+            let html = '';
+            for (let i = 0; i < 5; i++) {
+                const roleBadge = isVal ? '' : `<span class="w-11 text-center text-[10px] font-black px-1 py-1 rounded bg-white/5 border border-white/10 text-amber-300 shrink-0">${SB_ROLES[i]}</span>`;
+                const extra = isVal
+                    ? `<input type="number" min="0" class="sb-plt w-12 bg-[#161822] border border-white/10 px-1 py-1 rounded text-[11px] text-white text-center" placeholder="PLT">
+                       <input type="number" min="0" class="sb-def w-12 bg-[#161822] border border-white/10 px-1 py-1 rounded text-[11px] text-white text-center" placeholder="DEF">`
+                    : `<input type="number" min="0" class="sb-gold w-16 bg-[#161822] border border-amber-500/20 px-1 py-1 rounded text-[11px] text-amber-200 text-center" placeholder="GOLD">`;
+                html += `
+                    <div class="flex items-center gap-1 bg-[#12141e] border border-white/10 p-1 rounded">
+                        ${roleBadge}
+                        <img id="sb-${side}-img-${i}" src="${FALLBACK_IMAGES.champ}" onerror="handleImgError(this,'champ')" class="w-7 h-7 rounded object-cover border border-white/10 shrink-0">
+                        <input type="text" class="sb-pick w-24 bg-[#161822] border border-white/10 px-1.5 py-1 rounded text-[11px] text-white" placeholder="${isVal ? 'Agent' : 'Champion'}" oninput="sbUpdateImg('${side}',${i},this.value)">
+                        <input type="text" class="sb-ign flex-1 min-w-[75px] bg-[#161822] border border-white/10 px-1.5 py-1 rounded text-[11px] text-white" placeholder="Player IGN" value="${(igns[i] || '').replace(/"/g, '&quot;')}">
+                        <input type="number" min="0" class="sb-k w-10 bg-[#161822] border border-white/10 px-1 py-1 rounded text-[11px] text-white text-center" placeholder="K">
+                        <input type="number" min="0" class="sb-d w-10 bg-[#161822] border border-white/10 px-1 py-1 rounded text-[11px] text-white text-center" placeholder="D">
+                        <input type="number" min="0" class="sb-a w-10 bg-[#161822] border border-white/10 px-1 py-1 rounded text-[11px] text-white text-center" placeholder="A">
+                        ${extra}
+                        <input type="radio" name="sbMvp${side === 'blue' ? 'Blue' : 'Red'}" value="${i}" class="sb-mvp w-4 h-4 accent-amber-400 shrink-0">
+                    </div>`;
+            }
+            box.innerHTML = html;
+        }
+        function sbRenderRows() {
+            const isVal = document.getElementById('sb-game').value === 'Valorant';
+            sbRenderSide('blue', isVal, sbGetIgns('blue'));
+            sbRenderSide('red', isVal, sbGetIgns('red'));
+            sbOnWinnerChange();
+        }
+        function sbUpdateImg(side, idx, val) {
+            const img = document.getElementById(`sb-${side}-img-${idx}`);
+            if (!img) return;
+            delete img.dataset.fallbackApplied;
+            img.src = normalizeKey(val) ? getChampionIconUrl(val) : FALLBACK_IMAGES.champ;
+        }
+        function sbOnWinnerChange() {
+            const win = document.querySelector('input[name="sbWinner"]:checked')?.value || '';
+            document.getElementById('sb-blue-win-label').textContent = win === 'blue' ? 'WINNER' : 'Won?';
+            document.getElementById('sb-red-win-label').textContent = win === 'red' ? 'WINNER' : 'Won?';
+            document.getElementById('sb-blue-role-hdr').textContent = win === 'blue' ? 'Select MVP (Blue)' : (win === 'red' ? 'Select SVP (Blue)' : 'MVP');
+            document.getElementById('sb-red-role-hdr').textContent = win === 'red' ? 'Select MVP (Red)' : (win === 'blue' ? 'Select SVP (Red)' : 'SVP');
+        }
+        function sbCollect(side, isVal, isWinner) {
+            const rows = [...document.querySelectorAll(`#sb-${side}-rows > div`)];
+            const mvpIdx = document.querySelector(`input[name="sbMvp${side === 'blue' ? 'Blue' : 'Red'}"]:checked`)?.value;
+            let goldSum = 0;
+            const lines = rows.map((row, i) => {
+                const pick = row.querySelector('.sb-pick').value.trim() || 'Unknown';
+                const ign = row.querySelector('.sb-ign').value.trim() || `Player ${i + 1}`;
+                const k = row.querySelector('.sb-k').value || '0';
+                const d = row.querySelector('.sb-d').value || '0';
+                const a = row.querySelector('.sb-a').value || '0';
+                const extra = isVal
+                    ? ` | P:${row.querySelector('.sb-plt').value || 0} D:${row.querySelector('.sb-def').value || 0}`
+                    : (goldSum += (parseInt(row.querySelector('.sb-gold').value || '0', 10) || 0), '');
+                const tag = String(i) === String(mvpIdx) ? (isWinner ? ' | MVP' : ' | SVP') : '';
+                return `${ign} | ${pick} | ${k}/${d}/${a}${extra}${tag}`;
+            });
+            const bans = [...document.querySelectorAll(`.sb-ban-${side}`)].map(e => e.value.trim()).filter(Boolean).join(', ');
+            return { lines: lines.join('\n'), bans, goldSum };
+        }
+        function sbSaveGameAndReset() {
+            const game = document.getElementById('sb-game').value;
+            const isVal = game === 'Valorant';
+            const type = document.getElementById('sb-type').value;
+            const fmt = document.getElementById('sb-format').value;
+            const gameNum = parseInt(document.getElementById('sb-game-num').value || '1', 10) || 1;
+            const team = document.getElementById('sb-blue-name').value.trim();
+            const opponent = document.getElementById('sb-red-name').value.trim();
+            const win = document.querySelector('input[name="sbWinner"]:checked')?.value;
+            if (!team || !opponent) return alert('Enter both team names.');
+            if (!win) return alert('Select Winner circle.');
+
+            const b = sbCollect('blue', isVal, win === 'blue');
+            const r = sbCollect('red', isVal, win === 'red');
+            const payload = {
+                game, type,
+                map: document.getElementById('sb-map').value.trim(),
+                team, opponent,
+                score: `${document.getElementById('sb-blue-score').value || 0} - ${document.getElementById('sb-red-score').value || 0}`,
+                result: win === 'blue' ? 'Win' : 'Lose',
+                date: `${fmt} G${gameNum} • ${document.getElementById('sb-date').value.trim() || 'Recent'}`,
+                blueGold: isVal ? '' : (document.getElementById('sb-blue-gold').value.trim() || String(b.goldSum || '')),
+                redGold: isVal ? '' : (document.getElementById('sb-red-gold').value.trim() || String(r.goldSum || '')),
+                blueBans: b.bans, redBans: r.bans,
+                blueData: b.lines, redData: r.lines,
+                createdAt: firebase.database.ServerValue.TIMESTAMP
+            };
+            db.ref('matches').push(payload).then(() => {
+                document.querySelectorAll('.sb-ban-blue, .sb-ban-red, .sb-pick, .sb-k, .sb-d, .sb-a, .sb-plt, .sb-def, .sb-gold').forEach(e => e.value = '');
+                document.querySelectorAll('input[name="sbWinner"], .sb-mvp').forEach(e => e.checked = false);
+                document.getElementById('sb-blue-score').value = '0';
+                document.getElementById('sb-red-score').value = '0';
+                document.getElementById('sb-game-num').value = String(gameNum + 1);
+                sbRenderRows();
+                document.getElementById('admin-status-banner').textContent = `Saved ${fmt} Game ${gameNum}. Ready for Game ${gameNum + 1} (IGNs kept).`;
             });
         }
-        function parseKdaNumbers(str) {
-            const m = (str || '').match(/(\d+)\s*\/\s*(\d+)\s*\/\s*(\d+)/);
-            return m ? { k: +m[1], d: +m[2], a: +m[3] } : null;
-        }
-        function computeSideTeamKda(m, side) {
-            const rows = parseMatchLines(side === 'blue' ? m.blueData : m.redData);
-            let k = 0, d = 0, a = 0, found = false;
-            rows.forEach(r => { const p = parseKdaNumbers(r.kda); if (p) { k += p.k; d += p.d; a += p.a; found = true; } });
-            return found ? `${(d === 0 ? k + a : (k + a) / d).toFixed(2)} (${k}/${d}/${a})` : '-';
+        function sbClearAllIncludingIgns() {
+            if (!confirm('Clear all including IGNs?')) return;
+            document.querySelectorAll('.sb-ign').forEach(e => e.value = '');
+            sbRenderRows();
         }
 
+        /* MATCH HISTORY & MODAL */
+        function filterMatchGame(g) { currentMatchFilter = g; renderMatches(); }
         function renderMatches() {
-            const list = document.getElementById('match-history-list');
-            const keys = Object.keys(allMatches).filter(k => {
+            const box = document.getElementById('match-history-list');
+            const keys = Object.keys(allMatches).filter(k => currentMatchFilter === 'ALL' || (allMatches[k].game || '').toLowerCase() === currentMatchFilter.toLowerCase());
+            box.innerHTML = keys.length ? keys.map(k => {
                 const m = allMatches[k];
-                return m && (currentMatchFilter === 'ALL' || (m.game || '').toLowerCase() === currentMatchFilter.toLowerCase());
-            }).reverse();
-            if (!keys.length) { list.innerHTML = `<p class="text-xs text-slate-400 italic col-span-full py-4 text-center">No matches yet.</p>`; return; }
-            list.innerHTML = keys.map(k => {
-                const m = allMatches[k];
-                const blueWin = m.result === 'Win';
-                const badgeCls = blueWin ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' : 'text-red-400 bg-red-500/15 border-red-500/30';
-                const mapImg = m.map ? getMapImageUrl(m.map) : '';
-                return `
-                    <div onclick="openMatchDetails('${k}')" class="glass-card hover:border-blue-500/40 rounded-xl overflow-hidden cursor-pointer transition shadow-xl flex flex-col">
-                        ${m.map ? `<div class="relative h-16 bg-slate-900 overflow-hidden"><img src="${mapImg}" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-60"><div class="absolute inset-0 bg-gradient-to-r from-[#0b0c14]/90 to-[#0b0c14]/70 px-4 flex items-center justify-between"><span class="text-[10px] font-black uppercase text-rose-300">${m.map}</span><span class="px-2 py-0.5 rounded border text-[9px] font-black ${badgeCls}">${blueWin ? m.team : m.opponent} WIN</span></div></div>` : ''}
-                        <div class="p-4 space-y-2">
-                            <div class="flex justify-between text-[10px] text-slate-400 font-bold uppercase"><span>${m.game} • ${m.type} • G${m.gameNum || 1}</span><span>${m.date || ''}</span></div>
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="min-w-0"><p class="text-xs font-black text-white uppercase truncate">${m.team}</p><p class="text-[10px] text-blue-300">KDA: ${computeSideTeamKda(m, 'blue')}</p></div>
-                                <span class="text-xs font-black text-white bg-white/5 px-2.5 py-1 rounded border border-white/10 shrink-0">${m.score || '0 - 0'}</span>
-                                <div class="min-w-0 text-right"><p class="text-xs font-black text-white uppercase truncate">${m.opponent}</p><p class="text-[10px] text-red-300">KDA: ${computeSideTeamKda(m, 'red')}</p></div>
-                            </div>
-                        </div>
-                    </div>`;
-            }).join('');
+                return `<div onclick="openMatchDetails('${k}')" class="glass-card p-4 rounded-xl cursor-pointer hover:border-blue-500/40 transition">
+                    <p class="text-[10px] text-slate-400 uppercase font-bold">${m.game || 'Wild Rift'} • ${m.type || 'Tournament'} • ${m.date || ''}</p>
+                    <div class="flex items-center justify-between mt-1">
+                        <span class="text-xs font-black text-white">${m.team}</span>
+                        <span class="text-xs font-black bg-white/10 px-2 py-0.5 rounded">${m.score || '0 - 0'}</span>
+                        <span class="text-xs font-black text-white">${m.opponent}</span>
+                    </div>
+                </div>`;
+            }).join('') : `<p class="text-xs text-slate-400 italic col-span-full">No matches yet.</p>`;
         }
-
-        function openMatchDetails(key) {
-            const m = allMatches[key];
+        function openMatchDetails(k) {
+            const m = allMatches[k];
             if (!m) return;
-            document.getElementById('match-modal-type').textContent = `${m.game} • ${m.type}`;
+            document.getElementById('match-modal-type').textContent = `${m.game || ''} • ${m.type || ''}${m.map ? ` • ${m.map}` : ''}`;
             document.getElementById('match-modal-teams').textContent = `${m.team} vs ${m.opponent}`;
             document.getElementById('match-modal-score').textContent = m.score || '0 - 0';
-            const mb = document.getElementById('match-modal-map-banner');
-            if (m.map && getMapImageUrl(m.map)) {
-                document.getElementById('match-modal-map-img').src = getMapImageUrl(m.map);
-                document.getElementById('match-modal-map-title').textContent = m.map;
-                mb.classList.remove('hidden');
-            } else mb.classList.add('hidden');
-
-            const bansWrap = document.getElementById('match-modal-map-bans-wrap');
-            if (m.mapBans) {
-                document.getElementById('match-modal-map-bans').textContent = m.mapBans;
-                bansWrap.classList.remove('hidden');
-            } else bansWrap.classList.add('hidden');
-
             document.getElementById('blue-team-title').textContent = m.team;
             document.getElementById('red-team-title').textContent = m.opponent;
-            document.getElementById('blue-team-kda').textContent = `KDA: ${computeSideTeamKda(m, 'blue')}`;
-            document.getElementById('red-team-kda').textContent = `KDA: ${computeSideTeamKda(m, 'red')}`;
-
-            const renderBans = (raw) => parseList(raw).map(ch => `<div class="ban-slash-box w-8 h-8 rounded border border-rose-500/50 bg-[#141722]" title="Banned: ${ch}"><img src="${getChampionIconUrl(ch)}" onerror="handleImgError(this,'champ')" class="w-full h-full object-cover opacity-80"></div>`).join('');
-            const bBans = renderBans(m.blueBans), rBans = renderBans(m.redBans);
-            document.getElementById('blue-bans-wrap').classList.toggle('hidden', !bBans);
-            document.getElementById('red-bans-wrap').classList.toggle('hidden', !rBans);
-            document.getElementById('blue-team-bans').innerHTML = bBans;
-            document.getElementById('red-team-bans').innerHTML = rBans;
-
-            const buildRows = (raw, isBlue) => parseMatchLines(raw).map(r => `
-                <div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} px-3 py-2 rounded-lg flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this,'champ')" class="w-9 h-9 rounded-lg object-cover border border-white/10">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5"><span class="text-xs font-black text-white truncate">${r.ign}</span>${r.isMvp ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}</div>
-                            <p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ} ${r.extra ? '• ' + r.extra : ''}</p>
-                        </div>
+            document.getElementById('blue-team-gold').textContent = m.blueGold ? `Gold: ${m.blueGold}` : '';
+            document.getElementById('red-team-gold').textContent = m.redGold ? `Gold: ${m.redGold}` : '';
+            const bBans = parseList(m.blueBans);
+            const rBans = parseList(m.redBans);
+            document.getElementById('blue-bans-wrap').classList.toggle('hidden', !bBans.length);
+            document.getElementById('red-bans-wrap').classList.toggle('hidden', !rBans.length);
+            document.getElementById('blue-team-bans').innerHTML = bBans.map(b => `<span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-500/40">${b}</span>`).join('');
+            document.getElementById('red-team-bans').innerHTML = rBans.map(b => `<span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-500/40">${b}</span>`).join('');
+            const renderRows = raw => parseMatchLines(raw).map(r => `
+                <div class="bg-[#12141e] border border-white/10 px-3 py-2 rounded-lg flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this,'champ')" class="w-8 h-8 rounded object-cover">
+                        <div class="truncate"><p class="font-black text-white truncate">${r.ign}</p><p class="text-[10px] text-slate-400 truncate">${r.champ}${r.extra ? ` • ${r.extra}` : ''}</p></div>
                     </div>
-                    <span class="text-xs font-black text-white bg-white/5 px-2.5 py-1 rounded">${r.kda}</span>
+                    <span class="font-black text-white">${r.kda}</span>
                 </div>`).join('');
-            document.getElementById('blue-team-rows').innerHTML = buildRows(m.blueData, true);
-            document.getElementById('red-team-rows').innerHTML = buildRows(m.redData, false);
+            document.getElementById('blue-team-rows').innerHTML = renderRows(m.blueData);
+            document.getElementById('red-team-rows').innerHTML = renderRows(m.redData);
             document.getElementById('match-modal-backdrop').classList.remove('hidden');
         }
         function closeMatchModal() { document.getElementById('match-modal-backdrop').classList.add('hidden'); }
 
-        function renderMostPickAndBan() {
-            const pickMap = new Map(), banMap = new Map(), mapPickMap = new Map(), mapBanMap = new Map();
-            Object.values(allMatches).forEach(m => {
-                if (!m || (currentMetaTypeFilter !== 'ALL' && (m.type || '').toLowerCase() !== currentMetaTypeFilter.toLowerCase())) return;
-                if (currentMetaGameFilter !== 'ALL' && (m.game || '').toLowerCase() !== currentMetaGameFilter.toLowerCase()) return;
-
-                if (m.map) { const k = normalizeLookupKey(m.map); mapPickMap.set(k, { name: m.map, count: (mapPickMap.get(k)?.count || 0) + 1 }); }
-                parseList(m.mapBans).forEach(mb => { const k = normalizeLookupKey(mb); mapBanMap.set(k, { name: mb, count: (mapBanMap.get(k)?.count || 0) + 1 }); });
-
-                [...parseMatchLines(m.blueData), ...parseMatchLines(m.redData)].forEach(r => {
-                    const k = normalizeLookupKey(r.champ); if (!k || k === 'unknown') return;
-                    pickMap.set(k, { name: r.champ, count: (pickMap.get(k)?.count || 0) + 1 });
-                });
-                [...parseList(m.blueBans), ...parseList(m.redBans)].forEach(b => {
-                    const k = normalizeLookupKey(b); if (!k) return;
-                    banMap.set(k, { name: b, count: (banMap.get(k)?.count || 0) + 1 });
-                });
-            });
-
-            const renderCards = (map, elId, isBan) => {
-                const arr = Array.from(map.values()).sort((a,b) => b.count - a.count);
-                document.getElementById(elId).innerHTML = arr.length ? arr.map(item => `
-                    <div class="bg-[#0b0c10]/90 border ${isBan ? 'border-rose-500/20' : 'border-emerald-500/20'} rounded-xl p-2.5 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2"><img src="${getChampionIconUrl(item.name)}" onerror="handleImgError(this,'champ')" class="w-9 h-9 rounded-lg object-cover ${isBan ? 'opacity-75' : ''}"><span class="text-xs font-black text-white uppercase">${item.name}</span></div>
-                        <span class="text-xs font-black ${isBan ? 'text-rose-400' : 'text-emerald-400'}">${item.count}x</span>
-                    </div>`).join('') : `<p class="text-xs text-slate-400 italic py-6 text-center">No data yet.</p>`;
-            };
-            renderCards(pickMap, 'meta-picked-container', false);
-            renderCards(banMap, 'meta-banned-container', true);
-
-            const renderMapCards = (map, elId, color) => {
-                const arr = Array.from(map.values()).sort((a,b) => b.count - a.count);
-                document.getElementById(elId).innerHTML = arr.length ? arr.map(item => `
-                    <div class="relative h-14 rounded-lg overflow-hidden border border-white/10">
-                        <img src="${getMapImageUrl(item.name)}" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-50">
-                        <div class="absolute inset-0 bg-gradient-to-r from-[#0b0c14]/90 to-transparent px-3 flex items-center justify-between">
-                            <span class="text-xs font-black text-white uppercase">${item.name}</span>
-                            <span class="text-xs font-black ${color}">${item.count}x</span>
-                        </div>
-                    </div>`).join('') : `<p class="text-xs text-slate-400 italic col-span-full py-4 text-center">No data yet.</p>`;
-            };
-            renderMapCards(mapPickMap, 'meta-maps-picked', 'text-blue-400');
-            renderMapCards(mapBanMap, 'meta-maps-banned', 'text-orange-400');
-        }
-
-        function filterGame(g) { currentGameFilter = g; renderGroupsAndTeams(); }
-        function filterLeaderboardGame(g) { currentLeaderboardFilter = g; renderPlayersLeaderboard(); }
+        /* MOST PICK & MOST BAN (CHAMPS/AGENTS + VALORANT MAPS) */
         function filterMetaType(t) { currentMetaTypeFilter = t; renderMostPickAndBan(); }
         function filterMetaGame(g) { currentMetaGameFilter = g; renderMostPickAndBan(); }
-        function filterMatchGame(g) { currentMatchFilter = g; renderMatches(); }
-
-        function renderGroupsAndTeams() {
-            const gList = document.getElementById('team-groups-list');
-            const groups = allGroups.length ? allGroups : [{ id: 'default', name: 'Rift Raiders Main', tag: 'RFR' }];
-            if (!selectedGroupId) selectedGroupId = groups[0].id;
-            gList.innerHTML = groups.map(g => `<button onclick="selectedGroupId='${g.id}';renderGroupsAndTeams()" class="w-full text-left p-3 rounded-xl border ${g.id===selectedGroupId?'bg-red-600/20 border-red-500 text-white':'bg-[#0b0c10]/75 border-white/10 text-slate-300'}"><span class="text-xs font-black uppercase">${g.name}</span></button>`).join('');
-            const teams = allTeams.filter(t => currentGameFilter === 'ALL' || (t.game || '').toLowerCase() === currentGameFilter.toLowerCase());
-            document.getElementById('sub-teams-grid').innerHTML = teams.length ? teams.map(t => `<div class="bg-[#0b0c10]/85 border border-white/10 p-4 rounded-xl"><h4 class="text-sm font-black text-white uppercase">${t.name}</h4><p class="text-[11px] text-slate-400">${t.game}</p></div>`).join('') : `<p class="text-xs text-slate-400 italic">No teams yet.</p>`;
+        function renderMostPickAndBan() {
+            const picks = new Map(), bans = new Map(), mapPicks = new Map(), mapBans = new Map();
+            Object.values(allMatches).forEach(m => {
+                if (!m) return;
+                if (currentMetaTypeFilter !== 'ALL' && (m.type || '').toLowerCase() !== currentMetaTypeFilter.toLowerCase()) return;
+                if (currentMetaGameFilter !== 'ALL' && (m.game || '').toLowerCase() !== currentMetaGameFilter.toLowerCase()) return;
+                [m.blueData, m.redData].forEach(raw => parseMatchLines(raw).forEach(r => {
+                    const k = normalizeKey(r.champ);
+                    if (k && k !== 'unknown') picks.set(k, { name: r.champ, count: (picks.get(k)?.count || 0) + 1 });
+                }));
+                [m.blueBans, m.redBans].forEach(raw => parseList(raw).forEach(b => {
+                    const k = normalizeKey(b);
+                    if (!k) return;
+                    if ((m.game || '').toLowerCase() === 'valorant') mapBans.set(k, { name: b, count: (mapBans.get(k)?.count || 0) + 1 });
+                    else bans.set(k, { name: b, count: (bans.get(k)?.count || 0) + 1 });
+                }));
+                if ((m.game || '').toLowerCase() === 'valorant' && (m.map || '').trim()) {
+                    const mk = normalizeKey(m.map);
+                    mapPicks.set(mk, { name: m.map.trim(), count: (mapPicks.get(mk)?.count || 0) + 1 });
+                }
+            });
+            const drawMeta = (boxId, mapObj, isBan) => {
+                const arr = [...mapObj.values()].sort((a, b) => b.count - a.count);
+                document.getElementById(boxId).innerHTML = arr.length ? arr.map((x, i) => `
+                    <div class="flex items-center justify-between bg-[#0b0c10]/90 border border-white/10 rounded-xl px-3 py-2 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-[10px] font-black text-slate-400">#${i + 1}</span>
+                            <img src="${getChampionIconUrl(x.name)}" onerror="handleImgError(this,'champ')" class="w-8 h-8 rounded object-cover ${isBan ? 'opacity-70' : ''}">
+                            <span class="font-black text-white uppercase truncate">${x.name}</span>
+                        </div>
+                        <span class="font-black ${isBan ? 'text-rose-400' : 'text-emerald-400'}">${x.count}x</span>
+                    </div>`).join('') : `<p class="text-xs text-slate-400 italic text-center py-6">No data yet.</p>`;
+            };
+            const drawMaps = (boxId, mapObj, isBan) => {
+                const arr = [...mapObj.values()].sort((a, b) => b.count - a.count);
+                document.getElementById(boxId).innerHTML = arr.length ? arr.map((x, i) => `
+                    <div class="flex items-center justify-between bg-[#0b0c10]/90 border border-white/10 rounded-xl px-3 py-2 text-xs">
+                        <span class="font-black text-white uppercase truncate">#${i + 1} ${x.name}</span>
+                        <span class="font-black ${isBan ? 'text-amber-300' : 'text-cyan-300'}">${x.count}x</span>
+                    </div>`).join('') : `<p class="text-xs text-slate-400 italic text-center py-4">No Valorant map data yet.</p>`;
+            };
+            drawMeta('meta-picked-container', picks, false);
+            drawMeta('meta-banned-container', bans, true);
+            drawMaps('meta-map-picked-container', mapPicks, false);
+            drawMaps('meta-map-banned-container', mapBans, true);
         }
 
-        function renderPlayersLeaderboard() {
-            const tbody = document.getElementById('players-leaderboard-body');
-            if (!allPlayers.length) { tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400 italic">No players yet.</td></tr>`; return; }
-            tbody.innerHTML = allPlayers.slice(0, 10).map((p, i) => `
-                <tr class="hover:bg-white/5">
-                    <td class="py-3 px-4 font-black text-slate-400">#${i+1}</td>
-                    <td class="py-3 px-4 font-black text-white">${p.ign} <span class="text-[10px] text-red-400">[${p.tag || ''}]</span></td>
-                    <td class="py-3 px-4 text-slate-300">${p.role || 'Player'}</td>
-                    <td class="py-3 px-4 text-center">-</td>
-                    <td class="py-3 px-4 text-center text-emerald-300">-</td>
-                    <td class="py-3 px-4 text-center text-amber-300">${p.mvp || 0}</td>
-                    <td class="py-3 px-4 text-right text-emerald-400">-</td>
-                </tr>`).join('');
-        }
-
-        function renderNewsCarousel() {
-            const sec = document.getElementById('news-section');
-            if (!allNews.length) { sec.classList.add('hidden'); return; }
-            sec.classList.remove('hidden');
-            const n = allNews[currentNewsIndex % allNews.length];
-            document.getElementById('news-carousel-container').innerHTML = `<div class="p-5"><h3 class="font-black text-white text-base uppercase">${n.title || ''}</h3><p class="text-xs text-slate-300 mt-1">${n.desc || ''}</p></div>`;
-        }
-        function nextNewsSlide() { currentNewsIndex++; renderNewsCarousel(); }
-        function prevNewsSlide() { currentNewsIndex = Math.max(0, currentNewsIndex - 1); renderNewsCarousel(); }
-        function closeNewsModal() { document.getElementById('news-modal-backdrop').classList.add('hidden'); }
-        function renderCreators() {
-            document.getElementById('creators-grid').innerHTML = allCreators.length ? allCreators.map(c => `<div class="glass-card p-4 rounded-xl text-center"><h4 class="font-black text-white text-xs uppercase">${c.name}</h4><p class="text-[10px] text-slate-400">${c.game || ''}</p></div>`).join('') : `<p class="text-xs text-slate-400 italic col-span-full">No creators yet.</p>`;
-        }
-        function renderPartners() {
-            document.getElementById('partners-grid').innerHTML = allPartners.length ? allPartners.map(p => `<a href="${p.link || '#'}" target="_blank" class="glass-card px-4 py-2 rounded-xl text-xs font-bold text-slate-200">${p.name}</a>`).join('') : `<p class="text-xs text-slate-400 italic">Open for partnerships.</p>`;
-        }
-
-        // ====== ADMIN CRUD ======
-        function saveTeamGroup() {
-            const name = document.getElementById('g-name').value.trim(); if (!name) return;
-            db.ref('teamGroups').push({ name, tag: document.getElementById('g-tag').value.trim().toUpperCase(), achievements: document.getElementById('g-ach').value.trim(), logo: document.getElementById('g-logo').value.trim() });
-            document.getElementById('g-name').value = '';
-        }
-        function saveSubTeam() {
-            const name = document.getElementById('st-name').value.trim(); if (!name) return;
-            db.ref('metaTeams').push({ groupId: document.getElementById('st-group').value, name, tag: document.getElementById('st-tag').value.trim().toUpperCase(), game: document.getElementById('st-game').value });
-            document.getElementById('st-name').value = '';
-        }
-        function addPlayer() {
-            const ign = document.getElementById('p-ign').value.trim(); if (!ign) return;
-            db.ref('roster').push({ game: document.getElementById('p-game').value, team: document.getElementById('p-team').value.trim(), ign, tag: document.getElementById('p-tag').value.trim().toUpperCase(), role: document.getElementById('p-role').value.trim(), mvp: parseInt(document.getElementById('p-mvp').value, 10) || 0 });
-            document.getElementById('p-ign').value = '';
-        }
-        function addOrUpdateNews() {
-            const title = document.getElementById('n-title').value.trim(), desc = document.getElementById('n-desc').value.trim();
-            if (!title) return;
-            db.ref('news').push({ title, desc, link: document.getElementById('n-link').value.trim() });
-            document.getElementById('n-title').value = ''; document.getElementById('n-desc').value = '';
-        }
-        function addOrUpdateCreator() {
-            const name = document.getElementById('c-name').value.trim(); if (!name) return;
-            db.ref('creators').push({ name, game: document.getElementById('c-game').value.trim(), fb: document.getElementById('c-fb').value.trim(), yt: document.getElementById('c-yt').value.trim() });
-            document.getElementById('c-name').value = '';
-        }
-        function addOrUpdatePartner() {
-            const name = document.getElementById('part-name').value.trim(); if (!name) return;
-            db.ref('partners').push({ name, link: document.getElementById('part-link').value.trim() });
-            document.getElementById('part-name').value = '';
-        }
-        function deleteItem(path, id) { if (confirm('Delete item?')) db.ref(`${path}/${id}`).remove(); }
-        function renderAdminDropdowns() {
-            const gSel = document.getElementById('st-group');
-            if (gSel) gSel.innerHTML = (allGroups.length ? allGroups : [{ id: 'default', name: 'Rift Raiders Main' }]).map(g => `<option value="${g.id}">${g.name}</option>`).join('');
-            const tSel = document.getElementById('p-team-select');
-            if (tSel) tSel.innerHTML = `<option value="">-- Select Team --</option>` + allTeams.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
-        }
-        function onAdminPlayerTeamSelect() {
-            const t = allTeams.find(x => x.id === document.getElementById('p-team-select').value);
-            if (t) { document.getElementById('p-team').value = t.name; document.getElementById('p-tag').value = t.tag || ''; }
-        }
-        function renderAdminSubTeams() {}
-        function resetForm() {}
-        function resetPlayerForm() {}
-        function renderAllAdminLists() {
-            const mBox = document.getElementById('admin-matches-list');
-            if (mBox) mBox.innerHTML = Object.keys(allMatches).reverse().map(k => {
-                const m = allMatches[k];
-                return `<div class="bg-[#0b0c10] border border-white/10 px-2.5 py-1.5 rounded flex justify-between text-[11px]"><span>[${m.game}] ${m.team} vs ${m.opponent} (${m.score})</span><button onclick="deleteItem('matches','${k}')" class="text-red-400 font-bold">Del</button></div>`;
-            }).join('');
-        }
+        sbRenderRows();
     </script>
 </body>
 </html>
