@@ -22,13 +22,9 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-
-
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
-
 
     <style>
 
@@ -39,8 +35,6 @@
         ::-webkit-scrollbar-thumb { background: #262938; border-radius: 10px; }
 
         ::-webkit-scrollbar-thumb:hover { background: #ef4444; }
-
-
 
         body {
 
@@ -62,8 +56,6 @@
 
         }
 
-
-
         .gaming-font {
 
             font-family: 'Orbitron', sans-serif;
@@ -71,8 +63,6 @@
             letter-spacing: 1.5px;
 
         }
-
-
 
         .glass-card {
 
@@ -84,8 +74,6 @@
 
         }
 
-
-
         .ban-slash-box {
 
             position: relative;
@@ -93,8 +81,6 @@
             overflow: hidden;
 
         }
-
-
 
         .ban-slash-box::after {
 
@@ -119,8 +105,6 @@
             pointer-events: none;
 
         }
-
-
 
         .hero-video-wrap {
 
@@ -166,8 +150,6 @@
 
         }
 
-
-
         .meta-marquee-window {
 
             position: relative;
@@ -181,8 +163,6 @@
             -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
 
         }
-
-
 
         .meta-marquee-track {
 
@@ -198,15 +178,11 @@
 
         }
 
-
-
         .meta-marquee-window:hover .meta-marquee-track {
 
             animation-play-state: paused;
 
         }
-
-
 
         .meta-marquee-static {
 
@@ -217,8 +193,6 @@
             gap: 0.65rem;
 
         }
-
-
 
         @keyframes metaScrollLoop {
 
@@ -233,8 +207,6 @@
 </head>
 
 <body class="antialiased pb-20">
-
-
 
     <!-- STICKY NAVBAR -->
 
@@ -260,8 +232,6 @@
 
             </a>
 
-
-
             <nav class="hidden md:flex items-center space-x-4 text-xs font-bold uppercase tracking-wider text-slate-300">
 
                 <a href="#news-section" class="hover:text-red-500 transition">News</a>
@@ -281,8 +251,6 @@
                 <a href="#contact-section" class="hover:text-red-500 transition">Contact</a>
 
             </nav>
-
-
 
             <div class="flex items-center space-x-2 shrink-0">
 
@@ -308,11 +276,7 @@
 
     </header>
 
-
-
     <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
-
-
 
         <!-- HERO BANNER & QUICK JUMP -->
 
@@ -341,8 +305,6 @@
                     Explore our team groups, registered sub-rosters, tournament players leaderboard, most picked & banned meta stats, match scoreboards, creators, and announcements.
 
                 </p>
-
-
 
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
 
@@ -394,8 +356,6 @@
 
         </section>
 
-
-
         <!-- NEWS & ANNOUNCEMENTS -->
 
         <section id="news-section" class="space-y-3 hidden">
@@ -424,8 +384,6 @@
 
         </section>
 
-
-
         <!-- ABOUT US & MILESTONES -->
 
         <section id="about-us-section" class="space-y-5 scroll-mt-20">
@@ -447,8 +405,6 @@
                 </p>
 
             </div>
-
-
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 
@@ -472,8 +428,6 @@
 
                 </div>
 
-
-
                 <div class="glass-card rounded-xl overflow-hidden group hover:border-red-500/40 transition shadow-xl flex flex-col">
 
                     <div class="h-36 bg-slate-900 overflow-hidden relative">
@@ -493,8 +447,6 @@
                     </div>
 
                 </div>
-
-
 
                 <div class="glass-card rounded-xl overflow-hidden group hover:border-red-500/40 transition shadow-xl flex flex-col">
 
@@ -520,8 +472,6 @@
 
         </section>
 
-
-
         <!-- TEAMS & ROSTER DIRECTORY -->
 
         <section id="teams-section" class="space-y-4 scroll-mt-20">
@@ -535,8 +485,6 @@
                     <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Teams & Roster</h2>
 
                 </div>
-
-
 
                 <div class="flex gap-1.5 overflow-x-auto pb-1 text-[11px] font-bold">
 
@@ -552,8 +500,6 @@
 
             </div>
 
-
-
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 <div class="glass-card p-4 rounded-2xl space-y-2.5">
@@ -567,8 +513,6 @@
                     </div>
 
                 </div>
-
-
 
                 <div class="lg:col-span-2 glass-card p-5 rounded-2xl space-y-4">
 
@@ -594,8 +538,6 @@
 
                     </div>
 
-
-
                     <div id="sub-teams-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                         <p class="text-xs text-slate-400 italic">Loading teams...</p>
@@ -607,8 +549,6 @@
             </div>
 
         </section>
-
-
 
         <!-- PLAYERS LEADERBOARD -->
 
@@ -630,8 +570,6 @@
 
                 </div>
 
-
-
                 <div class="flex gap-1.5 overflow-x-auto pb-1 text-[11px] font-bold">
 
                     <button onclick="filterLeaderboardGame('ALL')" id="ltab-ALL" type="button" class="lb-tab bg-amber-500 text-slate-950 px-3 py-1.5 rounded-lg whitespace-nowrap transition font-black">ALL</button>
@@ -645,8 +583,6 @@
                 </div>
 
             </div>
-
-
 
             <div class="glass-card rounded-2xl overflow-hidden shadow-xl">
 
@@ -690,8 +626,6 @@
 
                 </div>
 
-
-
                 <div id="leaderboard-pagination-bar" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#0b0c10]/70 border-t border-white/10 text-xs">
 
                     <span id="leaderboard-page-info" class="text-[11px] font-bold text-slate-400">Showing 1-10 of 10</span>
@@ -703,8 +637,6 @@
             </div>
 
         </section>
-
-
 
         <!-- MOST PICK & MOST BAN -->
 
@@ -722,11 +654,9 @@
 
                     </div>
 
-                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Showmatch, Scrim & Tournament matches for teams in your Teams List (includes Wild Rift, LoL PC & Valorant).</p>
+                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Showmatch, Scrim & Tournament matches (includes Wild Rift, LoL PC & Valorant).</p>
 
                 </div>
-
-
 
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
 
@@ -741,8 +671,6 @@
                         <button onclick="filterMetaType('Tournament')" id="metatype-Tournament" type="button" class="meta-type-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">TOURNAMENT</button>
 
                     </div>
-
-
 
                     <div class="flex gap-1 bg-[#0b0c10]/80 p-1 rounded-lg border border-white/10">
 
@@ -759,8 +687,6 @@
                 </div>
 
             </div>
-
-
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
@@ -787,8 +713,6 @@
                     </div>
 
                 </div>
-
-
 
                 <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-rose-500/20">
 
@@ -818,8 +742,6 @@
 
         </section>
 
-
-
         <!-- MATCH HISTORY -->
 
         <section id="matches-section" class="space-y-4 scroll-mt-20">
@@ -833,8 +755,6 @@
                     <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History - Score, Team KDA & Map</h2>
 
                 </div>
-
-
 
                 <div class="flex gap-1.5 overflow-x-auto pb-1 text-[11px] font-bold">
 
@@ -850,8 +770,6 @@
 
             </div>
 
-
-
             <div id="match-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
 
                 <p class="text-xs text-slate-400 italic col-span-full">Loading matches...</p>
@@ -859,8 +777,6 @@
             </div>
 
         </section>
-
-
 
         <!-- CREATORS & PARTNERS -->
 
@@ -882,8 +798,6 @@
 
         </section>
 
-
-
         <section class="space-y-4">
 
             <div class="flex items-center space-x-2">
@@ -901,8 +815,6 @@
             </div>
 
         </section>
-
-
 
         <!-- CONTACT -->
 
@@ -936,8 +848,6 @@
 
                 </a>
 
-
-
                 <a href="https://discord.gg/x3M8dZ7fmR" target="_blank" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition group shadow-lg">
 
                     <div class="w-10 h-10 rounded-lg bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400 text-lg group-hover:scale-110 transition">
@@ -955,8 +865,6 @@
                     </div>
 
                 </a>
-
-
 
                 <a href="mailto:riftraiders.wr@gmail.com" class="glass-card hover:border-red-500/35 p-4 rounded-xl flex items-center space-x-3 transition group shadow-lg">
 
@@ -980,8 +888,6 @@
 
         </section>
 
-
-
         <!-- ADMIN DASHBOARD (Password: rr2024) -->
 
         <section id="admin-dashboard-section" class="hidden space-y-6 pt-8 border-t border-red-500/40">
@@ -999,8 +905,6 @@
                 <button onclick="lockAdmin()" type="button" class="bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-500/40 px-3 py-1.5 rounded-lg text-xs font-bold">Lock Admin</button>
 
             </div>
-
-
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
@@ -1042,8 +946,6 @@
 
                     <button onclick="saveSiteSettings()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2 rounded text-xs font-bold uppercase transition">Save Site Settings</button>
 
-
-
                     <div class="pt-3 border-t border-white/10 space-y-3">
 
                         <div class="flex justify-between items-center">
@@ -1072,8 +974,6 @@
 
                 </div>
 
-
-
                 <!-- 1A & 1B. TEAM GROUPS & REGISTERED TEAMS -->
 
                 <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl">
@@ -1100,8 +1000,6 @@
 
                         <input type="text" id="g-ach" placeholder="Group Achievements / Notes (optional)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
 
-
-
                         <div class="flex items-center gap-2 bg-[#0b0c10] border border-white/10 p-2 rounded-lg">
 
                             <div id="g-logo-preview-box" class="w-10 h-10 rounded-lg bg-[#161822] border border-white/15 flex items-center justify-center text-[10px] font-black text-slate-400 overflow-hidden shrink-0">RR</div>
@@ -1126,11 +1024,7 @@
 
                         </div>
 
-
-
                         <button id="save-group-btn" onclick="saveTeamGroup()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2 rounded text-xs font-bold uppercase transition">Save Team Group</button>
-
-
 
                         <div>
 
@@ -1141,8 +1035,6 @@
                         </div>
 
                     </div>
-
-
 
                     <div class="pt-3 border-t border-white/10 space-y-2.5">
 
@@ -1174,8 +1066,6 @@
 
                         </div>
 
-
-
                         <div class="grid grid-cols-3 gap-2">
 
                             <input type="text" id="st-name" placeholder="Team Name (e.g. Rift Raiders Ascent)" class="col-span-2 w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
@@ -1183,8 +1073,6 @@
                             <input type="text" id="st-tag" placeholder="Team Tag (e.g. RRS)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white uppercase">
 
                         </div>
-
-
 
                         <div class="grid grid-cols-2 gap-2">
 
@@ -1201,8 +1089,6 @@
                             <input type="text" id="st-ach" placeholder="Team Achievements (optional)" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs text-white">
 
                         </div>
-
-
 
                         <div class="flex items-center gap-2 bg-[#0b0c10] border border-white/10 p-2 rounded-lg">
 
@@ -1228,8 +1114,6 @@
 
                         </div>
 
-
-
                         <button id="save-subteam-btn" onclick="saveSubTeam()" type="button" class="bg-slate-700 hover:bg-slate-600 w-full py-2 rounded text-xs font-bold uppercase transition">Save Registered Team</button>
 
                         <div>
@@ -1244,8 +1128,6 @@
 
                 </div>
 
-
-
                 <!-- 2. PLAYERS INSIDE REGISTERED TEAMS -->
 
                 <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl">
@@ -1258,11 +1140,7 @@
 
                     </div>
 
-
-
                     <input type="hidden" id="editing-player-id" value="">
-
-
 
                     <div class="grid grid-cols-2 gap-2">
 
@@ -1292,8 +1170,6 @@
 
                     </div>
 
-
-
                     <div class="grid grid-cols-3 gap-2">
 
                         <div>
@@ -1322,8 +1198,6 @@
 
                     </div>
 
-
-
                     <div class="grid grid-cols-2 gap-2">
 
                         <div>
@@ -1346,8 +1220,6 @@
 
                     </div>
 
-
-
                     <div>
 
                         <label class="text-[10px] font-bold text-slate-400 uppercase">Player Achievements (comma or new line):</label>
@@ -1355,8 +1227,6 @@
                         <input type="text" id="p-ach" placeholder="e.g. Finals MVP, Regional Top 4" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
 
                     </div>
-
-
 
                     <div class="flex items-center justify-between gap-2 bg-[#0b0c10] border border-white/10 p-2.5 rounded-lg">
 
@@ -1376,11 +1246,7 @@
 
                     </div>
 
-
-
                     <button id="save-player-btn" onclick="addPlayer()" type="button" class="bg-red-600 hover:bg-red-700 w-full py-2.5 rounded text-xs font-bold uppercase transition">Save Player</button>
-
-
 
                     <div class="pt-3 border-t border-white/10">
 
@@ -1391,8 +1257,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- 4 & 5. CREATORS & PARTNERS -->
 
@@ -1434,8 +1298,6 @@
 
                     </div>
 
-
-
                     <div class="glass-card p-5 rounded-xl space-y-3 shadow-xl">
 
                         <div class="flex justify-between items-center">
@@ -1464,8 +1326,6 @@
 
             </div>
 
-
-
             <!-- 3. FULL-WIDTH DRAFT / SCOREBOARD MATCH BUILDER (BLUE VS RED) -->
 
             <div class="glass-card p-5 rounded-2xl space-y-4 shadow-2xl border border-blue-500/30">
@@ -1484,11 +1344,7 @@
 
                 </div>
 
-
-
                 <input type="hidden" id="editing-match-id" value="">
-
-
 
                 <!-- Top Bar -->
 
@@ -1588,8 +1444,6 @@
 
                 </div>
 
-
-
                 <!-- Optional Map Preview Strip -->
 
                 <div id="m-map-preview-wrap" class="hidden relative h-20 rounded-xl overflow-hidden border border-white/15">
@@ -1603,8 +1457,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- BLUE SIDE vs RED SIDE BOARD -->
 
@@ -1644,8 +1496,6 @@
 
                         </div>
 
-
-
                         <!-- Bans 1-5 (Champs or Valorant Maps) -->
 
                         <div class="space-y-1.5">
@@ -1654,15 +1504,13 @@
 
                                 <span id="m-blue-bans-label" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Bans</span>
 
-                                <input type="text" id="m-blue-bans" placeholder="Quick comma bans (optional)" class="bg-[#161822] border border-rose-500/25 rounded px-2 py-0.5 text-[10px] text-rose-200 w-48">
+                                <input type="text" id="m-blue-bans" oninput="setBanSlotsFromString('blue', this.value, false)" placeholder="Quick comma bans (optional)" class="bg-[#161822] border border-rose-500/25 rounded px-2 py-0.5 text-[10px] text-rose-200 w-48">
 
                             </div>
 
                             <div class="grid grid-cols-5 gap-1.5" id="m-blue-ban-slots"></div>
 
                         </div>
-
-
 
                         <!-- Players Table -->
 
@@ -1692,8 +1540,6 @@
 
                         </div>
 
-
-
                         <div class="grid grid-cols-2 gap-2 pt-1">
 
                             <input type="text" id="m-blue-kda" placeholder="Blue Team KDA (auto if blank)" class="bg-[#161822] border border-blue-500/25 px-2.5 py-1.5 rounded text-[11px] text-blue-200">
@@ -1703,8 +1549,6 @@
                         </div>
 
                     </div>
-
-
 
                     <!-- RED SIDE -->
 
@@ -1740,8 +1584,6 @@
 
                         </div>
 
-
-
                         <!-- Bans 1-5 (Champs or Valorant Maps) -->
 
                         <div class="space-y-1.5">
@@ -1750,15 +1592,13 @@
 
                                 <span id="m-red-bans-label" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Bans</span>
 
-                                <input type="text" id="m-red-bans" placeholder="Quick comma bans (optional)" class="bg-[#161822] border border-rose-500/25 rounded px-2 py-0.5 text-[10px] text-rose-200 w-48">
+                                <input type="text" id="m-red-bans" oninput="setBanSlotsFromString('red', this.value, false)" placeholder="Quick comma bans (optional)" class="bg-[#161822] border border-rose-500/25 rounded px-2 py-0.5 text-[10px] text-rose-200 w-48">
 
                             </div>
 
                             <div class="grid grid-cols-5 gap-1.5" id="m-red-ban-slots"></div>
 
                         </div>
-
-
 
                         <!-- Players Table -->
 
@@ -1788,8 +1628,6 @@
 
                         </div>
 
-
-
                         <div class="grid grid-cols-2 gap-2 pt-1">
 
                             <input type="text" id="m-red-kda" placeholder="Red Team KDA (auto if blank)" class="bg-[#161822] border border-red-500/25 px-2.5 py-1.5 rounded text-[11px] text-red-200">
@@ -1801,8 +1639,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- Action Buttons -->
 
@@ -1831,8 +1667,6 @@
                     </div>
 
                 </div>
-
-
 
                 <div id="raw-match-boxes" class="hidden grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-white/10">
 
@@ -1866,8 +1700,6 @@
 
                 </div>
 
-
-
                 <div class="pt-3 border-t border-white/10">
 
                     <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">Existing Matches:</p>
@@ -1882,13 +1714,9 @@
 
     </main>
 
-
-
     <!-- SHARED HIDDEN CROP INPUT -->
 
     <input type="file" id="shared-crop-file-input" accept="image/*" class="hidden" onchange="handleCropFileSelected(this)">
-
-
 
     <!-- ADMIN PASSWORD POP-UP MODAL -->
 
@@ -1926,8 +1754,6 @@
 
     </div>
 
-
-
     <!-- CROPPER MODAL -->
 
     <div id="crop-modal" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 hidden">
@@ -1938,15 +1764,11 @@
 
             <p class="text-[10px] text-slate-400">Drag image (touch or mouse) and adjust zoom for framing.</p>
 
-
-
             <div class="relative w-48 h-48 mx-auto rounded-xl overflow-hidden border-2 border-red-500 bg-black cursor-grab active:cursor-grabbing select-none touch-none" id="crop-viewport">
 
                 <img id="crop-img" src="" alt="Crop Preview" class="absolute top-0 left-0 max-none select-none pointer-events-none" style="transform-origin: top left; transform: translate3d(0px, 0px, 0) scale(1);">
 
             </div>
-
-
 
             <div class="space-y-2">
 
@@ -1962,8 +1784,6 @@
 
             </div>
 
-
-
             <div class="flex space-x-2 pt-2">
 
                 <button onclick="cancelCrop()" type="button" class="w-1/2 bg-slate-800 hover:bg-slate-700 py-2 rounded text-xs font-bold uppercase transition text-slate-300">Cancel</button>
@@ -1975,8 +1795,6 @@
         </div>
 
     </div>
-
-
 
     <!-- NEWS DETAILS MODAL -->
 
@@ -1991,8 +1809,6 @@
         </div>
 
     </div>
-
-
 
     <!-- POP-OUT TEAM ROSTER MODAL -->
 
@@ -2044,8 +1860,6 @@
 
     </div>
 
-
-
     <!-- POP-OUT PLAYER STATS MODAL -->
 
     <div id="player-modal-backdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
@@ -2053,8 +1867,6 @@
         <div class="glass-card border border-red-500/30 rounded-2xl p-5 w-full max-w-lg max-h-[90vh] overflow-y-auto relative space-y-4 shadow-2xl">
 
             <button onclick="closePlayerStats()" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white bg-white/5 w-7 h-7 rounded-full flex items-center justify-center">&times;</button>
-
-
 
             <div class="flex items-center space-x-3.5">
 
@@ -2072,8 +1884,6 @@
 
             </div>
 
-
-
             <div class="flex gap-2 border-b border-white/10 pb-2 text-xs font-extrabold uppercase">
 
                 <button type="button" id="ptab-overview" onclick="switchPlayerTab('overview')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white">Overview</button>
@@ -2081,8 +1891,6 @@
                 <button type="button" id="ptab-champs" onclick="switchPlayerTab('champs')" class="px-3 py-1.5 rounded-lg bg-[#0b0c10] text-slate-300 border border-white/10">Champions / Agents</button>
 
             </div>
-
-
 
             <div id="pview-overview" class="space-y-3">
 
@@ -2114,8 +1922,6 @@
 
                 </div>
 
-
-
                 <div class="grid grid-cols-3 gap-2 text-center bg-[#0b0c10] p-3 rounded-xl border border-white/10">
 
                     <div>
@@ -2144,8 +1950,6 @@
 
                 </div>
 
-
-
                 <div class="space-y-2">
 
                     <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">Achievements</p>
@@ -2155,8 +1959,6 @@
                 </div>
 
             </div>
-
-
 
             <div id="pview-champs" class="hidden space-y-3">
 
@@ -2182,8 +1984,6 @@
 
     </div>
 
-
-
     <!-- MATCH SCOREBOARD MODAL -->
 
     <div id="match-modal-backdrop" class="fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 hidden">
@@ -2191,8 +1991,6 @@
         <div class="glass-card border border-blue-500/30 rounded-2xl p-4 sm:p-6 w-full max-w-4xl shadow-2xl relative space-y-4 max-h-[95vh] overflow-y-auto">
 
             <button onclick="closeMatchModal()" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white w-7 h-7 flex items-center justify-center bg-white/10 rounded-full z-10">&times;</button>
-
-
 
             <div id="match-modal-map-banner" class="hidden relative h-28 sm:h-32 rounded-xl overflow-hidden border border-white/15">
 
@@ -2211,8 +2009,6 @@
                 </div>
 
             </div>
-
-
 
             <div class="flex flex-wrap items-center justify-between border-b border-white/10 pb-3 gap-2">
 
@@ -2233,8 +2029,6 @@
                 </div>
 
             </div>
-
-
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
@@ -2265,8 +2059,6 @@
                     <div id="blue-team-rows" class="space-y-2"></div>
 
                 </div>
-
-
 
                 <div class="bg-[#0b0c10]/85 border border-red-500/30 rounded-xl p-3 space-y-2.5">
 
@@ -2302,8 +2094,6 @@
 
     </div>
 
-
-
     <script>
 
         const firebaseConfig = {
@@ -2324,8 +2114,6 @@
 
         };
 
-
-
         if (!firebase.apps.length) {
 
             firebase.initializeApp(firebaseConfig);
@@ -2334,13 +2122,11 @@
 
         const db = firebase.database();
 
-
-
         const defaultLogoUrl = "https://i.postimg.cc/7YSfxF9S/Messenger-creation-8F923E1D-5794-4B7D-8629-CB39B37F9FEB.jpg";
 
         const ddragonVer = "14.24.1";
 
-
+        const SPIKE_MEDIA_BASE = "https://spikemedia.dartsgame.fr/";
 
         const ROLE_ICONS = {
 
@@ -2356,15 +2142,11 @@
 
         };
 
-
-
         const LANE_ORDER = ['Baron', 'Jungle', 'Mid', 'ADC', 'Support'];
 
         const VALORANT_ROLES = ['Duelist', 'Initiator', 'Controller', 'Sentinel', 'Flex'];
 
         const MOBA_ROLES = ['Baron', 'Jungle', 'Mid', 'ADC', 'Support', 'Flex', 'Coach', 'Owner'];
-
-
 
         const CUSTOM_CHAMP_ICONS = {
 
@@ -2378,29 +2160,25 @@
 
             khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/usOdGxItDF-73dfwK0IsjSajuwU0XCMurjMevFmRb.jpg",
 
+            /* Valorant Agents - Duelists (with SpikeMedia backup) */
 
+            jett: `${SPIKE_MEDIA_BASE}agents/jett.png`,
 
-            /* Valorant Agents - Duelists */
+            reyna: `${SPIKE_MEDIA_BASE}agents/reyna.png`,
 
-            jett: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/62LpaA7eEF-9i34aE8bhXFS57nNgdtOpyhjo31na4.webp",
+            raze: `${SPIKE_MEDIA_BASE}agents/raze.png`,
 
-            reyna: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/mx6Lj2lu6a-jUG8YvbRUKZmEnuq8EoyY4EXsvDdCQ.png",
+            phoenix: `${SPIKE_MEDIA_BASE}agents/phoenix.png`,
 
-            raze: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6BYlVOYD6v-CacE53A9ciM6B8t1hBJS2h7GJf74SP.png",
+            yoru: `${SPIKE_MEDIA_BASE}agents/yoru.png`,
 
-            phoenix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/QJy78yOVCx-1eNkomvCWWmPyHPBLbPuziQa8xpr2g.png",
+            neon: `${SPIKE_MEDIA_BASE}agents/neon.png`,
 
-            yoru: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CiUIOl4a2Z-W05y6UM1zZ60JsWRiJ31yqXILPHFpy.png",
+            iso: `${SPIKE_MEDIA_BASE}agents/iso.png`,
 
-            neon: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/YL8Qmt8qfR-7Q5GAsld3rYZto3ii8PDY1XDZYoIGu.png",
+            waylay: `${SPIKE_MEDIA_BASE}agents/waylay.png`,
 
-            iso: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/02YEaKsUop-afWftpOsLpz7yleon9nqH2YKHTWD41.png",
-
-            waylay: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/BX75zSL76Q-I7zqFChCiw9VcyIWD8BdKHcNmqyK7C.png",
-
-            hush: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/TVGzaKxpuv-ss2b0ci8pDYFPbt7EWEvyxsPsaCcpU.png",
-
-
+            hush: `${SPIKE_MEDIA_BASE}agents/hush.png`,
 
             /* Valorant Agents - Initiators */
 
@@ -2418,8 +2196,6 @@
 
             tejo: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6d6jnKq6zh-dvsqGUydNv69W0HEHFsKQNjvPLUeEn.png",
 
-
-
             /* Valorant Agents - Controllers */
 
             viper: "https://cdn.photo2url.com/uploads/2026/12/bbd02947-cbf6-4f20-9604-4a6b313af890.png",
@@ -2435,8 +2211,6 @@
             brimstone: "https://cdn.photo2url.com/uploads/2026/12/abee9deb-462b-42c3-a72b-65d31aa2a61f.png",
 
             astra: "https://cdn.photo2url.com/uploads/2026/12/ee1ca459-724b-4e30-bdb8-c1c8a6cb3c8d.png",
-
-
 
             /* Valorant Agents - Sentinels */
 
@@ -2456,7 +2230,27 @@
 
         };
 
+        const DUELIST_BACKUP_ICONS = {
 
+            jett: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/62LpaA7eEF-9i34aE8bhXFS57nNgdtOpyhjo31na4.webp",
+
+            reyna: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/mx6Lj2lu6a-jUG8YvbRUKZmEnuq8EoyY4EXsvDdCQ.png",
+
+            raze: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6BYlVOYD6v-CacE53A9ciM6B8t1hBJS2h7GJf74SP.png",
+
+            phoenix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/QJy78yOVCx-1eNkomvCWWmPyHPBLbPuziQa8xpr2g.png",
+
+            yoru: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CiUIOl4a2Z-W05y6UM1zZ60JsWRiJ31yqXILPHFpy.png",
+
+            neon: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/YL8Qmt8qfR-7Q5GAsld3rYZto3ii8PDY1XDZYoIGu.png",
+
+            iso: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/02YEaKsUop-afWftpOsLpz7yleon9nqH2YKHTWD41.png",
+
+            waylay: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/BX75zSL76Q-I7zqFChCiw9VcyIWD8BdKHcNmqyK7C.png",
+
+            hush: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/TVGzaKxpuv-ss2b0ci8pDYFPbt7EWEvyxsPsaCcpU.png"
+
+        };
 
         const VALORANT_MAP_SPLASH = {
 
@@ -2486,8 +2280,6 @@
 
         };
 
-
-
         fetch("https://valorant-api.com/v1/maps")
 
             .then(res => res.json())
@@ -2514,15 +2306,11 @@
 
             .catch(() => {});
 
-
-
         function normalizeLookupKey(str) {
 
             return String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
 
         }
-
-
 
         function getMapImageUrl(mapName) {
 
@@ -2534,8 +2322,6 @@
 
         }
 
-
-
         const FALLBACK_IMAGES = {
 
             player: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#161822"/><circle cx="150" cy="115" r="48" fill="#26293a"/><path d="M70 265c0-44 36-80 80-80s80 36 80 80" fill="#26293a"/><text x="150" y="285" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#ef4444" text-anchor="middle">RIFT RAIDERS</text></svg>`),
@@ -2546,7 +2332,25 @@
 
         };
 
+        function handleChampImgError(imgEl, champName) {
 
+            if (!imgEl) return;
+
+            const key = normalizeLookupKey(champName || imgEl.dataset.champName || '');
+
+            if (key && DUELIST_BACKUP_ICONS[key] && imgEl.dataset.duelistBackupTried !== "true") {
+
+                imgEl.dataset.duelistBackupTried = "true";
+
+                imgEl.src = DUELIST_BACKUP_ICONS[key];
+
+                return;
+
+            }
+
+            handleImgError(imgEl, 'champ');
+
+        }
 
         function handleImgError(imgEl, type) {
 
@@ -2557,8 +2361,6 @@
             imgEl.src = FALLBACK_IMAGES[type] || FALLBACK_IMAGES.logo;
 
         }
-
-
 
         function getRoleIconUrl(roleName) {
 
@@ -2580,8 +2382,6 @@
 
         }
 
-
-
         function renderRoleSideIcon(roleName, sizeClass = 'w-6 h-6') {
 
             const url = getRoleIconUrl(roleName);
@@ -2591,8 +2391,6 @@
             return `<img src="${url}" alt="${roleName || 'Role'}" title="${roleName || 'Role'}" onerror="this.style.display='none'" class="${sizeClass} object-contain opacity-90 shrink-0 select-none">`;
 
         }
-
-
 
         function setAdminStatus(msg, isError = false) {
 
@@ -2605,8 +2403,6 @@
             el.className = isError ? 'text-[11px] text-red-400 mt-0.5' : 'text-[11px] text-emerald-400 mt-0.5';
 
         }
-
-
 
         function normalizeTeamKey(str) { return normalizeLookupKey(str); }
 
@@ -2718,10 +2514,6 @@
 
         }
 
-
-
-        // Fixed lookup: exact match in CUSTOM_CHAMP_ICONS first (so neon, yoru, reyna, sage never collide with DDragon)
-
         const CHAMP_ALIAS_MAP = {
 
             'kaisa': 'KaiSa', 'khazix': 'KhaZix', 'chogath': 'ChoGath',
@@ -2746,8 +2538,6 @@
 
         };
 
-
-
         function getChampionIconUrl(champName) {
 
             if (!champName) return FALLBACK_IMAGES.champ;
@@ -2767,8 +2557,6 @@
             return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/champion/${key}.png`;
 
         }
-
-
 
         /* STATE */
 
@@ -2806,8 +2594,6 @@
 
         let currentMatchFilter = 'ALL';
 
-
-
         /* CROPPER */
 
         let cropState = {
@@ -2833,8 +2619,6 @@
         cropImg.style.left = '0px';
 
         cropImg.style.transformOrigin = 'top left';
-
-
 
         function clampCropPosition() {
 
@@ -2871,8 +2655,6 @@
         window.addEventListener('touchmove', e => { if (!cropState.isDragging || e.touches.length !== 1) return; cropState.posX = e.touches[0].clientX - cropState.startX; cropState.posY = e.touches[0].clientY - cropState.startY; clampCropPosition(); applyCropDom(); }, { passive: true });
 
         window.addEventListener('touchend', () => { cropState.isDragging = false; });
-
-
 
         function triggerCropUpload(target) {
 
@@ -2973,8 +2755,6 @@
         }
 
         function cancelCrop() { document.getElementById('crop-modal').classList.add('hidden'); document.getElementById('shared-crop-file-input').value = ''; }
-
-
 
         function updateEntityPreview(target, imgVal, fallbackText = 'RR') {
 
@@ -3106,8 +2886,6 @@
 
         }
 
-
-
         /* ADMIN MODAL */
 
         function openAdminModal() {
@@ -3164,8 +2942,6 @@
 
         function lockAdmin() { document.getElementById('admin-dashboard-section').classList.add('hidden'); }
 
-
-
         /* HERO VIDEO */
 
         function setHeroVideoSource(url) {
@@ -3196,8 +2972,6 @@
 
         }
 
-
-
         /* FIREBASE */
 
         db.ref('settings').on('value', snap => {
@@ -3222,8 +2996,6 @@
 
         });
 
-
-
         function saveSiteSettings() {
 
             const logo = (document.getElementById('setting-logo-url').value || '').trim() || defaultLogoUrl;
@@ -3242,8 +3014,6 @@
 
         }
 
-
-
         function refreshAllRosterAndAdminViews() {
 
             renderGroupsAndTeams();
@@ -3257,8 +3027,6 @@
             renderAllAdminLists();
 
         }
-
-
 
         function bindCollection(path, setterFn, renderFn) {
 
@@ -3290,8 +3058,6 @@
 
         }
 
-
-
         bindCollection('teamGroups', arr => { allGroups = arr; }, refreshAllRosterAndAdminViews);
 
         bindCollection('metaTeams', arr => { allTeams = arr; }, refreshAllRosterAndAdminViews);
@@ -3301,8 +3067,6 @@
         bindCollection('creators', arr => { allCreators = arr; }, renderCreators);
 
         bindCollection('news', arr => { allNews = arr; }, renderNewsCarousel);
-
-
 
         db.ref('partners').on('value', snap => {
 
@@ -3318,8 +3082,6 @@
 
         });
 
-
-
         db.ref('matches').on('value', snap => {
 
             const raw = snap && snap.exists() ? snap.val() : {};
@@ -3331,8 +3093,6 @@
             refreshAllRosterAndAdminViews();
 
         });
-
-
 
         function getEffectiveGroups() {
 
@@ -3371,6 +3131,18 @@
             const gLow = (game || 'Wild Rift').trim().toLowerCase();
 
             return getAdminCreatedTeams().find(t => (t.game || 'Wild Rift').trim().toLowerCase() === gLow && (teamNamesMatch(t.name, sideTeamName) || (t.tag && teamNamesMatch(t.tag, sideTeamName)))) || null;
+
+        }
+
+        function getMetaSourceLabelForMatchSide(sideTeamName, game) {
+
+            const cleanName = (sideTeamName || '').trim();
+
+            if (!cleanName) return '';
+
+            const reg = findRegisteredTeamForMatchSide(cleanName, game);
+
+            return reg ? reg.name : cleanName;
 
         }
 
@@ -3427,8 +3199,6 @@
             return sortPlayersByRole(matched);
 
         }
-
-
 
         /* PLAYER ROLE SELECT */
 
@@ -3512,8 +3282,6 @@
 
         }
 
-
-
         /* DRAFT / MATCH BUILDER HELPERS */
 
         function isValorantMatchMode() {
@@ -3521,8 +3289,6 @@
             return (document.getElementById('m-game')?.value || 'Wild Rift') === 'Valorant';
 
         }
-
-
 
         function renderBanSlotsBuilder() {
 
@@ -3552,7 +3318,7 @@
 
                             <div class="ban-slash-box w-full h-9 rounded overflow-hidden bg-slate-900 border border-white/10">
 
-                                <img id="m-${side}-ban-img-${i}" src="${imgSrc}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover opacity-80" alt="">
+                                <img id="m-${side}-ban-img-${i}" data-champ-name="${val}" src="${imgSrc}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-full h-full object-cover opacity-80" alt="">
 
                             </div>
 
@@ -3568,8 +3334,6 @@
 
         }
 
-
-
         function previewBanSlot(side, idx) {
 
             const isVal = isValorantMatchMode();
@@ -3584,6 +3348,10 @@
 
                 delete img.dataset.fallbackApplied;
 
+                delete img.dataset.duelistBackupTried;
+
+                img.dataset.champName = val;
+
                 if (isVal) img.src = getMapImageUrl(val) || FALLBACK_IMAGES.logo;
 
                 else img.src = val ? getChampionIconUrl(val) : FALLBACK_IMAGES.champ;
@@ -3593,8 +3361,6 @@
             syncBansFromSlots(side);
 
         }
-
-
 
         function renderMatchBuilderRows() {
 
@@ -3618,8 +3384,6 @@
 
                 if (!box) return;
 
-
-
                 const roleList = isVal ? VALORANT_ROLES : LANE_ORDER;
 
                 box.innerHTML = Array.from({ length: 5 }, (_, i) => {
@@ -3640,7 +3404,7 @@
 
                             <div class="col-span-3 flex items-center gap-1 min-w-0">
 
-                                <img id="m-${side}-champ-img-${i}" src="${FALLBACK_IMAGES.champ}" class="w-6 h-6 rounded object-cover border border-white/10 shrink-0" alt="">
+                                <img id="m-${side}-champ-img-${i}" src="${FALLBACK_IMAGES.champ}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-6 h-6 rounded object-cover border border-white/10 shrink-0" alt="">
 
                                 <input type="text" id="m-${side}-champ-${i}" placeholder="${isVal ? 'Agent' : 'Champ'}" oninput="previewBuilderChamp('${side}', ${i})" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1.5 py-1 text-[11px] text-white min-w-0">
 
@@ -3676,8 +3440,6 @@
 
         }
 
-
-
         function previewBuilderChamp(side, idx) {
 
             const val = document.getElementById(`m-${side}-champ-${idx}`)?.value || '';
@@ -3688,11 +3450,13 @@
 
             delete img.dataset.fallbackApplied;
 
+            delete img.dataset.duelistBackupTried;
+
+            img.dataset.champName = val.trim();
+
             img.src = val.trim() ? getChampionIconUrl(val) : FALLBACK_IMAGES.champ;
 
         }
-
-
 
         function syncWinnerFromRadio() {
 
@@ -3702,8 +3466,6 @@
 
         }
 
-
-
         function syncBansFromSlots(side) {
 
             const slots = Array.from(document.querySelectorAll(`.m-${side}-ban-slot`)).map(i => i.value.trim()).filter(Boolean);
@@ -3712,9 +3474,7 @@
 
         }
 
-
-
-        function setBanSlotsFromString(side, raw) {
+        function setBanSlotsFromString(side, raw, updateText = true) {
 
             const bans = parseList(raw);
 
@@ -3730,11 +3490,9 @@
 
             });
 
-            document.getElementById(`m-${side}-bans`).value = bans.join(', ');
+            if (updateText) document.getElementById(`m-${side}-bans`).value = bans.join(', ');
 
         }
-
-
 
         function swapMatchSides() {
 
@@ -3746,8 +3504,6 @@
 
             document.getElementById('m-opp').value = t;
 
-
-
             const bg = document.getElementById('m-blue-gold').value;
 
             const rg = document.getElementById('m-red-gold').value;
@@ -3755,8 +3511,6 @@
             document.getElementById('m-blue-gold').value = rg;
 
             document.getElementById('m-red-gold').value = bg;
-
-
 
             const bk = document.getElementById('m-blue-kda').value;
 
@@ -3766,8 +3520,6 @@
 
             document.getElementById('m-red-kda').value = bk;
 
-
-
             const bb = document.getElementById('m-blue-bans').value;
 
             const rb = document.getElementById('m-red-bans').value;
@@ -3776,8 +3528,6 @@
 
             setBanSlotsFromString('red', bb);
 
-
-
             const blueWin = document.getElementById('m-winner-blue').checked;
 
             document.getElementById('m-winner-blue').checked = !blueWin;
@@ -3785,8 +3535,6 @@
             document.getElementById('m-winner-red').checked = blueWin;
 
             syncWinnerFromRadio();
-
-
 
             for (let i = 0; i < 5; i++) {
 
@@ -3815,8 +3563,6 @@
             }
 
         }
-
-
 
         function updateMatchMapPreview() {
 
@@ -3848,8 +3594,6 @@
 
         }
 
-
-
         function onMatchGameChanged() {
 
             populateMatchTeamPickers();
@@ -3861,8 +3605,6 @@
             renderMatchBuilderRows();
 
         }
-
-
 
         function populateMatchTeamPickers() {
 
@@ -3882,8 +3624,6 @@
 
         }
 
-
-
         function applyTeamPicker(side) {
 
             const val = document.getElementById(`m-${side}-picker`)?.value || '';
@@ -3893,8 +3633,6 @@
             document.getElementById(side === 'blue' ? 'm-team' : 'm-opp').value = val;
 
         }
-
-
 
         function toggleRawMatchBoxes() {
 
@@ -3907,8 +3645,6 @@
             box.classList.toggle('grid');
 
         }
-
-
 
         function serializeSideRowsToLines(side) {
 
@@ -3956,7 +3692,15 @@
 
         }
 
+        function serializeSideBans(side) {
 
+            const slotBans = Array.from(document.querySelectorAll(`.m-${side}-ban-slot`)).map(i => i.value.trim()).filter(Boolean);
+
+            if (slotBans.length) return slotBans.join(', ');
+
+            return parseList(document.getElementById(`m-${side}-bans`)?.value || '').join(', ');
+
+        }
 
         function loadLinesIntoSideBuilder(side, rawLines) {
 
@@ -3987,8 +3731,6 @@
             });
 
         }
-
-
 
         /* NEWS */
 
@@ -4080,8 +3822,6 @@
 
         function closeNewsModal() { document.getElementById('news-modal-backdrop').classList.add('hidden'); }
 
-
-
         /* FILTERS */
 
         function filterGame(game) { currentGameFilter = game; document.querySelectorAll('.game-tab').forEach(b => b.className = 'game-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition'); document.getElementById(`gtab-${game}`).className = 'game-tab bg-red-600 text-white px-3 py-1.5 rounded-lg whitespace-nowrap transition'; renderGroupsAndTeams(); }
@@ -4095,8 +3835,6 @@
         function filterMetaGame(game) { currentMetaGameFilter = game; document.querySelectorAll('.meta-game-tab').forEach(b => b.className = 'meta-game-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition'); document.getElementById(`metagame-${game}`).className = 'meta-game-tab bg-amber-500 text-slate-950 px-2.5 py-1 rounded text-[10px] font-black uppercase transition'; renderMostPickAndBan(); }
 
         function filterMatchGame(game) { currentMatchFilter = game; document.querySelectorAll('.match-tab').forEach(b => b.className = 'match-tab glass-card text-slate-300 px-3 py-1.5 rounded-lg whitespace-nowrap transition'); document.getElementById(`mtab-${game}`).className = 'match-tab bg-blue-600 text-white px-3 py-1.5 rounded-lg whitespace-nowrap transition'; renderMatches(); }
-
-
 
         /* STATS */
 
@@ -4220,8 +3958,6 @@
 
         }
 
-
-
         function computeMetaPickAndBanStats() {
 
             const pickMap = new Map(), banMap = new Map();
@@ -4229,8 +3965,6 @@
             let validMatchesCount = 0;
 
             const isValFilter = currentMetaGameFilter === 'Valorant';
-
-
 
             Object.values(allMatches).forEach(m => {
 
@@ -4244,21 +3978,21 @@
 
                 const mGame = (m.game || 'Wild Rift').trim();
 
+                const isValMatch = mGame.toLowerCase() === 'valorant';
+
                 if (currentMetaGameFilter !== 'ALL' && mGame.toLowerCase() !== currentMetaGameFilter.toLowerCase()) return;
 
-                const blueRegTeam = findRegisteredTeamForMatchSide(m.team, mGame);
+                const blueSource = getMetaSourceLabelForMatchSide(m.team, mGame);
 
-                const redRegTeam = findRegisteredTeamForMatchSide(m.opponent, mGame);
+                const redSource = getMetaSourceLabelForMatchSide(m.opponent, mGame);
 
-                if (!blueRegTeam && !redRegTeam) return;
+                if (!blueSource && !redSource) return;
 
                 validMatchesCount++;
 
+                const recordSidePicks = (sourceLabel, rawRows, didWin) => {
 
-
-                const recordSidePicks = (regTeam, rawRows, didWin) => {
-
-                    if (!regTeam) return;
+                    if (!sourceLabel) return;
 
                     parseMatchLines(rawRows).forEach(r => {
 
@@ -4274,17 +4008,15 @@
 
                         item.count++; if (didWin) item.wins++;
 
-                        item.teams.set(regTeam.name, (item.teams.get(regTeam.name) || 0) + 1);
+                        item.teams.set(sourceLabel, (item.teams.get(sourceLabel) || 0) + 1);
 
                     });
 
                 };
 
-                const recordSideBans = (regTeam, rawBans, gameName) => {
+                const recordSideBans = (sourceLabel, rawBans) => {
 
-                    if (!regTeam) return;
-
-                    const isValMatch = (gameName || '').toLowerCase() === 'valorant';
+                    if (!sourceLabel) return;
 
                     parseList(rawBans).forEach(bName => {
 
@@ -4298,23 +4030,21 @@
 
                         item.count++;
 
-                        item.teams.set(regTeam.name, (item.teams.get(regTeam.name) || 0) + 1);
+                        item.teams.set(sourceLabel, (item.teams.get(sourceLabel) || 0) + 1);
 
                     });
 
                 };
 
-                recordSidePicks(blueRegTeam, m.blueData, m.result === 'Win');
+                recordSidePicks(blueSource, m.blueData, m.result === 'Win');
 
-                recordSidePicks(redRegTeam, m.redData, m.result === 'Lose');
+                recordSidePicks(redSource, m.redData, m.result === 'Lose');
 
-                recordSideBans(blueRegTeam, m.blueBans, mGame);
+                recordSideBans(blueSource, m.blueBans);
 
-                recordSideBans(redRegTeam, m.redBans, mGame);
+                recordSideBans(redSource, m.redBans);
 
             });
-
-
 
             const picked = Array.from(pickMap.values()).map(item => ({ ...item, winrate: item.count > 0 ? Math.round((item.wins / item.count) * 100) : 0, pickRate: validMatchesCount > 0 ? Math.min(100, Math.round((item.count / validMatchesCount) * 100)) : 0, teamBadges: Array.from(item.teams.entries()).sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.count - a.count || b.winrate - a.winrate);
 
@@ -4323,8 +4053,6 @@
             return { picked, banned, validMatchesCount, isValFilter };
 
         }
-
-
 
         function buildMetaCardHtml(item, rank, mode) {
 
@@ -4348,7 +4076,7 @@
 
                             <div class="${isPick ? '' : 'ban-slash-box'} ${item.isMap ? 'w-14 h-9' : 'w-10 h-10'} rounded-lg border border-white/15 overflow-hidden bg-slate-900 shrink-0">
 
-                                <img src="${imgSrc}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover" alt="${item.name}">
+                                <img src="${imgSrc}" data-champ-name="${item.name}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-full h-full object-cover" alt="${item.name}">
 
                             </div>
 
@@ -4385,8 +4113,6 @@
             `;
 
         }
-
-
 
         function renderMostPickAndBan() {
 
@@ -4425,8 +4151,6 @@
             }
 
         }
-
-
 
         function computePlayerStats(playerObj) {
 
@@ -4486,8 +4210,6 @@
 
         }
 
-
-
         function renderPlayersLeaderboard() {
 
             const tbody = document.getElementById('players-leaderboard-body');
@@ -4512,7 +4234,7 @@
 
                 const rankNum = startIdx + idx + 1;
 
-                const topChampsHtml = st.sortedChamps.slice(0, 3).map(c => `<span class="inline-flex items-center gap-1 bg-[#0b0c10] border border-white/10 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-200"><img src="${getChampionIconUrl(c.champ)}" onerror="handleImgError(this, 'champ')" class="w-4 h-4 rounded object-cover" alt=""><span>${c.champ}</span></span>`).join('');
+                const topChampsHtml = st.sortedChamps.slice(0, 3).map(c => `<span class="inline-flex items-center gap-1 bg-[#0b0c10] border border-white/10 px-2 py-0.5 rounded-md text-[10px] font-bold text-slate-200"><img src="${getChampionIconUrl(c.champ)}" data-champ-name="${c.champ}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-4 h-4 rounded object-cover" alt=""><span>${c.champ}</span></span>`).join('');
 
                 return `<tr onclick="openPlayerStatsById('${p.id}')" class="hover:bg-white/5 cursor-pointer transition"><td class="py-3 px-4 font-black text-amber-300">#${rankNum}</td><td class="py-3 px-4"><div class="flex items-center gap-2.5">${renderAvatarHtml(p.pfp, p.ign, 'w-9 h-9 rounded-lg', 'player')}<div><p class="font-black text-white uppercase">${p.ign} ${p.tag ? `<span class="text-red-400">[${p.tag}]</span>` : ''}</p><p class="text-[10px] text-slate-400">${p.team || ''} | ${p.role || ''}</p></div></div></td><td class="py-3 px-4"><div class="flex flex-wrap gap-1">${topChampsHtml}</div></td><td class="py-3 px-4 text-center font-bold">${st.wins}W - ${st.losses}L</td><td class="py-3 px-4 text-center font-black text-emerald-300">${st.avgKda}</td><td class="py-3 px-4 text-center font-black text-amber-300">${st.mvpCount}</td><td class="py-3 px-4 text-right font-black text-emerald-400">${st.winrate}%</td></tr>`;
 
@@ -4529,8 +4251,6 @@
             document.getElementById('leaderboard-page-buttons').innerHTML = btns;
 
         }
-
-
 
         function renderGroupsAndTeams() {
 
@@ -4564,8 +4284,6 @@
 
         function selectTeamGroup(id) { selectedGroupId = id; renderGroupsAndTeams(); }
 
-
-
         function openTeamPopout(teamId) {
 
             const teamObj = getAdminCreatedTeams().find(t => t.id === teamId);
@@ -4586,7 +4304,7 @@
 
             const champs = computeTeamMostPickedAndKdaChamps(teamObj.name).slice(0, 6);
 
-            document.getElementById('tmodal-team-champs').innerHTML = champs.length ? champs.map(c => `<div class="bg-[#0b0c10] border border-white/10 p-2.5 rounded-xl flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><img src="${getChampionIconUrl(c.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-black text-white truncate">${c.champ}</p><p class="text-[10px] text-slate-400">${c.picks} Picks | ${c.wr}% WR</p></div></div><span class="text-[11px] font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 rounded shrink-0">${c.kdaValue.toFixed(1)} KDA</span></div>`).join('') : `<p class="text-xs text-slate-400 italic col-span-full">No match champion stats recorded yet.</p>`;
+            document.getElementById('tmodal-team-champs').innerHTML = champs.length ? champs.map(c => `<div class="bg-[#0b0c10] border border-white/10 p-2.5 rounded-xl flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0"><img src="${getChampionIconUrl(c.champ)}" data-champ-name="${c.champ}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-black text-white truncate">${c.champ}</p><p class="text-[10px] text-slate-400">${c.picks} Picks | ${c.wr}% WR</p></div></div><span class="text-[11px] font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-1 rounded shrink-0">${c.kdaValue.toFixed(1)} KDA</span></div>`).join('') : `<p class="text-xs text-slate-400 italic col-span-full">No match champion stats recorded yet.</p>`;
 
             const players = getPlayersForMetaTeam(teamObj);
 
@@ -4597,8 +4315,6 @@
         }
 
         function closeTeamModal() { document.getElementById('team-modal-backdrop').classList.add('hidden'); }
-
-
 
         function switchPlayerTab(tab) {
 
@@ -4618,7 +4334,7 @@
 
             const barColor = pct >= 60 ? 'bg-emerald-400' : pct >= 45 ? 'bg-amber-400' : 'bg-red-500';
 
-            return `<div class="${isTop3 ? 'bg-[#161822] border-amber-400/35' : 'bg-[#0b0c10] border-white/10'} border p-2.5 rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(c.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-black text-white truncate">${c.champ}</p><p class="text-[10px] text-slate-400">${c.wins}W - ${c.losses}L</p></div></div><div class="text-right"><p class="text-xs font-black text-emerald-400">${c.winrate}% WR</p><p class="text-[10px] font-bold text-slate-300">${c.wins}W / ${c.losses}L</p></div></div><div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div></div></div>`;
+            return `<div class="${isTop3 ? 'bg-[#161822] border-amber-400/35' : 'bg-[#0b0c10] border-white/10'} border p-2.5 rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(c.champ)}" data-champ-name="${c.champ}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-black text-white truncate">${c.champ}</p><p class="text-[10px] text-slate-400">${c.wins}W - ${c.losses}L</p></div></div><div class="text-right"><p class="text-xs font-black text-emerald-400">${c.winrate}% WR</p><p class="text-[10px] font-bold text-slate-300">${c.wins}W / ${c.losses}L</p></div></div><div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div></div></div>`;
 
         }
 
@@ -4666,15 +4382,13 @@
 
         function closePlayerStats() { document.getElementById('player-modal-backdrop').classList.add('hidden'); }
 
-
-
         function renderBansHtml(rawBans, isValMatch = false) {
 
             return parseList(rawBans).map(ch => {
 
                 const imgSrc = isValMatch ? (getMapImageUrl(ch) || FALLBACK_IMAGES.logo) : getChampionIconUrl(ch);
 
-                return `<div class="flex flex-col items-center gap-0.5" title="Banned: ${ch}"><div class="ban-slash-box ${isValMatch ? 'w-12 h-8' : 'w-8 h-8'} rounded border border-rose-500/50 bg-[#141722]"><img src="${imgSrc}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover opacity-80" alt=""></div><span class="text-[9px] font-bold text-rose-200 max-w-[54px] truncate">${ch}</span></div>`;
+                return `<div class="flex flex-col items-center gap-0.5" title="Banned: ${ch}"><div class="ban-slash-box ${isValMatch ? 'w-12 h-8' : 'w-8 h-8'} rounded border border-rose-500/50 bg-[#141722]"><img src="${imgSrc}" data-champ-name="${ch}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-full h-full object-cover opacity-80" alt=""></div><span class="text-[9px] font-bold text-rose-200 max-w-[54px] truncate">${ch}</span></div>`;
 
             }).join('');
 
@@ -4774,7 +4488,7 @@
 
             document.getElementById('red-team-bans').innerHTML = rb;
 
-            const buildSideRows = (raw, isBlue) => parseMatchLines(raw).map(r => `<div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} px-3 py-2.5 rounded-lg flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><div class="flex items-center space-x-1.5"><span class="text-xs font-black text-white truncate">${r.ign}</span>${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}</div><p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ}${r.pd ? ` • P/D ${r.pd}` : ''}</p></div></div><span class="text-xs sm:text-sm font-black text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded shrink-0">${r.kda}</span></div>`).join('') || `<p class="text-xs text-slate-500 italic">No player lines recorded.</p>`;
+            const buildSideRows = (raw, isBlue) => parseMatchLines(raw).map(r => `<div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} px-3 py-2.5 rounded-lg flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(r.champ)}" data-champ-name="${r.champ}" onerror="handleChampImgError(this, this.dataset.champName)" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><div class="flex items-center space-x-1.5"><span class="text-xs font-black text-white truncate">${r.ign}</span>${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}</div><p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ}${r.pd ? ` • P/D ${r.pd}` : ''}</p></div></div><span class="text-xs sm:text-sm font-black text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded shrink-0">${r.kda}</span></div>`).join('') || `<p class="text-xs text-slate-500 italic">No player lines recorded.</p>`;
 
             document.getElementById('blue-team-rows').innerHTML = buildSideRows(m.blueData, true);
 
@@ -4785,8 +4499,6 @@
         }
 
         function closeMatchModal() { document.getElementById('match-modal-backdrop').classList.add('hidden'); }
-
-
 
         function renderCreators() {
 
@@ -4817,8 +4529,6 @@
             grid.innerHTML = allPartners.length ? allPartners.map(p => `<a href="${p.link || '#'}" target="_blank" class="glass-card hover:border-red-500/40 px-4 py-2.5 rounded-xl flex items-center space-x-2.5 transition shadow-lg">${p.logo ? `<img src="${p.logo}" onerror="handleImgError(this, 'logo')" class="h-6 w-6 rounded object-contain" alt="">` : `<i class="fa-solid fa-handshake text-red-400 text-sm"></i>`}<span class="text-xs font-bold text-slate-200">${p.name || ''}</span></a>`).join('') : `<p class="text-xs text-slate-400 italic">Open for partnerships & sponsors.</p>`;
 
         }
-
-
 
         /* ADMIN CRUD */
 
@@ -4876,8 +4586,6 @@
 
         async function deleteTeamEntry(id, teamName = '') { if (!confirm(`Delete team "${teamName || id}"?`)) return; if (id) await db.ref(`metaTeams/${id}`).remove(); resetForm('subteam'); setAdminStatus(`Team "${teamName}" deleted.`); }
 
-
-
         function resetPlayerForm() { document.getElementById('editing-player-id').value = ''; document.getElementById('p-ign').value = ''; document.getElementById('p-tag').value = ''; document.getElementById('p-mvp').value = ''; document.getElementById('p-team').value = ''; document.getElementById('p-role').value = ''; document.getElementById('p-ach').value = ''; populatePlayerRoleSelect(); cropState.playerBase64 = ''; updateEntityPreview('player', ''); document.getElementById('player-form-title').textContent = '2. Add & Manage Player (Registered Team)'; document.getElementById('save-player-btn').textContent = 'Save Player'; document.getElementById('cancel-edit-btn').classList.add('hidden'); }
 
         function onAdminPlayerTeamSelect() { const t = getAdminCreatedTeams().find(x => x.id === document.getElementById('p-team-select')?.value); if (!t) return; document.getElementById('p-team').value = t.name; if (t.tag && !document.getElementById('p-tag').value.trim()) document.getElementById('p-tag').value = t.tag; }
@@ -4909,8 +4617,6 @@
             (editId ? db.ref(`roster/${editId}`).update(payload) : db.ref('roster').push({ ...payload, createdAt: firebase.database.ServerValue.TIMESTAMP })).then(() => { resetPlayerForm(); setAdminStatus('Player saved.'); });
 
         }
-
-
 
         function resetMatchForm() {
 
@@ -5076,9 +4782,9 @@
 
                 redKda: document.getElementById('m-red-kda').value.trim(),
 
-                blueBans: document.getElementById('m-blue-bans').value.trim(),
+                blueBans: serializeSideBans('blue'),
 
-                redBans: document.getElementById('m-red-bans').value.trim(),
+                redBans: serializeSideBans('red'),
 
                 blueData: serializeSideRowsToLines('blue'),
 
@@ -5112,8 +4818,6 @@
 
         }
 
-
-
         async function addOrUpdateCreator() { const editId = document.getElementById('editing-creator-id').value; const name = document.getElementById('c-name').value.trim(); if (!name) return alert('Enter Creator Name.'); let pfp = await fileToCompressedBase64(document.getElementById('c-pfp').files[0], 300, 0.8); if (!pfp && editId) pfp = allCreators.find(x => x.id === editId)?.pfp || ''; upsertDoc('creators', editId, { name, game: document.getElementById('c-game').value.trim(), fb: document.getElementById('c-fb').value.trim(), yt: document.getElementById('c-yt').value.trim(), tt: document.getElementById('c-tt').value.trim(), tw: document.getElementById('c-tw').value.trim(), pfp }, 'creator', 'Creator'); }
 
         function editCreator(id) { const c = allCreators.find(x => x.id === id); if (!c) return; document.getElementById('editing-creator-id').value = c.id; document.getElementById('c-name').value = c.name || ''; document.getElementById('c-game').value = c.game || ''; document.getElementById('c-fb').value = c.fb || ''; document.getElementById('c-yt').value = c.yt || ''; document.getElementById('c-tt').value = c.tt || ''; document.getElementById('c-tw').value = c.tw || ''; document.getElementById('save-creator-btn').textContent = 'Update Creator'; document.getElementById('cancel-creator-btn').classList.remove('hidden'); }
@@ -5123,8 +4827,6 @@
         function editPartner(id) { const p = allPartners.find(x => x.id === id); if (!p) return; document.getElementById('editing-partner-id').value = p.id; document.getElementById('part-name').value = p.name || ''; document.getElementById('part-link').value = p.link || ''; document.getElementById('save-partner-btn').textContent = 'Update Partner'; document.getElementById('cancel-partner-btn').classList.remove('hidden'); }
 
         function deleteItem(path, id) { if (!id || !confirm('Delete this item?')) return; db.ref(`${path}/${id}`).remove().then(() => setAdminStatus('Item deleted.')); }
-
-
 
         function renderAdminDropdowns() {
 
@@ -5201,8 +4903,6 @@
             const partBox = document.getElementById('admin-partners-list'); if (partBox) partBox.innerHTML = allPartners.map(p => adminRow(p.name, `editPartner('${p.id}')`, `deleteItem('partners','${p.id}')`, p.logo, p.name)).join('');
 
         }
-
-
 
         populatePlayerRoleSelect();
 
