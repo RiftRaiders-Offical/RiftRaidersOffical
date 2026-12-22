@@ -168,8 +168,6 @@
 
 
 
-        /* Seamless Loop Animation for Most Pick & Most Ban */
-
         .meta-marquee-window {
 
             position: relative;
@@ -724,7 +722,7 @@
 
                     </div>
 
-                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Scrim & Tournament matches for teams in your Teams List (includes Wild Rift, LoL PC & Valorant).</p>
+                    <p class="text-[11px] text-slate-400 pl-3">Auto-recorded from Showmatch, Scrim & Tournament matches for teams in your Teams List (includes Wild Rift, LoL PC & Valorant).</p>
 
                 </div>
 
@@ -735,6 +733,8 @@
                     <div class="flex gap-1 bg-[#0b0c10]/80 p-1 rounded-lg border border-white/10">
 
                         <button onclick="filterMetaType('ALL')" id="metatype-ALL" type="button" class="meta-type-tab bg-red-600 text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">ALL</button>
+
+                        <button onclick="filterMetaType('Showmatch')" id="metatype-Showmatch" type="button" class="meta-type-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">SHOWMATCH</button>
 
                         <button onclick="filterMetaType('Scrim')" id="metatype-Scrim" type="button" class="meta-type-tab text-slate-300 hover:text-white px-2.5 py-1 rounded text-[10px] font-black uppercase transition">SCRIM</button>
 
@@ -772,7 +772,7 @@
 
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
 
-                            <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Picked Champions / Agents</h3>
+                            <h3 id="meta-picked-heading" class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Picked Champions / Agents</h3>
 
                         </div>
 
@@ -798,7 +798,7 @@
 
                             <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
 
-                            <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Banned Champions</h3>
+                            <h3 id="meta-banned-heading" class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Banned Champions / Maps</h3>
 
                         </div>
 
@@ -1270,7 +1270,7 @@
 
                             <label class="text-[10px] font-bold text-slate-400 uppercase">1. Select Game:</label>
 
-                            <select id="p-game" onchange="renderAdminTeamDropdown()" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white font-bold">
+                            <select id="p-game" onchange="onAdminPlayerGameChanged()" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white font-bold">
 
                                 <option value="Wild Rift">Wild Rift</option>
 
@@ -1338,7 +1338,9 @@
 
                             <label class="text-[10px] font-bold text-slate-400 uppercase">Role:</label>
 
-                            <input type="text" id="p-role" placeholder="Baron / Jungle / Mid / ADC / Support" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
+                            <select id="p-role-select" onchange="syncPlayerRoleSelect()" class="w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white font-bold"></select>
+
+                            <input type="text" id="p-role" placeholder="Custom Role (optional)" class="hidden w-full bg-[#0b0c10] border border-white/10 px-3 py-2 rounded text-xs mt-1 text-white">
 
                         </div>
 
@@ -1472,9 +1474,9 @@
 
                     <div>
 
-                        <h3 id="match-form-title" class="gaming-font font-black text-xs sm:text-sm uppercase text-blue-400">3. Add / Edit Match (Draft Scoreboard, Bans, K/D/A/Gold & Map)</h3>
+                        <h3 id="match-form-title" class="gaming-font font-black text-xs sm:text-sm uppercase text-blue-400">3. Add / Edit Match (Draft Scoreboard, Bans, K/D/A & Map)</h3>
 
-                        <p class="text-[11px] text-slate-400">Supports Wild Rift, LoL PC (5v5 + Ban 1-5 + MVP/SVP), and Valorant (Map splash + Agent picks).</p>
+                        <p id="match-mode-subtitle" class="text-[11px] text-slate-400">Supports Wild Rift, LoL PC (5v5 + Ban 1-5 + Gold + MVP/SVP), and Valorant (Map bans w/ splash + P/D Spike Plant/Defuse).</p>
 
                     </div>
 
@@ -1488,7 +1490,7 @@
 
 
 
-                <!-- Top Bar: GAME #, LENGTH, SWAP SIDES, GAME, TYPE, MAP, SCORE, DATE -->
+                <!-- Top Bar -->
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 bg-[#0b0c10]/85 p-3 rounded-xl border border-white/10 items-end">
 
@@ -1644,31 +1646,19 @@
 
 
 
-                        <!-- Bans 1-5 -->
+                        <!-- Bans 1-5 (Champs or Valorant Maps) -->
 
-                        <div class="space-y-1">
+                        <div class="space-y-1.5">
 
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
 
-                                <span class="text-[10px] font-black uppercase tracking-wider text-rose-300">Bans</span>
+                                <span id="m-blue-bans-label" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Bans</span>
 
                                 <input type="text" id="m-blue-bans" placeholder="Quick comma bans (optional)" class="bg-[#161822] border border-rose-500/25 rounded px-2 py-0.5 text-[10px] text-rose-200 w-48">
 
                             </div>
 
-                            <div class="grid grid-cols-5 gap-1.5" id="m-blue-ban-slots">
-
-                                <input type="text" placeholder="Ban 1" oninput="syncBansFromSlots('blue')" class="m-blue-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 2" oninput="syncBansFromSlots('blue')" class="m-blue-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 3" oninput="syncBansFromSlots('blue')" class="m-blue-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 4" oninput="syncBansFromSlots('blue')" class="m-blue-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 5" oninput="syncBansFromSlots('blue')" class="m-blue-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                            </div>
+                            <div class="grid grid-cols-5 gap-1.5" id="m-blue-ban-slots"></div>
 
                         </div>
 
@@ -1680,9 +1670,9 @@
 
                             <div class="grid grid-cols-12 gap-1 text-[9px] font-black uppercase text-slate-400 px-1">
 
-                                <span class="col-span-1">Lane</span>
+                                <span class="col-span-1">Role</span>
 
-                                <span class="col-span-3">Champion / Agent</span>
+                                <span class="col-span-3" id="m-blue-pick-col-label">Champion</span>
 
                                 <span class="col-span-3">Player</span>
 
@@ -1692,7 +1682,7 @@
 
                                 <span class="col-span-1 text-center">A</span>
 
-                                <span class="col-span-1 text-center">Gold</span>
+                                <span class="col-span-1 text-center" id="m-blue-extra-col-label">Gold</span>
 
                                 <span class="col-span-1 text-center">MVP</span>
 
@@ -1752,31 +1742,19 @@
 
 
 
-                        <!-- Bans 1-5 -->
+                        <!-- Bans 1-5 (Champs or Valorant Maps) -->
 
-                        <div class="space-y-1">
+                        <div class="space-y-1.5">
 
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
 
-                                <span class="text-[10px] font-black uppercase tracking-wider text-rose-300">Bans</span>
+                                <span id="m-red-bans-label" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Bans</span>
 
                                 <input type="text" id="m-red-bans" placeholder="Quick comma bans (optional)" class="bg-[#161822] border border-rose-500/25 rounded px-2 py-0.5 text-[10px] text-rose-200 w-48">
 
                             </div>
 
-                            <div class="grid grid-cols-5 gap-1.5" id="m-red-ban-slots">
-
-                                <input type="text" placeholder="Ban 1" oninput="syncBansFromSlots('red')" class="m-red-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 2" oninput="syncBansFromSlots('red')" class="m-red-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 3" oninput="syncBansFromSlots('red')" class="m-red-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 4" oninput="syncBansFromSlots('red')" class="m-red-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                                <input type="text" placeholder="Ban 5" oninput="syncBansFromSlots('red')" class="m-red-ban-slot bg-[#161822] border border-white/10 rounded px-2 py-1 text-[11px] text-white text-center">
-
-                            </div>
+                            <div class="grid grid-cols-5 gap-1.5" id="m-red-ban-slots"></div>
 
                         </div>
 
@@ -1788,9 +1766,9 @@
 
                             <div class="grid grid-cols-12 gap-1 text-[9px] font-black uppercase text-slate-400 px-1">
 
-                                <span class="col-span-1">Lane</span>
+                                <span class="col-span-1">Role</span>
 
-                                <span class="col-span-3">Champion / Agent</span>
+                                <span class="col-span-3" id="m-red-pick-col-label">Champion</span>
 
                                 <span class="col-span-3">Player</span>
 
@@ -1800,7 +1778,7 @@
 
                                 <span class="col-span-1 text-center">A</span>
 
-                                <span class="col-span-1 text-center">Gold</span>
+                                <span class="col-span-1 text-center" id="m-red-extra-col-label">Gold</span>
 
                                 <span class="col-span-1 text-center">SVP</span>
 
@@ -1826,7 +1804,7 @@
 
 
 
-                <!-- Hidden/Compatibility Result Select + Action Buttons -->
+                <!-- Action Buttons -->
 
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
 
@@ -2192,7 +2170,7 @@
 
                 <div class="space-y-2 pt-2 border-t border-white/10">
 
-                    <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">All Champions / Agents (Winrate & KDA)</p>
+                    <p class="text-[10px] font-black uppercase tracking-wider text-slate-400">All Champions / Agents (Winrate & W/L)</p>
 
                     <div id="modal-champs-list" class="space-y-2"></div>
 
@@ -2278,7 +2256,7 @@
 
                     <div id="blue-bans-wrap" class="space-y-1">
 
-                        <p class="text-[10px] font-black uppercase tracking-wider text-rose-300">Ban Champs</p>
+                        <p id="blue-bans-label" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Ban Champs</p>
 
                         <div id="blue-team-bans" class="flex flex-wrap items-center gap-1.5"></div>
 
@@ -2308,7 +2286,7 @@
 
                     <div id="red-bans-wrap" class="space-y-1">
 
-                        <p class="text-[10px] font-black uppercase tracking-wider text-rose-300">Ban Champs</p>
+                        <p id="red-bans-label" class="text-[10px] font-black uppercase tracking-wider text-rose-300">Ban Champs</p>
 
                         <div id="red-team-bans" class="flex flex-wrap items-center gap-1.5"></div>
 
@@ -2381,6 +2359,10 @@
 
 
         const LANE_ORDER = ['Baron', 'Jungle', 'Mid', 'ADC', 'Support'];
+
+        const VALORANT_ROLES = ['Duelist', 'Initiator', 'Controller', 'Sentinel', 'Flex'];
+
+        const MOBA_ROLES = ['Baron', 'Jungle', 'Mid', 'ADC', 'Support', 'Flex', 'Coach', 'Owner'];
 
 
 
@@ -2706,13 +2688,13 @@
 
             if (k.includes('coach')) return 2;
 
-            if (k.includes('baron') || k.includes('top')) return 3;
+            if (k.includes('baron') || k.includes('top') || k.includes('duelist')) return 3;
 
-            if (k.includes('jung')) return 4;
+            if (k.includes('jung') || k.includes('initiator')) return 4;
 
-            if (k.includes('mid')) return 5;
+            if (k.includes('mid') || k.includes('controller')) return 5;
 
-            if (k.includes('adc') || k.includes('bot') || k.includes('dragon')) return 6;
+            if (k.includes('adc') || k.includes('bot') || k.includes('dragon') || k.includes('sentinel')) return 6;
 
             if (k.includes('supp')) return 7;
 
@@ -2737,6 +2719,8 @@
         }
 
 
+
+        // Fixed lookup: exact match in CUSTOM_CHAMP_ICONS first (so neon, yoru, reyna, sage never collide with DDragon)
 
         const CHAMP_ALIAS_MAP = {
 
@@ -2764,20 +2748,6 @@
 
 
 
-        function resolveChampKey(name) {
-
-            if (!name) return '';
-
-            const clean = normalizeLookupKey(name);
-
-            if (!clean) return '';
-
-            return CHAMP_ALIAS_MAP[clean] || (clean.charAt(0).toUpperCase() + clean.slice(1));
-
-        }
-
-
-
         function getChampionIconUrl(champName) {
 
             if (!champName) return FALLBACK_IMAGES.champ;
@@ -2788,13 +2758,11 @@
 
             if (CUSTOM_CHAMP_ICONS[clean]) return CUSTOM_CHAMP_ICONS[clean];
 
-            const alias = CHAMP_ALIAS_MAP[clean];
+            const aliasKey = normalizeLookupKey(CHAMP_ALIAS_MAP[clean] || '');
 
-            if (alias && CUSTOM_CHAMP_ICONS[normalizeLookupKey(alias)]) return CUSTOM_CHAMP_ICONS[normalizeLookupKey(alias)];
+            if (aliasKey && CUSTOM_CHAMP_ICONS[aliasKey]) return CUSTOM_CHAMP_ICONS[aliasKey];
 
-            const key = resolveChampKey(champName);
-
-            if (!key) return FALLBACK_IMAGES.champ;
+            const key = CHAMP_ALIAS_MAP[clean] || (clean.charAt(0).toUpperCase() + clean.slice(1));
 
             return `https://ddragon.leagueoflegends.com/cdn/${ddragonVer}/img/champion/${key}.png`;
 
@@ -3174,6 +3142,10 @@
 
                 inp.value = '';
 
+                populatePlayerRoleSelect();
+
+                renderBanSlotsBuilder();
+
                 renderMatchBuilderRows();
 
                 renderAdminDropdowns();
@@ -3458,59 +3430,247 @@
 
 
 
+        /* PLAYER ROLE SELECT */
+
+        function populatePlayerRoleSelect(selectedRole = '') {
+
+            const game = document.getElementById('p-game')?.value || 'Wild Rift';
+
+            const sel = document.getElementById('p-role-select');
+
+            const customInp = document.getElementById('p-role');
+
+            if (!sel || !customInp) return;
+
+            const list = game === 'Valorant' ? VALORANT_ROLES : MOBA_ROLES;
+
+            sel.innerHTML = list.map(r => `<option value="${r}">${r}</option>`).join('') + `<option value="__custom__">Custom...</option>`;
+
+            if (selectedRole) {
+
+                const match = list.find(r => r.toLowerCase() === selectedRole.toLowerCase());
+
+                if (match) {
+
+                    sel.value = match;
+
+                    customInp.value = match;
+
+                    customInp.classList.add('hidden');
+
+                } else {
+
+                    sel.value = '__custom__';
+
+                    customInp.value = selectedRole;
+
+                    customInp.classList.remove('hidden');
+
+                }
+
+            } else {
+
+                sel.value = list[0];
+
+                customInp.value = list[0];
+
+                customInp.classList.add('hidden');
+
+            }
+
+        }
+
+        function syncPlayerRoleSelect() {
+
+            const sel = document.getElementById('p-role-select');
+
+            const customInp = document.getElementById('p-role');
+
+            if (!sel || !customInp) return;
+
+            if (sel.value === '__custom__') {
+
+                customInp.classList.remove('hidden');
+
+                customInp.focus();
+
+            } else {
+
+                customInp.classList.add('hidden');
+
+                customInp.value = sel.value;
+
+            }
+
+        }
+
+        function onAdminPlayerGameChanged() {
+
+            populatePlayerRoleSelect();
+
+            renderAdminTeamDropdown();
+
+        }
+
+
+
         /* DRAFT / MATCH BUILDER HELPERS */
 
+        function isValorantMatchMode() {
+
+            return (document.getElementById('m-game')?.value || 'Wild Rift') === 'Valorant';
+
+        }
+
+
+
+        function renderBanSlotsBuilder() {
+
+            const isVal = isValorantMatchMode();
+
+            ['blue', 'red'].forEach(side => {
+
+                const box = document.getElementById(`m-${side}-ban-slots`);
+
+                const lbl = document.getElementById(`m-${side}-bans-label`);
+
+                if (lbl) lbl.textContent = isVal ? 'Ban Maps (Splash & Name)' : 'Bans';
+
+                if (!box) return;
+
+                const existing = Array.from(box.querySelectorAll('input')).map(i => i.value);
+
+                box.innerHTML = Array.from({ length: 5 }, (_, i) => {
+
+                    const val = existing[i] || '';
+
+                    const imgSrc = isVal ? (getMapImageUrl(val) || FALLBACK_IMAGES.logo) : (val ? getChampionIconUrl(val) : FALLBACK_IMAGES.champ);
+
+                    return `
+
+                        <div class="bg-[#161822] border border-rose-500/25 rounded-lg p-1 space-y-1">
+
+                            <div class="ban-slash-box w-full h-9 rounded overflow-hidden bg-slate-900 border border-white/10">
+
+                                <img id="m-${side}-ban-img-${i}" src="${imgSrc}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover opacity-80" alt="">
+
+                            </div>
+
+                            <input type="text" ${isVal ? 'list="valorant-maps-datalist"' : ''} value="${val}" placeholder="${isVal ? `Map ${i + 1}` : `Ban ${i + 1}`}" oninput="previewBanSlot('${side}', ${i})" class="m-${side}-ban-slot w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-0.5 text-[10px] text-white text-center">
+
+                        </div>
+
+                    `;
+
+                }).join('');
+
+            });
+
+        }
+
+
+
+        function previewBanSlot(side, idx) {
+
+            const isVal = isValorantMatchMode();
+
+            const inp = document.querySelectorAll(`.m-${side}-ban-slot`)[idx];
+
+            const img = document.getElementById(`m-${side}-ban-img-${idx}`);
+
+            const val = (inp?.value || '').trim();
+
+            if (img) {
+
+                delete img.dataset.fallbackApplied;
+
+                if (isVal) img.src = getMapImageUrl(val) || FALLBACK_IMAGES.logo;
+
+                else img.src = val ? getChampionIconUrl(val) : FALLBACK_IMAGES.champ;
+
+            }
+
+            syncBansFromSlots(side);
+
+        }
+
+
+
         function renderMatchBuilderRows() {
+
+            const isVal = isValorantMatchMode();
 
             ['blue', 'red'].forEach(side => {
 
                 const box = document.getElementById(`m-${side}-rows-builder`);
 
+                const pickLbl = document.getElementById(`m-${side}-pick-col-label`);
+
+                const extraLbl = document.getElementById(`m-${side}-extra-col-label`);
+
+                const goldInp = document.getElementById(`m-${side}-gold`);
+
+                if (pickLbl) pickLbl.textContent = isVal ? 'Agent' : 'Champion';
+
+                if (extraLbl) extraLbl.textContent = isVal ? 'P/D' : 'Gold';
+
+                if (goldInp) goldInp.placeholder = isVal ? 'Total Plant/Defuse (optional)' : `${side === 'blue' ? 'Blue' : 'Red'} Total Gold (optional)`;
+
                 if (!box) return;
 
-                const isBlue = side === 'blue';
 
-                box.innerHTML = LANE_ORDER.map((lane, i) => `
 
-                    <div class="grid grid-cols-12 gap-1 items-center bg-[#161822]/90 border border-white/10 rounded-lg px-1.5 py-1">
+                const roleList = isVal ? VALORANT_ROLES : LANE_ORDER;
 
-                        <div class="col-span-1 flex items-center justify-center" title="${lane}">
+                box.innerHTML = Array.from({ length: 5 }, (_, i) => {
 
-                            ${renderRoleSideIcon(lane, 'w-4 h-4')}
+                    const role = roleList[i] || 'Flex';
+
+                    const isBlue = side === 'blue';
+
+                    return `
+
+                        <div class="grid grid-cols-12 gap-1 items-center bg-[#161822]/90 border border-white/10 rounded-lg px-1.5 py-1">
+
+                            <div class="col-span-1 flex items-center justify-center" title="${role}">
+
+                                ${isVal ? `<span class="text-[9px] font-black text-rose-300 bg-rose-500/15 border border-rose-500/30 px-1 py-0.5 rounded">${role.slice(0, 3).toUpperCase()}</span>` : renderRoleSideIcon(role, 'w-4 h-4')}
+
+                            </div>
+
+                            <div class="col-span-3 flex items-center gap-1 min-w-0">
+
+                                <img id="m-${side}-champ-img-${i}" src="${FALLBACK_IMAGES.champ}" class="w-6 h-6 rounded object-cover border border-white/10 shrink-0" alt="">
+
+                                <input type="text" id="m-${side}-champ-${i}" placeholder="${isVal ? 'Agent' : 'Champ'}" oninput="previewBuilderChamp('${side}', ${i})" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1.5 py-1 text-[11px] text-white min-w-0">
+
+                            </div>
+
+                            <div class="col-span-3">
+
+                                <input type="text" id="m-${side}-ign-${i}" placeholder="IGN" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1.5 py-1 text-[11px] text-white">
+
+                            </div>
+
+                            <div class="col-span-1"><input type="text" id="m-${side}-k-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-white text-center"></div>
+
+                            <div class="col-span-1"><input type="text" id="m-${side}-d-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-white text-center"></div>
+
+                            <div class="col-span-1"><input type="text" id="m-${side}-a-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-white text-center"></div>
+
+                            <div class="col-span-1"><input type="text" id="m-${side}-g-${i}" placeholder="${isVal ? '0/0' : '0'}" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-amber-200 text-center"></div>
+
+                            <div class="col-span-1 flex items-center justify-center">
+
+                                <input type="radio" name="match${isBlue ? 'Mvp' : 'Svp'}Radio" id="m-${side}-mvp-${i}" class="accent-amber-400 cursor-pointer" title="${isBlue ? 'MVP' : 'SVP'}">
+
+                            </div>
 
                         </div>
 
-                        <div class="col-span-3 flex items-center gap-1 min-w-0">
+                    `;
 
-                            <img id="m-${side}-champ-img-${i}" src="${FALLBACK_IMAGES.champ}" class="w-6 h-6 rounded object-cover border border-white/10 shrink-0" alt="">
-
-                            <input type="text" id="m-${side}-champ-${i}" placeholder="Champ/Agent" oninput="previewBuilderChamp('${side}', ${i})" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1.5 py-1 text-[11px] text-white min-w-0">
-
-                        </div>
-
-                        <div class="col-span-3">
-
-                            <input type="text" id="m-${side}-ign-${i}" placeholder="IGN" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1.5 py-1 text-[11px] text-white">
-
-                        </div>
-
-                        <div class="col-span-1"><input type="text" id="m-${side}-k-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-white text-center"></div>
-
-                        <div class="col-span-1"><input type="text" id="m-${side}-d-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-white text-center"></div>
-
-                        <div class="col-span-1"><input type="text" id="m-${side}-a-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-white text-center"></div>
-
-                        <div class="col-span-1"><input type="text" id="m-${side}-g-${i}" placeholder="0" class="w-full bg-[#0b0c10] border border-white/10 rounded px-1 py-1 text-[11px] text-amber-200 text-center"></div>
-
-                        <div class="col-span-1 flex items-center justify-center">
-
-                            <input type="radio" name="match${isBlue ? 'Mvp' : 'Svp'}Radio" id="m-${side}-mvp-${i}" class="accent-amber-400 cursor-pointer" title="${isBlue ? 'MVP' : 'SVP'}">
-
-                        </div>
-
-                    </div>
-
-                `).join('');
+                }).join('');
 
             });
 
@@ -3558,9 +3718,15 @@
 
             const bans = parseList(raw);
 
-            document.querySelectorAll(`.m-${side}-ban-slot`).forEach((inp, idx) => {
+            renderBanSlotsBuilder();
+
+            const slots = document.querySelectorAll(`.m-${side}-ban-slot`);
+
+            slots.forEach((inp, idx) => {
 
                 inp.value = bans[idx] || '';
+
+                previewBanSlot(side, idx);
 
             });
 
@@ -3690,6 +3856,10 @@
 
             updateMatchMapPreview();
 
+            renderBanSlotsBuilder();
+
+            renderMatchBuilderRows();
+
         }
 
 
@@ -3744,6 +3914,8 @@
 
             const rawFallback = (document.getElementById(side === 'blue' ? 'm-blue-data' : 'm-red-data')?.value || '').trim();
 
+            const isVal = isValorantMatchMode();
+
             const lines = [];
 
             let hasAnyRowInput = false;
@@ -3760,15 +3932,21 @@
 
                 const a = (document.getElementById(`m-${side}-a-${i}`)?.value || '').trim();
 
+                const extra = (document.getElementById(`m-${side}-g-${i}`)?.value || '').trim();
+
                 const isMvp = Boolean(document.getElementById(`m-${side}-mvp-${i}`)?.checked);
 
-                if (champ || ign || k || d || a) hasAnyRowInput = true;
+                if (champ || ign || k || d || a || extra) hasAnyRowInput = true;
 
                 if (ign || champ) {
 
                     const kda = `${k || '0'}/${d || '0'}/${a || '0'}`;
 
-                    lines.push(isMvp ? `${ign || 'Player'} | ${champ || 'Unknown'} | ${kda} | MVP` : `${ign || 'Player'} | ${champ || 'Unknown'} | ${kda}`);
+                    const extraPart = isVal && extra ? ` | P/D:${extra}` : '';
+
+                    const mvpPart = isMvp ? ' | MVP' : '';
+
+                    lines.push(`${ign || 'Player'} | ${champ || 'Unknown'} | ${kda}${extraPart}${mvpPart}`);
 
                 }
 
@@ -3799,6 +3977,8 @@
                 document.getElementById(`m-${side}-d-${i}`).value = parts[1] || '0';
 
                 document.getElementById(`m-${side}-a-${i}`).value = parts[2] || '0';
+
+                if (r.pd) document.getElementById(`m-${side}-g-${i}`).value = r.pd;
 
                 document.getElementById(`m-${side}-mvp-${i}`).checked = Boolean(r.isMvp);
 
@@ -3928,7 +4108,21 @@
 
                 const parts = line.split('|').map(p => p.trim());
 
-                return { ign: parts[0] || 'Player', champ: parts[1] || 'Unknown', kda: parts[2] || '0/0/0', isMvp: Boolean(parts[3] && parts[3].toLowerCase() === 'mvp') };
+                let pd = '';
+
+                let isMvp = false;
+
+                for (let i = 3; i < parts.length; i++) {
+
+                    const seg = parts[i];
+
+                    if (/^p\/d\s*:/i.test(seg)) pd = seg.replace(/^p\/d\s*:/i, '').trim();
+
+                    else if (seg.toLowerCase() === 'mvp') isMvp = true;
+
+                }
+
+                return { ign: parts[0] || 'Player', champ: parts[1] || 'Unknown', kda: parts[2] || '0/0/0', pd, isMvp };
 
             });
 
@@ -4034,13 +4228,17 @@
 
             let validMatchesCount = 0;
 
+            const isValFilter = currentMetaGameFilter === 'Valorant';
+
+
+
             Object.values(allMatches).forEach(m => {
 
                 if (!m || typeof m !== 'object') return;
 
                 const mTypeLow = (m.type || 'Tournament').trim().toLowerCase();
 
-                if (mTypeLow !== 'scrim' && mTypeLow !== 'tournament') return;
+                if (!['showmatch', 'scrim', 'tournament'].includes(mTypeLow)) return;
 
                 if (currentMetaTypeFilter !== 'ALL' && mTypeLow !== currentMetaTypeFilter.toLowerCase()) return;
 
@@ -4056,6 +4254,8 @@
 
                 validMatchesCount++;
 
+
+
                 const recordSidePicks = (regTeam, rawRows, didWin) => {
 
                     if (!regTeam) return;
@@ -4068,7 +4268,7 @@
 
                         const key = normalizeLookupKey(cName);
 
-                        if (!pickMap.has(key)) pickMap.set(key, { name: cName, count: 0, wins: 0, teams: new Map() });
+                        if (!pickMap.has(key)) pickMap.set(key, { name: cName, count: 0, wins: 0, teams: new Map(), isMap: false });
 
                         const item = pickMap.get(key);
 
@@ -4080,9 +4280,11 @@
 
                 };
 
-                const recordSideBans = (regTeam, rawBans) => {
+                const recordSideBans = (regTeam, rawBans, gameName) => {
 
                     if (!regTeam) return;
+
+                    const isValMatch = (gameName || '').toLowerCase() === 'valorant';
 
                     parseList(rawBans).forEach(bName => {
 
@@ -4090,7 +4292,7 @@
 
                         if (!key) return;
 
-                        if (!banMap.has(key)) banMap.set(key, { name: bName.trim(), count: 0, teams: new Map() });
+                        if (!banMap.has(key)) banMap.set(key, { name: bName.trim(), count: 0, teams: new Map(), isMap: isValMatch });
 
                         const item = banMap.get(key);
 
@@ -4106,17 +4308,19 @@
 
                 recordSidePicks(redRegTeam, m.redData, m.result === 'Lose');
 
-                recordSideBans(blueRegTeam, m.blueBans);
+                recordSideBans(blueRegTeam, m.blueBans, mGame);
 
-                recordSideBans(redRegTeam, m.redBans);
+                recordSideBans(redRegTeam, m.redBans, mGame);
 
             });
+
+
 
             const picked = Array.from(pickMap.values()).map(item => ({ ...item, winrate: item.count > 0 ? Math.round((item.wins / item.count) * 100) : 0, pickRate: validMatchesCount > 0 ? Math.min(100, Math.round((item.count / validMatchesCount) * 100)) : 0, teamBadges: Array.from(item.teams.entries()).sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.count - a.count || b.winrate - a.winrate);
 
             const banned = Array.from(banMap.values()).map(item => ({ ...item, banRate: validMatchesCount > 0 ? Math.min(100, Math.round((item.count / validMatchesCount) * 100)) : 0, teamBadges: Array.from(item.teams.entries()).sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.count - a.count);
 
-            return { picked, banned, validMatchesCount };
+            return { picked, banned, validMatchesCount, isValFilter };
 
         }
 
@@ -4127,6 +4331,8 @@
             const isPick = mode === 'pick';
 
             const rateVal = isPick ? item.pickRate : item.banRate;
+
+            const imgSrc = item.isMap ? (getMapImageUrl(item.name) || FALLBACK_IMAGES.logo) : getChampionIconUrl(item.name);
 
             const badgesHtml = item.teamBadges.map(([tName, cnt]) => `<span class="inline-flex items-center gap-1 bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[10px] font-bold text-slate-200">${tName} <span class="text-amber-300">(${cnt}x)</span></span>`).join('');
 
@@ -4140,9 +4346,9 @@
 
                             <span class="w-6 h-6 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-[10px] font-black text-slate-300 shrink-0">${rank}</span>
 
-                            <div class="${isPick ? '' : 'ban-slash-box'} w-10 h-10 rounded-lg border border-white/15 overflow-hidden bg-slate-900 shrink-0">
+                            <div class="${isPick ? '' : 'ban-slash-box'} ${item.isMap ? 'w-14 h-9' : 'w-10 h-10'} rounded-lg border border-white/15 overflow-hidden bg-slate-900 shrink-0">
 
-                                <img src="${getChampionIconUrl(item.name)}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover" alt="${item.name}">
+                                <img src="${imgSrc}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover" alt="${item.name}">
 
                             </div>
 
@@ -4188,13 +4394,17 @@
 
             const banBox = document.getElementById('meta-banned-container');
 
-            const { picked, banned, validMatchesCount } = computeMetaPickAndBanStats();
+            const { picked, banned, validMatchesCount, isValFilter } = computeMetaPickAndBanStats();
+
+            document.getElementById('meta-picked-heading').textContent = isValFilter ? 'Most Picked Agents' : 'Most Picked Champions / Agents';
+
+            document.getElementById('meta-banned-heading').textContent = isValFilter ? 'Most Banned Maps' : 'Most Banned Champions / Maps';
 
             document.getElementById('meta-picked-summary').textContent = `${picked.length} Unique (${picked.reduce((a, x) => a + x.count, 0)} Picks) | ${validMatchesCount} Matches`;
 
             document.getElementById('meta-banned-summary').textContent = `${banned.length} Unique (${banned.reduce((a, x) => a + x.count, 0)} Bans) | ${validMatchesCount} Matches`;
 
-            if (!picked.length) pickBox.innerHTML = `<p class="text-xs text-slate-400 italic py-10 text-center">No Scrim or Tournament picks recorded yet.</p>`;
+            if (!picked.length) pickBox.innerHTML = `<p class="text-xs text-slate-400 italic py-10 text-center">No Showmatch, Scrim or Tournament picks recorded yet.</p>`;
 
             else {
 
@@ -4204,7 +4414,7 @@
 
             }
 
-            if (!banned.length) banBox.innerHTML = `<p class="text-xs text-slate-400 italic py-10 text-center">No Scrim or Tournament bans recorded yet.</p>`;
+            if (!banned.length) banBox.innerHTML = `<p class="text-xs text-slate-400 italic py-10 text-center">No Showmatch, Scrim or Tournament bans recorded yet.</p>`;
 
             else {
 
@@ -4408,7 +4618,7 @@
 
             const barColor = pct >= 60 ? 'bg-emerald-400' : pct >= 45 ? 'bg-amber-400' : 'bg-red-500';
 
-            return `<div class="${isTop3 ? 'bg-[#161822] border-amber-400/35' : 'bg-[#0b0c10] border-white/10'} border p-2.5 rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(c.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-black text-white truncate">${c.champ}</p><p class="text-[10px] text-slate-400">${c.wins}W - ${c.losses}L | ${c.picks} Matches</p></div></div><div class="text-right"><p class="text-xs font-black text-emerald-400">${c.winrate}% WR</p><p class="text-[10px] font-bold text-slate-300">${c.kda} KDA</p></div></div><div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div></div></div>`;
+            return `<div class="${isTop3 ? 'bg-[#161822] border-amber-400/35' : 'bg-[#0b0c10] border-white/10'} border p-2.5 rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(c.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><p class="text-xs font-black text-white truncate">${c.champ}</p><p class="text-[10px] text-slate-400">${c.wins}W - ${c.losses}L</p></div></div><div class="text-right"><p class="text-xs font-black text-emerald-400">${c.winrate}% WR</p><p class="text-[10px] font-bold text-slate-300">${c.wins}W / ${c.losses}L</p></div></div><div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div></div></div>`;
 
         }
 
@@ -4458,9 +4668,15 @@
 
 
 
-        function renderBansHtml(rawBans) {
+        function renderBansHtml(rawBans, isValMatch = false) {
 
-            return parseList(rawBans).map(ch => `<div class="flex flex-col items-center gap-0.5" title="Banned: ${ch}"><div class="ban-slash-box w-8 h-8 rounded border border-rose-500/50 bg-[#141722]"><img src="${getChampionIconUrl(ch)}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover opacity-80" alt=""></div><span class="text-[9px] font-bold text-rose-200 max-w-[44px] truncate">${ch}</span></div>`).join('');
+            return parseList(rawBans).map(ch => {
+
+                const imgSrc = isValMatch ? (getMapImageUrl(ch) || FALLBACK_IMAGES.logo) : getChampionIconUrl(ch);
+
+                return `<div class="flex flex-col items-center gap-0.5" title="Banned: ${ch}"><div class="ban-slash-box ${isValMatch ? 'w-12 h-8' : 'w-8 h-8'} rounded border border-rose-500/50 bg-[#141722]"><img src="${imgSrc}" onerror="handleImgError(this, 'champ')" class="w-full h-full object-cover opacity-80" alt=""></div><span class="text-[9px] font-bold text-rose-200 max-w-[54px] truncate">${ch}</span></div>`;
+
+            }).join('');
 
         }
 
@@ -4504,6 +4720,8 @@
 
             if (!m) return;
 
+            const isValMatch = (m.game || '').toLowerCase() === 'valorant';
+
             const mapName = (m.map || '').trim();
 
             const mapBanner = document.getElementById('match-modal-map-banner');
@@ -4538,11 +4756,15 @@
 
             document.getElementById('red-team-kda').textContent = `KDA: ${computeSideTeamKda(m, 'red')}`;
 
-            document.getElementById('blue-team-gold').textContent = m.blueGold ? `Gold: ${m.blueGold}` : '';
+            document.getElementById('blue-team-gold').textContent = m.blueGold ? (isValMatch ? `P/D: ${m.blueGold}` : `Gold: ${m.blueGold}`) : '';
 
-            document.getElementById('red-team-gold').textContent = m.redGold ? `Gold: ${m.redGold}` : '';
+            document.getElementById('red-team-gold').textContent = m.redGold ? (isValMatch ? `P/D: ${m.redGold}` : `Gold: ${m.redGold}`) : '';
 
-            const bb = renderBansHtml(m.blueBans), rb = renderBansHtml(m.redBans);
+            document.getElementById('blue-bans-label').textContent = isValMatch ? 'Ban Maps' : 'Ban Champs';
+
+            document.getElementById('red-bans-label').textContent = isValMatch ? 'Ban Maps' : 'Ban Champs';
+
+            const bb = renderBansHtml(m.blueBans, isValMatch), rb = renderBansHtml(m.redBans, isValMatch);
 
             document.getElementById('blue-bans-wrap').classList.toggle('hidden', !bb);
 
@@ -4552,7 +4774,7 @@
 
             document.getElementById('red-team-bans').innerHTML = rb;
 
-            const buildSideRows = (raw, isBlue) => parseMatchLines(raw).map(r => `<div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} px-3 py-2.5 rounded-lg flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><div class="flex items-center space-x-1.5"><span class="text-xs font-black text-white truncate">${r.ign}</span>${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}</div><p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ}</p></div></div><span class="text-xs sm:text-sm font-black text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded shrink-0">${r.kda}</span></div>`).join('') || `<p class="text-xs text-slate-500 italic">No player lines recorded.</p>`;
+            const buildSideRows = (raw, isBlue) => parseMatchLines(raw).map(r => `<div class="bg-[#12141e] border ${isBlue ? 'border-blue-500/20' : 'border-red-500/20'} px-3 py-2.5 rounded-lg flex items-center justify-between gap-2"><div class="flex items-center space-x-2.5 min-w-0"><img src="${getChampionIconUrl(r.champ)}" onerror="handleImgError(this, 'champ')" class="w-9 h-9 rounded-lg border border-white/10 object-cover shrink-0" alt=""><div class="min-w-0"><div class="flex items-center space-x-1.5"><span class="text-xs font-black text-white truncate">${r.ign}</span>${r.isMvp ? `<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">MVP</span>` : ''}</div><p class="text-[10px] ${isBlue ? 'text-blue-400' : 'text-red-400'} font-bold truncate">${r.champ}${r.pd ? ` • P/D ${r.pd}` : ''}</p></div></div><span class="text-xs sm:text-sm font-black text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded shrink-0">${r.kda}</span></div>`).join('') || `<p class="text-xs text-slate-500 italic">No player lines recorded.</p>`;
 
             document.getElementById('blue-team-rows').innerHTML = buildSideRows(m.blueData, true);
 
@@ -4656,11 +4878,11 @@
 
 
 
-        function resetPlayerForm() { document.getElementById('editing-player-id').value = ''; document.getElementById('p-ign').value = ''; document.getElementById('p-tag').value = ''; document.getElementById('p-mvp').value = ''; document.getElementById('p-team').value = ''; document.getElementById('p-role').value = ''; document.getElementById('p-ach').value = ''; cropState.playerBase64 = ''; updateEntityPreview('player', ''); document.getElementById('player-form-title').textContent = '2. Add & Manage Player (Registered Team)'; document.getElementById('save-player-btn').textContent = 'Save Player'; document.getElementById('cancel-edit-btn').classList.add('hidden'); }
+        function resetPlayerForm() { document.getElementById('editing-player-id').value = ''; document.getElementById('p-ign').value = ''; document.getElementById('p-tag').value = ''; document.getElementById('p-mvp').value = ''; document.getElementById('p-team').value = ''; document.getElementById('p-role').value = ''; document.getElementById('p-ach').value = ''; populatePlayerRoleSelect(); cropState.playerBase64 = ''; updateEntityPreview('player', ''); document.getElementById('player-form-title').textContent = '2. Add & Manage Player (Registered Team)'; document.getElementById('save-player-btn').textContent = 'Save Player'; document.getElementById('cancel-edit-btn').classList.add('hidden'); }
 
         function onAdminPlayerTeamSelect() { const t = getAdminCreatedTeams().find(x => x.id === document.getElementById('p-team-select')?.value); if (!t) return; document.getElementById('p-team').value = t.name; if (t.tag && !document.getElementById('p-tag').value.trim()) document.getElementById('p-tag').value = t.tag; }
 
-        function editPlayer(id) { const p = allPlayers.find(x => x.id === id); if (!p) return; document.getElementById('editing-player-id').value = p.id; document.getElementById('p-game').value = p.game || 'Wild Rift'; renderAdminTeamDropdown(); const t = getAdminCreatedTeams().find(x => x.id === p.teamId || teamNamesMatch(x.name, p.team)); if (t) document.getElementById('p-team-select').value = t.id; document.getElementById('p-ign').value = p.ign || ''; document.getElementById('p-tag').value = p.tag || ''; document.getElementById('p-mvp').value = p.mvp || ''; document.getElementById('p-team').value = p.team || ''; document.getElementById('p-role').value = p.role || ''; document.getElementById('p-ach').value = p.achievements || ''; cropState.playerBase64 = p.pfp || ''; updateEntityPreview('player', p.pfp || ''); document.getElementById('player-form-title').textContent = `2. Edit Player (${p.ign})`; document.getElementById('save-player-btn').textContent = 'Update Player'; document.getElementById('cancel-edit-btn').classList.remove('hidden'); }
+        function editPlayer(id) { const p = allPlayers.find(x => x.id === id); if (!p) return; document.getElementById('editing-player-id').value = p.id; document.getElementById('p-game').value = p.game || 'Wild Rift'; populatePlayerRoleSelect(p.role || ''); renderAdminTeamDropdown(); const t = getAdminCreatedTeams().find(x => x.id === p.teamId || teamNamesMatch(x.name, p.team)); if (t) document.getElementById('p-team-select').value = t.id; document.getElementById('p-ign').value = p.ign || ''; document.getElementById('p-tag').value = p.tag || ''; document.getElementById('p-mvp').value = p.mvp || ''; document.getElementById('p-team').value = p.team || ''; document.getElementById('p-role').value = p.role || ''; document.getElementById('p-ach').value = p.achievements || ''; cropState.playerBase64 = p.pfp || ''; updateEntityPreview('player', p.pfp || ''); document.getElementById('player-form-title').textContent = `2. Edit Player (${p.ign})`; document.getElementById('save-player-btn').textContent = 'Update Player'; document.getElementById('cancel-edit-btn').classList.remove('hidden'); }
 
         function addPlayer() {
 
@@ -4674,11 +4896,15 @@
 
             const ign = document.getElementById('p-ign').value.trim();
 
+            const roleSel = document.getElementById('p-role-select')?.value || '';
+
+            const role = roleSel === '__custom__' ? (document.getElementById('p-role').value || '').trim() : roleSel;
+
             if (!ign || !team) return alert('Enter IGN and Team.');
 
             let pfp = cropState.playerBase64 || (editId ? allPlayers.find(x => x.id === editId)?.pfp || '' : '');
 
-            const payload = { game, teamId: selectedTeamObj ? selectedTeamObj.id : '', team, ign, tag: (document.getElementById('p-tag').value.trim() || (selectedTeamObj ? selectedTeamObj.tag : '')).toUpperCase(), mvp: parseInt(document.getElementById('p-mvp').value, 10) || 0, role: document.getElementById('p-role').value.trim(), achievements: document.getElementById('p-ach').value.trim(), pfp };
+            const payload = { game, teamId: selectedTeamObj ? selectedTeamObj.id : '', team, ign, tag: (document.getElementById('p-tag').value.trim() || (selectedTeamObj ? selectedTeamObj.tag : '')).toUpperCase(), mvp: parseInt(document.getElementById('p-mvp').value, 10) || 0, role, achievements: document.getElementById('p-ach').value.trim(), pfp };
 
             (editId ? db.ref(`roster/${editId}`).update(payload) : db.ref('roster').push({ ...payload, createdAt: firebase.database.ServerValue.TIMESTAMP })).then(() => { resetPlayerForm(); setAdminStatus('Player saved.'); });
 
@@ -4728,7 +4954,7 @@
 
             renderMatchBuilderRows();
 
-            document.getElementById('match-form-title').textContent = '3. Add / Edit Match (Draft Scoreboard, Bans, K/D/A/Gold & Map)';
+            document.getElementById('match-form-title').textContent = '3. Add / Edit Match (Draft Scoreboard, Bans, K/D/A & Map)';
 
             document.getElementById('save-match-btn').textContent = 'Save game';
 
@@ -4782,13 +5008,13 @@
 
             document.getElementById('m-red-data').value = m.redData || '';
 
-            setBanSlotsFromString('blue', m.blueBans || '');
-
-            setBanSlotsFromString('red', m.redBans || '');
-
             populateMatchTeamPickers();
 
             updateMatchMapPreview();
+
+            setBanSlotsFromString('blue', m.blueBans || '');
+
+            setBanSlotsFromString('red', m.redBans || '');
 
             loadLinesIntoSideBuilder('blue', m.blueData || '');
 
@@ -4977,6 +5203,10 @@
         }
 
 
+
+        populatePlayerRoleSelect();
+
+        renderBanSlotsBuilder();
 
         renderMatchBuilderRows();
 
