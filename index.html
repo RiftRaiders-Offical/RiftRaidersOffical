@@ -8,7 +8,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Rift Raiders — Official Guild & Esports Hub</title>
+    <title>Rift Raiders - Official Guild & Esports Hub</title>
 
     <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/7YSfxF9S/Messenger-creation-8F923E1D-5794-4B7D-8629-CB39B37F9FEB.jpg">
 
@@ -117,6 +117,50 @@
             box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
 
             pointer-events: none;
+
+        }
+
+
+
+        .hero-video-wrap {
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 1.25rem;
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            background: #090a10;
+
+        }
+
+        .hero-video-bg {
+
+            position: absolute;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: 0.35;
+
+            pointer-events: none;
+
+        }
+
+        .hero-video-scrim {
+
+            position: relative;
+
+            z-index: 2;
+
+            background: linear-gradient(to bottom, rgba(11, 12, 20, 0.55), rgba(7, 8, 12, 0.88));
 
         }
 
@@ -272,73 +316,79 @@
 
         <!-- HERO BANNER & QUICK JUMP -->
 
-        <section class="text-center space-y-4 py-3">
+        <section class="hero-video-wrap text-center py-8 px-4">
 
-            <div class="inline-flex items-center space-x-2 bg-red-600/15 border border-red-500/35 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest text-red-400">
+            <video id="hero-loop-video" class="hero-video-bg" autoplay muted loop playsinline preload="metadata" poster="https://basepic.com/SvemRWV6/b92d00df-c182-4e99-8fea-c19d638676f0.jpg"></video>
 
-                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <div class="hero-video-scrim rounded-2xl p-4 sm:p-6 space-y-4">
 
-                <span>Competitive Guild & Roster Hub</span>
+                <div class="inline-flex items-center space-x-2 bg-red-600/15 border border-red-500/35 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest text-red-400">
 
-            </div>
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
 
-            <h1 class="gaming-font text-2xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-wider">
+                    <span>Competitive Guild & Roster Hub</span>
 
-                WELCOME TO <span class="text-red-600">RIFT RAIDERS</span> OFFICIAL
+                </div>
 
-            </h1>
+                <h1 class="gaming-font text-2xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-wider">
 
-            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    WELCOME TO <span class="text-red-600">RIFT RAIDERS</span> OFFICIAL
 
-                Explore our team groups, registered sub-rosters, tournament players leaderboard, most picked & banned meta stats, match scoreboards, creators, and announcements.
+                </h1>
 
-            </p>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+
+                    Explore our team groups, registered sub-rosters, tournament players leaderboard, most picked & banned meta stats, match scoreboards, creators, and announcements.
+
+                </p>
 
 
 
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
 
-                <a href="#about-us-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#about-us-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-shield-halved mr-1 text-red-500"></i> About Us
+                        <i class="fa-solid fa-shield-halved mr-1 text-red-500"></i> About Us
 
-                </a>
+                    </a>
 
-                <a href="#teams-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#teams-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-users mr-1 text-red-500"></i> Teams & Roster
+                        <i class="fa-solid fa-users mr-1 text-red-500"></i> Teams & Roster
 
-                </a>
+                    </a>
 
-                <a href="#leaderboard-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#leaderboard-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-trophy mr-1 text-amber-400"></i> Leaderboard
+                        <i class="fa-solid fa-trophy mr-1 text-amber-400"></i> Leaderboard
 
-                </a>
+                    </a>
 
-                <a href="#meta-stats-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#meta-stats-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-fire mr-1 text-rose-400"></i> Most Pick & Ban
+                        <i class="fa-solid fa-fire mr-1 text-rose-400"></i> Most Pick & Ban
 
-                </a>
+                    </a>
 
-                <a href="#matches-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#matches-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-gamepad mr-1 text-blue-400"></i> Match History
+                        <i class="fa-solid fa-gamepad mr-1 text-blue-400"></i> Match History
 
-                </a>
+                    </a>
 
-                <a href="#creators-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#creators-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-video mr-1 text-purple-400"></i> Creators
+                        <i class="fa-solid fa-video mr-1 text-purple-400"></i> Creators
 
-                </a>
+                    </a>
 
-                <a href="#contact-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
+                    <a href="#contact-section" class="glass-card hover:bg-red-600 hover:text-white text-slate-200 px-3.5 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition">
 
-                    <i class="fa-solid fa-envelope mr-1 text-emerald-400"></i> Contact
+                        <i class="fa-solid fa-envelope mr-1 text-emerald-400"></i> Contact
 
-                </a>
+                    </a>
+
+                </div>
 
             </div>
 
@@ -574,7 +624,7 @@
 
                     <div class="w-1 h-5 bg-amber-400 rounded"></div>
 
-                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Players Leaderboard • Tournament Stats</h2>
+                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Players Leaderboard - Tournament Stats</h2>
 
                 </div>
 
@@ -668,7 +718,7 @@
 
                         <div class="w-1 h-5 bg-rose-500 rounded"></div>
 
-                        <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Most Pick & Most Ban • Match History</h2>
+                        <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Most Pick & Most Ban - Match History</h2>
 
                     </div>
 
@@ -730,7 +780,7 @@
 
                         </div>
 
-                        <span id="meta-picked-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Picks • 0 Matches</span>
+                        <span id="meta-picked-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Picks | 0 Matches</span>
 
                     </div>
 
@@ -760,7 +810,7 @@
 
                         </div>
 
-                        <span id="meta-banned-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Bans • 0 Matches</span>
+                        <span id="meta-banned-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Bans | 0 Matches</span>
 
                     </div>
 
@@ -769,6 +819,60 @@
                     <div id="meta-banned-container" class="meta-marquee-window">
 
                         <p class="text-xs text-slate-400 italic py-6 text-center">Loading most banned stats...</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+
+                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-sky-500/20">
+
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+
+                        <div class="flex items-center gap-2">
+
+                            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+
+                            <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Pick Map</h3>
+
+                        </div>
+
+                        <span id="meta-map-picked-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Maps</span>
+
+                    </div>
+
+                    <div id="meta-map-picked-container" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+
+                        <p class="text-xs text-slate-400 italic py-4 text-center">No map picks recorded yet.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="glass-card p-4 sm:p-5 rounded-2xl space-y-3 shadow-xl border border-amber-500/20">
+
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+
+                        <div class="flex items-center gap-2">
+
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+
+                            <h3 class="gaming-font font-black text-xs sm:text-sm text-white uppercase">Most Ban Map</h3>
+
+                        </div>
+
+                        <span id="meta-map-banned-summary" class="text-[10px] font-bold text-slate-400 uppercase">0 Maps</span>
+
+                    </div>
+
+                    <div id="meta-map-banned-container" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+
+                        <p class="text-xs text-slate-400 italic py-4 text-center">No map bans recorded yet.</p>
 
                     </div>
 
@@ -790,7 +894,7 @@
 
                     <div class="w-1 h-5 bg-red-600 rounded"></div>
 
-                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History • Score, Team KDA & Map</h2>
+                    <h2 class="gaming-font font-black text-sm sm:text-base text-white uppercase">Match History - Score, Team KDA & Map</h2>
 
                 </div>
 
@@ -1338,6 +1442,206 @@
 
 
 
+                <!-- SERIES / MULTI-GAME BUILDER (BO2 / BO3 / BO5 + AUTO-RESET + VALORANT PLANTS/SPIKES/DEFUSES + 5 BANNED MAPS) -->
+
+                <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl border border-amber-500/35 md:col-span-2">
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+
+                        <div>
+
+                            <h3 class="font-black text-xs sm:text-sm uppercase text-amber-400">3B. Live Series Builder (BO2 / BO3 / BO5 - Auto-Reset & Editable Sub IGNs)</h3>
+
+                            <p class="text-[10px] text-slate-400">Auto-loads Champion/Agent icons on type, Role icons (Baron-Support), Winner (?) circle with MVP/SVP picker, Team Scores, up to 5 Banned Maps, and Valorant Plants/Spikes/Defuses.</p>
+
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+
+                            <select id="sb-game" onchange="renderSeriesBuilderRows()" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-xs text-white font-bold">
+
+                                <option value="Wild Rift">Wild Rift</option>
+
+                                <option value="League of Legends">League of Legends</option>
+
+                                <option value="Valorant">Valorant</option>
+
+                            </select>
+
+                            <select id="sb-type" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-xs text-white font-bold">
+
+                                <option value="Tournament">Tournament</option>
+
+                                <option value="Scrim">Scrim</option>
+
+                            </select>
+
+                            <select id="sb-format" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-xs text-white font-bold">
+
+                                <option value="BO1">BO1</option>
+
+                                <option value="BO2">BO2</option>
+
+                                <option value="BO3" selected>BO3</option>
+
+                                <option value="BO5">BO5</option>
+
+                            </select>
+
+                            <span id="sb-game-badge" class="bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded text-[11px] font-black uppercase">GAME 1</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+
+                        <div>
+
+                            <label class="text-[10px] font-bold text-blue-400 uppercase">Blue / Team A Name</label>
+
+                            <input type="text" id="sb-blue-name" value="Rift Raiders First Team" class="w-full bg-[#0b0c10] border border-blue-500/30 px-3 py-2 rounded text-xs text-white mt-1">
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-[10px] font-bold text-red-400 uppercase">Red / Team B Name</label>
+
+                            <input type="text" id="sb-red-name" placeholder="Opponent Team" class="w-full bg-[#0b0c10] border border-red-500/30 px-3 py-2 rounded text-xs text-white mt-1">
+
+                        </div>
+
+                        <div>
+
+                            <label class="text-[10px] font-bold text-slate-400 uppercase">Map (Valorant / Series)</label>
+
+                            <input type="text" id="sb-map" list="valorant-maps-datalist" placeholder="Ascent, Haven, Corrode..." class="w-full bg-[#0b0c10] border border-white/15 px-3 py-2 rounded text-xs text-white mt-1">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                        <div class="bg-[#0b0c10]/80 border border-blue-500/25 rounded-xl p-3 space-y-2">
+
+                            <div class="flex items-center justify-between gap-2">
+
+                                <span class="text-xs font-black text-blue-400 uppercase">Team A Score & Winner</span>
+
+                                <div class="flex items-center gap-2">
+
+                                    <input type="number" id="sb-blue-score" min="0" value="0" class="w-16 bg-[#161822] border border-white/15 rounded px-2 py-1 text-xs text-white font-black text-center">
+
+                                    <button type="button" id="sb-win-blue" onclick="setSeriesWinner('blue')" class="w-8 h-8 rounded-full border-2 border-slate-500 text-slate-300 font-black text-xs flex items-center justify-center transition">?</button>
+
+                                </div>
+
+                            </div>
+
+                            <div id="sb-blue-mvp-picker" class="flex flex-wrap items-center gap-1.5 text-[10px]"></div>
+
+                        </div>
+
+                        <div class="bg-[#0b0c10]/80 border border-red-500/25 rounded-xl p-3 space-y-2">
+
+                            <div class="flex items-center justify-between gap-2">
+
+                                <span class="text-xs font-black text-red-400 uppercase">Team B Score & Winner</span>
+
+                                <div class="flex items-center gap-2">
+
+                                    <input type="number" id="sb-red-score" min="0" value="0" class="w-16 bg-[#161822] border border-white/15 rounded px-2 py-1 text-xs text-white font-black text-center">
+
+                                    <button type="button" id="sb-win-red" onclick="setSeriesWinner('red')" class="w-8 h-8 rounded-full border-2 border-slate-500 text-slate-300 font-black text-xs flex items-center justify-center transition">?</button>
+
+                                </div>
+
+                            </div>
+
+                            <div id="sb-red-mvp-picker" class="flex flex-wrap items-center gap-1.5 text-[10px]"></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="space-y-1.5">
+
+                        <label class="text-[10px] font-bold text-rose-300 uppercase">Banned Maps (Up to 5 - only filled maps show in Match History)</label>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+
+                            <input type="text" id="sb-ban-map-1" list="valorant-maps-datalist" placeholder="Ban Map 1" class="bg-[#0b0c10] border border-rose-500/25 px-2.5 py-1.5 rounded text-xs text-white">
+
+                            <input type="text" id="sb-ban-map-2" list="valorant-maps-datalist" placeholder="Ban Map 2" class="bg-[#0b0c10] border border-rose-500/25 px-2.5 py-1.5 rounded text-xs text-white">
+
+                            <input type="text" id="sb-ban-map-3" list="valorant-maps-datalist" placeholder="Ban Map 3" class="bg-[#0b0c10] border border-rose-500/25 px-2.5 py-1.5 rounded text-xs text-white">
+
+                            <input type="text" id="sb-ban-map-4" list="valorant-maps-datalist" placeholder="Ban Map 4" class="bg-[#0b0c10] border border-rose-500/25 px-2.5 py-1.5 rounded text-xs text-white">
+
+                            <input type="text" id="sb-ban-map-5" list="valorant-maps-datalist" placeholder="Ban Map 5" class="bg-[#0b0c10] border border-rose-500/25 px-2.5 py-1.5 rounded text-xs text-white">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+                        <div class="space-y-2">
+
+                            <p class="text-[10px] font-black uppercase text-blue-400">Team A Roster (Editable IGNs for Subs)</p>
+
+                            <div id="sb-blue-rows" class="space-y-2"></div>
+
+                        </div>
+
+                        <div class="space-y-2">
+
+                            <p class="text-[10px] font-black uppercase text-red-400">Team B Roster (Editable IGNs for Subs)</p>
+
+                            <div id="sb-red-rows" class="space-y-2"></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+
+                        <div class="flex items-center gap-2">
+
+                            <label class="text-[10px] font-bold text-slate-400 uppercase">Hero Loop Video URL:</label>
+
+                            <input type="text" id="sb-hero-video-url" placeholder="https://.../video.mp4" class="bg-[#0b0c10] border border-white/15 px-2.5 py-1.5 rounded text-xs text-white w-56">
+
+                            <button type="button" onclick="applyHeroVideoUrl()" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded text-[10px] font-bold uppercase">Apply Loop</button>
+
+                        </div>
+
+                        <div class="flex items-center gap-2">
+
+                            <button type="button" onclick="resetSeriesBuilder(true)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded text-xs font-bold uppercase">Reset Series</button>
+
+                            <button type="button" onclick="saveSeriesGameAndReset()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded text-xs font-black uppercase shadow">Save Game & Auto-Reset</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
                 <!-- 3. MATCH HISTORY -->
 
                 <div class="glass-card p-5 rounded-xl space-y-4 shadow-xl">
@@ -1776,7 +2080,7 @@
 
                     </div>
 
-                    <p id="tmodal-meta" class="text-xs text-slate-400">Game • Team Winrate: <span id="tmodal-wr" class="text-emerald-400 font-bold">0%</span></p>
+                    <p id="tmodal-meta" class="text-xs text-slate-400">Game | Team Winrate: <span id="tmodal-wr" class="text-emerald-400 font-bold">0%</span></p>
 
                 </div>
 
@@ -1824,7 +2128,7 @@
 
                     <h3 id="modal-name" class="gaming-font font-black text-lg text-white uppercase truncate">IGN</h3>
 
-                    <p id="modal-sub" class="text-xs text-slate-400 truncate">Role • Team</p>
+                    <p id="modal-sub" class="text-xs text-slate-400 truncate">Role | Team</p>
 
                     <span id="modal-game" class="inline-block bg-red-600/20 text-red-400 border border-red-500/30 text-[9px] font-black px-2 py-0.5 rounded mt-1 uppercase">GAME</span>
 
@@ -2126,17 +2430,17 @@
 
             /* Wild Rift / League custom icons */
 
-            kaisa: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/pzHOEk3Ag1-yfdqEEgcz4rHSruAoKbkkqJaBNDGcP.jpg",
+            kaisa: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/1LusArFEJg-8Cl8ptSjbvnytwKrlpccHBDSA9x0GR.jpg",
 
-            chogath: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/cld1YNTwnF-KrCbbSKBaElUPos0hM4Vno38pGIrUK.webp",
+            chogath: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/6wE6E7jFUD-oZoumBFd0bsw8GDVp11yoLHq5BV4aW.jpg",
 
-            yunara: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/O3leZUD9VX-fw7TrZQJlrifuCzlWTesPVA3A7De7b.png",
+            yunara: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/fhuCPZkXZZ-f7lOSmM9IQDlv579FeDBG3h4V2y0eD.jpg",
 
-            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/SKcZFJyrME-7rQ1b0TSnRy9onYqPRBdKtHHD7oLzB.jpg",
+            khazix: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/usOdGxItDF-73dfwK0IsjSajuwU0XCMurjMevFmRb.jpg",
 
 
 
-            /* Valorant Agents — Duelists */
+            /* Valorant Agents - Duelists */
 
             hush: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/zGnQ4BIkUD-lLmLgShKpbX7h8mVQaAh45PzlQ5qQI.png",
 
@@ -2158,7 +2462,7 @@
 
 
 
-            /* Valorant Agents — Initiators */
+            /* Valorant Agents - Initiators */
 
             breach: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/A4X2QklgAR-QYyUnEUGS0i2MzPAoqfj3ZS3XPvF6p.webp",
 
@@ -2176,7 +2480,7 @@
 
 
 
-            /* Valorant Agents — Controllers */
+            /* Valorant Agents - Controllers */
 
             astra: "https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/CAbsY0kwKu-u9niO3RNgySpbtXsm1ItjKNQJBMytf.webp",
 
@@ -2194,7 +2498,7 @@
 
 
 
-            /* Valorant Agents — Sentinels */
+            /* Valorant Agents - Sentinels */
 
             chamber: "https://i.ibb.co/9mF91dY7/Chamber-square-icon.webp",
 
@@ -2271,6 +2575,20 @@
             })
 
             .catch(() => {});
+
+
+
+        const EXTRA_MAP_SPLASH = {
+
+            '7mhoi11rpt': 'https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/7MhOi11RPt-M5eD2TsP0y6veClsrRvMQbQyUziC0s.jpg',
+
+            'lbzjw4gjbh': 'https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/lbZjw4GJBH-cw9EksS9qkyq6veRvjAtxfXlB6e30X.jpg',
+
+            'aogkolvqtk': 'https://dzkl30dwvbik9zyk.public.blob.vercel-storage.com/i/aOGKolvQTk-M3F0L9vmwbDrnGFjwPhRA5X2XVLShE.jpg'
+
+        };
+
+        Object.assign(VALORANT_MAP_SPLASH, EXTRA_MAP_SPLASH);
 
 
 
@@ -4194,7 +4512,7 @@
 
             const subLine = isPick
 
-                ? `${item.count} ${item.count === 1 ? 'Pick' : 'Picks'} • <span class="text-emerald-400 font-extrabold">${item.winrate}% WR</span>`
+                ? `${item.count} ${item.count === 1 ? 'Pick' : 'Picks'} | <span class="text-emerald-400 font-extrabold">${item.winrate}% WR</span>`
 
                 : `${item.count} ${item.count === 1 ? 'Ban' : 'Bans'}`;
 
@@ -4282,9 +4600,9 @@
 
 
 
-            if (pickSum) pickSum.textContent = `${picked.length} Unique (${totalPicksCount} Picks) • ${validMatchesCount} Matches`;
+            if (pickSum) pickSum.textContent = `${picked.length} Unique (${totalPicksCount} Picks) | ${validMatchesCount} Matches`;
 
-            if (banSum) banSum.textContent = `${banned.length} Unique (${totalBansCount} Bans) • ${validMatchesCount} Matches`;
+            if (banSum) banSum.textContent = `${banned.length} Unique (${totalBansCount} Bans) | ${validMatchesCount} Matches`;
 
 
 
@@ -4610,7 +4928,7 @@
 
                                         ${renderRoleSideIcon(p.role, 'w-3.5 h-3.5')}
 
-                                        <span class="truncate">${p.team || 'Registered Team'} • ${p.role || 'Player'}</span>
+                                        <span class="truncate">${p.team || 'Registered Team'} | ${p.role || 'Player'}</span>
 
                                     </div>
 
@@ -4792,7 +5110,7 @@
 
             const grpAch = parseList(activeGroup.achievements);
 
-            achEl.textContent = grpAch.length ? grpAch.join(' • ') : '';
+            achEl.textContent = grpAch.length ? grpAch.join(' - ') : '';
 
             countEl.textContent = `${teams.length} ${teams.length === 1 ? 'Team' : 'Teams'}`;
 
@@ -4838,7 +5156,7 @@
 
                                     </div>
 
-                                    <p class="text-[11px] text-slate-400">${t.game || 'Wild Rift'} • ${roster.length} ${roster.length === 1 ? 'Player' : 'Players'}</p>
+                                    <p class="text-[11px] text-slate-400">${t.game || 'Wild Rift'} | ${roster.length} ${roster.length === 1 ? 'Player' : 'Players'}</p>
 
                                 </div>
 
@@ -4854,7 +5172,7 @@
 
                         </div>
 
-                        ${tAch.length ? `<p class="text-[10px] text-amber-300 truncate"><i class="fa-solid fa-trophy mr-1 text-amber-400"></i>${tAch.join(' • ')}</p>` : ''}
+                        ${tAch.length ? `<p class="text-[10px] text-amber-300 truncate"><i class="fa-solid fa-trophy mr-1 text-amber-400"></i>${tAch.join(' - ')}</p>` : ''}
 
                         <p class="text-[10px] text-red-300 font-semibold">Click to view roster & champions</p>
 
@@ -4904,7 +5222,7 @@
 
             }
 
-            document.getElementById('tmodal-meta').innerHTML = `${teamObj.game || 'Wild Rift'} • Team Winrate: <span class="text-emerald-400 font-bold">${computeTeamWinrate(teamObj.name)}</span>`;
+            document.getElementById('tmodal-meta').innerHTML = `${teamObj.game || 'Wild Rift'} | Team Winrate: <span class="text-emerald-400 font-bold">${computeTeamWinrate(teamObj.name)}</span>`;
 
 
 
@@ -4934,7 +5252,7 @@
 
                                 <p class="text-xs font-black text-white truncate">${c.champ}</p>
 
-                                <p class="text-[10px] text-slate-400">${c.picks} ${c.picks === 1 ? 'Pick' : 'Picks'} • ${c.wr}% WR</p>
+                                <p class="text-[10px] text-slate-400">${c.picks} ${c.picks === 1 ? 'Pick' : 'Picks'} | ${c.wr}% WR</p>
 
                             </div>
 
@@ -5068,7 +5386,7 @@
 
                                 <p class="text-xs font-black text-white truncate">${c.champ}</p>
 
-                                <p class="text-[10px] text-slate-400">${c.wins}W - ${c.losses}L • ${c.picks} ${c.picks === 1 ? 'Match' : 'Matches'}</p>
+                                <p class="text-[10px] text-slate-400">${c.wins}W - ${c.losses}L | ${c.picks} ${c.picks === 1 ? 'Match' : 'Matches'}</p>
 
                             </div>
 
@@ -5112,7 +5430,7 @@
 
             document.getElementById('modal-name').textContent = p.ign + (p.tag ? ` [${p.tag}]` : '');
 
-            document.getElementById('modal-sub').textContent = `${p.role || 'Player'} • ${p.team || 'Rift Raiders'}`;
+            document.getElementById('modal-sub').textContent = `${p.role || 'Player'} | ${p.team || 'Rift Raiders'}`;
 
             document.getElementById('modal-game').textContent = p.game || 'Wild Rift';
 
@@ -5294,7 +5612,7 @@
 
                             <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
 
-                                <span>${m.game || 'Wild Rift'} • ${m.type || 'Tournament'} • ${m.date || 'Recent'}</span>
+                                <span>${m.game || 'Wild Rift'} | ${m.type || 'Tournament'} | ${m.date || 'Recent'}</span>
 
                                 ${!mapName ? `<span class="px-2.5 py-0.5 rounded border font-black ${badgeCls}">${winnerLabel}</span>` : ''}
 
@@ -5388,7 +5706,7 @@
 
 
 
-            document.getElementById('match-modal-type').textContent = `${m.game || 'Wild Rift'} • ${m.type || 'Tournament'}${mapName ? ` • ${mapName}` : ''}`;
+            document.getElementById('match-modal-type').textContent = `${m.game || 'Wild Rift'} | ${m.type || 'Tournament'}${mapName ? ` | ${mapName}` : ''}`;
 
             document.getElementById('match-modal-teams').textContent = `${m.team || 'Blue Team'} vs ${m.opponent || 'Red Team'}`;
 
@@ -6478,7 +6796,7 @@
 
             const pBox = document.getElementById('admin-players-list');
 
-            if (pBox) pBox.innerHTML = allPlayers.map(p => adminRow(`${p.ign}${p.tag ? ` [${p.tag}]` : ''} • ${p.team || ''} (${p.role || 'Player'})`, `editPlayer('${p.id}')`, `deleteItem('roster','${p.id}')`, p.pfp, p.ign)).join('');
+            if (pBox) pBox.innerHTML = allPlayers.map(p => adminRow(`${p.ign}${p.tag ? ` [${p.tag}]` : ''} | ${p.team || ''} (${p.role || 'Player'})`, `editPlayer('${p.id}')`, `deleteItem('roster','${p.id}')`, p.pfp, p.ign)).join('');
 
 
 
@@ -6490,7 +6808,7 @@
 
                     const m = allMatches[k];
 
-                    const mapTag = m.map ? ` • ${m.map}` : '';
+                    const mapTag = m.map ? ` | ${m.map}` : '';
 
                     return adminRow(`[${m.game || 'Wild Rift'}${mapTag}] ${m.team} vs ${m.opponent} (${m.score || ''})`, `editMatch('${k}')`, `deleteItem('matches','${k}')`);
 
@@ -6514,6 +6832,30 @@
 
     </script>
 
+
+
+    <!-- LIVE NOTIFICATION TOAST -->
+
+    <div id="rr-notif-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm glass-card border border-red-500/40 rounded-xl p-3.5 shadow-2xl">
+
+        <div class="flex items-start gap-2.5">
+
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1 shrink-0"></span>
+
+            <div class="min-w-0 flex-1">
+
+                <p id="rr-notif-title" class="text-xs font-black text-white uppercase">Rift Raiders Update</p>
+
+                <p id="rr-notif-body" class="text-[11px] text-slate-300 mt-0.5"></p>
+
+            </div>
+
+            <button type="button" onclick="document.getElementById('rr-notif-toast').classList.add('hidden')" class="text-slate-400 hover:text-white text-xs">&times;</button>
+
+        </div>
+
+    </div>
+
 </body>
 
-</html>
+    </html>
